@@ -1,0 +1,4002 @@
+[{
+    "message": "Audit Logs are enabled for project project-3a51a40b-8c9e-4126-804.",
+    "metadata": {
+        "event_code": "iam_audit_logs_enabled",
+        "product": {
+            "name": "Prowler",
+            "uid": "prowler",
+            "vendor_name": "Prowler",
+            "version": "5.27.1"
+        },
+        "profiles": [
+            "cloud",
+            "datetime"
+        ],
+        "tenant_uid": "483422357489",
+        "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Audit Logs are enabled for project project-3a51a40b-8c9e-4126-804.",
+    "status_id": 1,
+    "unmapped": {
+        "related_url": "",
+        "categories": [
+            "logging",
+            "forensics-ready"
+        ],
+        "depends_on": [],
+        "related_to": [],
+        "additional_urls": [
+            "https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudIAM/record-all-activities.html",
+            "https://cloud.google.com/logging/docs/audit/",
+            "https://docs.cloud.google.com/logging/docs/audit/configure-data-access"
+        ],
+        "notes": "",
+        "compliance": {
+            "CIS-2.0": [
+                "2.1"
+            ],
+            "CCC-v2025.10": [
+                "CCC.Core.CN09.AR02",
+                "CCC.Core.CN04.AR01",
+                "CCC.Core.CN04.AR02",
+                "CCC.Core.CN04.AR03",
+                "CCC.AuditLog.CN02.AR01",
+                "CCC.AuditLog.CN05.AR01",
+                "CCC.Logging.CN01.AR01",
+                "CCC.LB.CN04.AR01",
+                "CCC.IAM.CN10.AR02"
+            ],
+            "CIS-3.0": [
+                "2.1"
+            ],
+            "SecNumCloud-3.2": [
+                "12.2",
+                "12.6",
+                "14.2",
+                "16.6",
+                "18.3"
+            ],
+            "PCI-4.0": [
+                "1.5.1.31",
+                "10.2.1.1.7",
+                "10.2.1.1.10",
+                "10.2.1.1.20",
+                "10.2.1.1.25",
+                "10.2.1.1.36",
+                "10.2.1.2.1",
+                "10.2.1.2.7",
+                "10.2.1.2.8",
+                "10.2.1.2.19",
+                "10.2.1.2.24",
+                "10.2.1.3.7",
+                "10.2.1.3.8",
+                "10.2.1.3.11",
+                "10.2.1.3.17",
+                "10.2.1.3.19",
+                "10.2.1.4.1",
+                "10.2.1.4.7",
+                "10.2.1.4.8",
+                "10.2.1.4.19",
+                "10.2.1.4.24",
+                "10.2.1.5.1",
+                "10.2.1.5.7",
+                "10.2.1.5.19",
+                "10.2.1.5.24",
+                "10.2.1.6.7",
+                "10.2.1.6.8",
+                "10.2.1.6.24",
+                "10.2.1.7.7",
+                "10.2.1.7.8",
+                "10.2.1.7.19",
+                "10.2.1.7.24",
+                "10.2.1.1",
+                "10.2.1.7",
+                "10.2.1.8",
+                "10.2.1.11",
+                "10.2.1.17",
+                "10.2.1.18",
+                "10.2.1.19",
+                "10.2.1.24",
+                "10.2.1.30",
+                "10.2.2.1",
+                "10.2.2.7",
+                "10.2.2.8",
+                "10.2.2.18",
+                "10.2.2.24",
+                "10.3.1.7",
+                "10.3.1.8",
+                "10.3.1.24",
+                "10.3.2.2",
+                "10.3.2.5",
+                "10.3.3.4",
+                "10.3.3.7",
+                "10.3.4.3",
+                "10.3.4.6",
+                "10.4.1.1.3",
+                "10.5.1.3",
+                "10.6.3.7",
+                "10.6.3.10",
+                "10.6.3.22",
+                "10.6.3.24",
+                "10.6.3.41",
+                "11.5.2.4",
+                "11.6.1.4",
+                "12.10.5.4",
+                "5.3.4.7",
+                "5.3.4.8",
+                "5.3.4.9",
+                "5.3.4.20",
+                "5.3.4.21",
+                "5.3.4.22",
+                "7.2.1.15",
+                "7.2.2.15",
+                "7.2.5.11",
+                "7.3.1.11",
+                "7.3.2.11",
+                "7.3.3.11",
+                "8.2.8.13",
+                "A1.2.1.1",
+                "A1.2.1.7",
+                "A1.2.1.8",
+                "A1.2.1.10",
+                "A1.2.1.12",
+                "A1.2.1.28",
+                "A3.3.1.6",
+                "A3.5.1.6"
+            ],
+            "ProwlerThreatScore-1.0": [
+                "1.3.3"
+            ],
+            "ISO27001-2022": [
+                "A.8.16"
+            ],
+            "CSA-CCM-4.0": [
+                "A&A-02",
+                "A&A-04",
+                "CCC-04",
+                "DSP-03",
+                "GRC-05",
+                "LOG-04",
+                "LOG-07",
+                "LOG-08",
+                "LOG-11",
+                "SEF-06"
+            ],
+            "NIS2": [
+                "3.1.3",
+                "3.2.1",
+                "3.2.3.c",
+                "3.2.3.d",
+                "3.2.3.e",
+                "3.6.2",
+                "7.2.b",
+                "11.2.2.e",
+                "11.2.2.f",
+                "11.5.2.d"
+            ],
+            "CIS-4.0": [
+                "2.1"
+            ],
+            "ENS-RD2022": [
+                "opc.acc.1.r1.gcp.iam.2",
+                "op.acc.6.r5.gcp.cl.1",
+                "op.acc.6.r9.gcp.api.1"
+            ],
+            "C5-2025": [
+                "OIS-05.01B",
+                "AM-01.01AC",
+                "AM-09.03AC",
+                "OPS-11.02AC",
+                "OPS-12.01B",
+                "OPS-13.01B",
+                "OPS-13.02B",
+                "OPS-15.01B",
+                "OPS-15.02B",
+                "OPS-15.03B",
+                "OPS-26.05B",
+                "OPS-26.01AS",
+                "IAM-03.01AC",
+                "IAM-06.04B",
+                "IAM-07.04B",
+                "DEV-08.02B",
+                "SSO-05.01AC",
+                "SIM-01.02AC",
+                "INQ-04.01AC",
+                "PSS-04.01B",
+                "PSS-04.05B"
+            ],
+            "SOC2": [
+                "cc_7_2",
+                "cc_7_3",
+                "cc_a_1_1",
+                "pi_1_2",
+                "pi_1_3"
+            ],
+            "FedRAMP-20x-KSI-Low-25.05C": [
+                "ksi-cmt",
+                "ksi-mla",
+                "ksi-piy",
+                "ksi-mla-07"
+            ],
+            "RBI-Cyber-Security-Framework": [
+                "annex_i_7_4"
+            ]
+        },
+        "scan_id": "019e4d47-fdbe-729c-a0f6-656f8a966d61",
+        "provider_uid": "project-3a51a40b-8c9e-4126-804",
+        "provider": "gcp"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+        "created_time": 1779387824,
+        "created_time_dt": "2026-05-22T01:23:44.190965",
+        "desc": "**GCP project** has **Cloud Audit Logs** configured to capture administrative operations and data access events for services and principals (*per IAM Audit Logs*, including `ADMIN_READ`, `DATA_READ`, `DATA_WRITE`).",
+        "title": "GCP project has Cloud Audit Logs enabled",
+        "types": [],
+        "uid": "prowler-gcp-iam_audit_logs_enabled-project-3a51a40b-8c9e-4126-804-global-GCP Infrastructure Benchmark"
+    },
+    "resources": [
+        {
+            "region": "global",
+            "data": {
+                "details": "",
+                "metadata": {
+                    "number": 1000412170283,
+                    "id": "project-3a51a40b-8c9e-4126-804",
+                    "name": "GCP Infrastructure Benchmark",
+                    "organization": {
+                        "id": "483422357489",
+                        "name": "organizations/483422357489",
+                        "display_name": null
+                    },
+                    "labels": {},
+                    "lifecycle_state": "ACTIVE"
+                }
+            },
+            "group": {
+                "name": "iam"
+            },
+            "labels": [],
+            "name": "GCP Infrastructure Benchmark",
+            "type": "cloudresourcemanager.googleapis.com/Project",
+            "uid": "project-3a51a40b-8c9e-4126-804"
+        }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+        "account": {
+            "name": "GCP Infrastructure Benchmark",
+            "type": "GCP Account",
+            "type_id": 5,
+            "uid": "project-3a51a40b-8c9e-4126-804",
+            "labels": []
+        },
+        "org": {
+            "uid": "483422357489"
+        },
+        "provider": "gcp",
+        "region": "global"
+    },
+    "remediation": {
+        "desc": "Enable comprehensive **Cloud Audit Logs** for all services and principals, including `ADMIN_READ`, `DATA_READ`, `DATA_WRITE`. *Avoid exemptions.* Set org/folder defaults, centralize and retain logs, enforce least privilege on log access, protect logs from alteration, and alert on anomalous access.",
+        "references": [
+            "https://hub.prowler.com/check/iam_audit_logs_enabled"
+        ]
+    },
+    "risk_details": "Absent or partial audit logging reduces visibility into who accessed data or changed configurations, hindering detection and forensics.\n\nMisused identities can alter IAM to persist access, exfiltrate data, or delete resources, impacting **confidentiality**, **integrity**, and **availability**.",
+    "time": 1779387824,
+    "time_dt": "2026-05-22T01:23:44.190965",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+},{
+    "message": "Cloud Asset Inventory is enabled in project project-3a51a40b-8c9e-4126-804.",
+    "metadata": {
+        "event_code": "iam_cloud_asset_inventory_enabled",
+        "product": {
+            "name": "Prowler",
+            "uid": "prowler",
+            "vendor_name": "Prowler",
+            "version": "5.27.1"
+        },
+        "profiles": [
+            "cloud",
+            "datetime"
+        ],
+        "tenant_uid": "483422357489",
+        "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Cloud Asset Inventory is enabled in project project-3a51a40b-8c9e-4126-804.",
+    "status_id": 1,
+    "unmapped": {
+        "related_url": "",
+        "categories": [
+            "forensics-ready"
+        ],
+        "depends_on": [],
+        "related_to": [],
+        "additional_urls": [
+            "https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudAPI/enabled-cloud-asset-inventory.html",
+            "https://cloud.google.com/asset-inventory/docs"
+        ],
+        "notes": "",
+        "compliance": {
+            "CIS-2.0": [
+                "2.13"
+            ],
+            "CCC-v2025.10": [
+                "CCC.IAM.CN11.AR01"
+            ],
+            "CIS-3.0": [
+                "2.13"
+            ],
+            "SecNumCloud-3.2": [
+                "8.1",
+                "12.2",
+                "13.1",
+                "14.2",
+                "17.5",
+                "18.3"
+            ],
+            "ProwlerThreatScore-1.0": [
+                "3.3.1"
+            ],
+            "ISO27001-2022": [
+                "A.5.1",
+                "A.5.19",
+                "A.5.21",
+                "A.5.25",
+                "A.5.28",
+                "A.5.29",
+                "A.8.7",
+                "A.8.9"
+            ],
+            "CSA-CCM-4.0": [
+                "A&A-04",
+                "DCS-06",
+                "DSP-03"
+            ],
+            "NIS2": [
+                "3.1.3"
+            ],
+            "CIS-4.0": [
+                "2.13"
+            ],
+            "ENS-RD2022": [
+                "op.exp.1.gcp.scc.1",
+                "op.exp.1.r2.gcp.cai.1",
+                "op.exp.1.r3.gcp.cai.1"
+            ],
+            "C5-2025": [
+                "OIS-02.01B"
+            ],
+            "HIPAA": [
+                "164_308_a_1_ii_a"
+            ],
+            "MITRE-ATTACK": [
+                "T1098",
+                "T1580"
+            ],
+            "SOC2": [
+                "cc_1_3",
+                "cc_3_4",
+                "cc_4_2",
+                "cc_6_8",
+                "cc_7_1",
+                "cc_7_3",
+                "cc_8_1"
+            ],
+            "FedRAMP-20x-KSI-Low-25.05C": [
+                "ksi-cmt",
+                "ksi-piy",
+                "ksi-mla-07"
+            ],
+            "RBI-Cyber-Security-Framework": [
+                "annex_i_1_1"
+            ]
+        },
+        "scan_id": "019e4d47-fdbe-729c-a0f6-656f8a966d61",
+        "provider_uid": "project-3a51a40b-8c9e-4126-804",
+        "provider": "gcp"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+        "created_time": 1779387824,
+        "created_time_dt": "2026-05-22T01:23:44.190965",
+        "desc": "**Project service usage** includes the **Cloud Asset Inventory** API (`cloudasset.googleapis.com`), enabling resource and IAM policy inventory with time-series metadata and change history.",
+        "title": "Project has Cloud Asset Inventory API enabled",
+        "types": [],
+        "uid": "prowler-gcp-iam_cloud_asset_inventory_enabled-project-3a51a40b-8c9e-4126-804-global-Cloud Asset Inventory"
+    },
+    "resources": [
+        {
+            "region": "global",
+            "data": {
+                "details": "",
+                "metadata": {
+                    "number": 1000412170283,
+                    "id": "project-3a51a40b-8c9e-4126-804",
+                    "name": "GCP Infrastructure Benchmark",
+                    "organization": {
+                        "id": "483422357489",
+                        "name": "organizations/483422357489",
+                        "display_name": null
+                    },
+                    "labels": {},
+                    "lifecycle_state": "ACTIVE"
+                }
+            },
+            "group": {
+                "name": "iam"
+            },
+            "labels": [],
+            "name": "Cloud Asset Inventory",
+            "type": "serviceusage.googleapis.com/Service",
+            "uid": "cloudasset.googleapis.com"
+        }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+        "account": {
+            "name": "GCP Infrastructure Benchmark",
+            "type": "GCP Account",
+            "type_id": 5,
+            "uid": "project-3a51a40b-8c9e-4126-804",
+            "labels": []
+        },
+        "org": {
+            "uid": "483422357489"
+        },
+        "provider": "gcp",
+        "region": "global"
+    },
+    "remediation": {
+        "desc": "Enable **Cloud Asset Inventory** across all projects *and, if applicable, at the organization level* to maintain authoritative asset and IAM histories. Centralize analysis, retain records per policy, and use the data to enforce **least privilege** and **defense in depth**.",
+        "references": [
+            "https://hub.prowler.com/check/iam_cloud_asset_inventory_enabled"
+        ]
+    },
+    "risk_details": "Without **Cloud Asset Inventory**, gaps in asset and IAM visibility hinder detection of drift and unauthorized changes, weakening access control integrity and risking data confidentiality. Shadow assets and silent privilege escalation can persist, delaying incident response.",
+    "time": 1779387824,
+    "time_dt": "2026-05-22T01:23:44.190965",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+},{
+    "message": "No IAM Users assigned to service roles at project level project-3a51a40b-8c9e-4126-804.",
+    "metadata": {
+        "event_code": "iam_no_service_roles_at_project_level",
+        "product": {
+            "name": "Prowler",
+            "uid": "prowler",
+            "vendor_name": "Prowler",
+            "version": "5.27.1"
+        },
+        "profiles": [
+            "cloud",
+            "datetime"
+        ],
+        "tenant_uid": "483422357489",
+        "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "No IAM Users assigned to service roles at project level project-3a51a40b-8c9e-4126-804.",
+    "status_id": 1,
+    "unmapped": {
+        "related_url": "",
+        "categories": [
+            "identity-access"
+        ],
+        "depends_on": [],
+        "related_to": [],
+        "additional_urls": [
+            "https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudIAM/check-for-iam-users-with-service-roles.html",
+            "https://cloud.google.com/iam/docs/granting-changing-revoking-access",
+            "https://cloud.google.com/iam/docs/best-practices-service-accounts?ref=alphasec.io"
+        ],
+        "notes": "",
+        "compliance": {
+            "CIS-2.0": [
+                "1.6"
+            ],
+            "CCC-v2025.10": [
+                "CCC.Core.CN05.AR01",
+                "CCC.Core.CN05.AR02",
+                "CCC.Core.CN05.AR06",
+                "CCC.RDMS.CN04.AR01",
+                "CCC.IAM.CN01.AR01",
+                "CCC.IAM.CN01.AR02",
+                "CCC.IAM.CN02.AR01",
+                "CCC.IAM.CN02.AR02",
+                "CCC.IAM.CN03.AR01",
+                "CCC.IAM.CN03.AR02"
+            ],
+            "CIS-3.0": [
+                "1.6"
+            ],
+            "SecNumCloud-3.2": [
+                "9.1",
+                "9.3"
+            ],
+            "PCI-4.0": [
+                "1.5.1.31",
+                "7.2.1.16",
+                "7.2.1.19",
+                "7.2.2.17",
+                "7.2.2.19",
+                "7.2.5.7",
+                "7.2.5.10",
+                "7.2.5.13",
+                "7.3.1.7",
+                "7.3.1.12",
+                "7.3.1.13",
+                "7.3.2.13",
+                "7.3.3.10",
+                "7.3.3.12",
+                "7.3.3.13",
+                "8.2.2.6",
+                "8.2.7.11",
+                "8.2.7.13",
+                "8.2.8.9",
+                "8.2.8.15",
+                "8.3.4.11",
+                "8.3.4.12",
+                "8.3.4.13"
+            ],
+            "ProwlerThreatScore-1.0": [
+                "1.3.1"
+            ],
+            "ISO27001-2022": [
+                "A.5.3",
+                "A.5.15",
+                "A.8.2"
+            ],
+            "CSA-CCM-4.0": [
+                "IAM-04",
+                "IAM-05",
+                "IAM-10"
+            ],
+            "NIS2": [
+                "6.2.2.b",
+                "6.7.2.g",
+                "11.1.2.c",
+                "11.2.2.d",
+                "11.3.1",
+                "11.3.2.b"
+            ],
+            "CIS-4.0": [
+                "1.6"
+            ],
+            "ENS-RD2022": [
+                "op.acc.1.r1.gcp.iam.1"
+            ],
+            "C5-2025": [
+                "OIS-02.01B",
+                "OPS-05.02AC"
+            ],
+            "HIPAA": [
+                "164_308_a_1_ii_b",
+                "164_308_a_3_i",
+                "164_308_a_4_i",
+                "164_312_a_1"
+            ],
+            "MITRE-ATTACK": [
+                "T1078",
+                "T1098",
+                "T1556",
+                "T1578",
+                "T1550",
+                "T1606",
+                "T1040",
+                "T1580",
+                "T1538",
+                "T1069"
+            ],
+            "SOC2": [
+                "cc_1_3"
+            ],
+            "FedRAMP-20x-KSI-Low-25.05C": [
+                "ksi-iam"
+            ],
+            "RBI-Cyber-Security-Framework": [
+                "annex_i_7_1"
+            ]
+        },
+        "scan_id": "019e4d47-fdbe-729c-a0f6-656f8a966d61",
+        "provider_uid": "project-3a51a40b-8c9e-4126-804",
+        "provider": "gcp"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+        "created_time": 1779387824,
+        "created_time_dt": "2026-05-22T01:23:44.190965",
+        "desc": "**Google Cloud IAM policies** are inspected for **project-level grants** of `roles/iam.serviceAccountUser` and `roles/iam.serviceAccountTokenCreator` to principals. The focus is on bindings that enable attaching or impersonating service accounts at the project scope rather than on individual service accounts.",
+        "title": "Project has no IAM users assigned the Service Account User or Service Account Token Creator roles at project level",
+        "types": [],
+        "uid": "prowler-gcp-iam_no_service_roles_at_project_level-project-3a51a40b-8c9e-4126-804-global-GCP Infrastructure Benchmark"
+    },
+    "resources": [
+        {
+            "region": "global",
+            "data": {
+                "details": "",
+                "metadata": {
+                    "number": 1000412170283,
+                    "id": "project-3a51a40b-8c9e-4126-804",
+                    "name": "GCP Infrastructure Benchmark",
+                    "organization": {
+                        "id": "483422357489",
+                        "name": "organizations/483422357489",
+                        "display_name": null
+                    },
+                    "labels": {},
+                    "lifecycle_state": "ACTIVE"
+                }
+            },
+            "group": {
+                "name": "iam"
+            },
+            "labels": [],
+            "name": "GCP Infrastructure Benchmark",
+            "type": "cloudresourcemanager.googleapis.com/Project",
+            "uid": "project-3a51a40b-8c9e-4126-804"
+        }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+        "account": {
+            "name": "GCP Infrastructure Benchmark",
+            "type": "GCP Account",
+            "type_id": 5,
+            "uid": "project-3a51a40b-8c9e-4126-804",
+            "labels": []
+        },
+        "org": {
+            "uid": "483422357489"
+        },
+        "provider": "gcp",
+        "region": "global"
+    },
+    "remediation": {
+        "desc": "Assign `roles/iam.serviceAccountUser` and `roles/iam.serviceAccountTokenCreator` only on the specific service account, not at project scope. Enforce **least privilege** and **separation of duties** with per-SA grants, conditional bindings, and time-bound access. Prefer **short-lived impersonation**; review grants regularly.",
+        "references": [
+            "https://hub.prowler.com/check/iam_no_service_roles_at_project_level"
+        ]
+    },
+    "risk_details": "**Project-wide impersonation rights** enable **privilege escalation** and **lateral movement**. Holders can act as any service account, access data across services, modify resources, and persist access. New service accounts inherit exposure, undermining confidentiality and integrity.",
+    "time": 1779387824,
+    "time_dt": "2026-05-22T01:23:44.190965",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+},{
+    "message": "Principle of separation of duties was enforced for KMS-Related Roles in project project-3a51a40b-8c9e-4126-804.",
+    "metadata": {
+        "event_code": "iam_role_kms_enforce_separation_of_duties",
+        "product": {
+            "name": "Prowler",
+            "uid": "prowler",
+            "vendor_name": "Prowler",
+            "version": "5.27.1"
+        },
+        "profiles": [
+            "cloud",
+            "datetime"
+        ],
+        "tenant_uid": "483422357489",
+        "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Principle of separation of duties was enforced for KMS-Related Roles in project project-3a51a40b-8c9e-4126-804.",
+    "status_id": 1,
+    "unmapped": {
+        "related_url": "",
+        "categories": [
+            "identity-access",
+            "encryption"
+        ],
+        "depends_on": [],
+        "related_to": [],
+        "additional_urls": [
+            "https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudIAM/enforce-separation-of-duties-for-kms-related-roles.html",
+            "https://cloud.google.com/kms/docs/separation-of-duties"
+        ],
+        "notes": "",
+        "compliance": {
+            "CIS-2.0": [
+                "1.11"
+            ],
+            "CCC-v2025.10": [
+                "CCC.Core.CN11.AR04",
+                "CCC.Core.CN05.AR01",
+                "CCC.Core.CN05.AR02",
+                "CCC.Core.CN05.AR06",
+                "CCC.KeyMgmt.CN02.AR01"
+            ],
+            "CIS-3.0": [
+                "1.8",
+                "1.11"
+            ],
+            "SecNumCloud-3.2": [
+                "9.3"
+            ],
+            "PCI-4.0": [
+                "3.5.1.1.8",
+                "3.5.1.3.16",
+                "3.6.1.2.8",
+                "3.6.1.3.8",
+                "3.6.1.4.8",
+                "3.6.1.8",
+                "3.7.1.9",
+                "3.7.2.8",
+                "3.7.4.5",
+                "3.7.4.9",
+                "3.7.6.8",
+                "3.7.7.8",
+                "4.2.1.1.21",
+                "7.2.1.10",
+                "7.2.2.10",
+                "7.2.3.6",
+                "7.2.5.6",
+                "7.3.1.6",
+                "7.3.2.6",
+                "7.3.3.5",
+                "7.3.3.6",
+                "8.2.7.5",
+                "8.2.7.6",
+                "8.2.8.8",
+                "8.3.4.6"
+            ],
+            "ProwlerThreatScore-1.0": [
+                "1.2.5",
+                "1.3.2"
+            ],
+            "ISO27001-2022": [
+                "A.5.3",
+                "A.5.15",
+                "A.8.2"
+            ],
+            "CSA-CCM-4.0": [
+                "CEK-14",
+                "IAM-04",
+                "IAM-09",
+                "IAM-10"
+            ],
+            "NIS2": [
+                "1.2.4",
+                "3.1.3",
+                "6.2.2.b",
+                "6.7.2.e",
+                "11.1.2.c",
+                "11.2.2.a",
+                "11.2.2.d",
+                "11.3.1",
+                "11.3.2.b",
+                "11.3.2.c",
+                "11.3.2.d",
+                "11.4.2.b",
+                "11.4.2.c",
+                "11.6.1"
+            ],
+            "CIS-4.0": [
+                "1.8",
+                "1.11"
+            ],
+            "ENS-RD2022": [
+                "op.acc.3.gcp.org.1"
+            ],
+            "C5-2025": [
+                "OIS-02.01B",
+                "OIS-04.01B",
+                "HR-01.01B",
+                "IAM-01.01B",
+                "IAM-06.01B",
+                "IAM-06.02B",
+                "IAM-10.01B",
+                "IAM-10.02B",
+                "CRY-03.01B",
+                "CRY-10.01B",
+                "PSS-05.02B",
+                "PSS-09.01AC"
+            ],
+            "HIPAA": [
+                "164_308_a_3_i"
+            ],
+            "MITRE-ATTACK": [
+                "T1078",
+                "T1098",
+                "T1556",
+                "T1578",
+                "T1550",
+                "T1606",
+                "T1040",
+                "T1087",
+                "T1580",
+                "T1538",
+                "T1069"
+            ],
+            "SOC2": [
+                "cc_1_3",
+                "cc_6_3"
+            ],
+            "FedRAMP-20x-KSI-Low-25.05C": [
+                "ksi-iam"
+            ],
+            "RBI-Cyber-Security-Framework": [
+                "annex_i_7_1"
+            ]
+        },
+        "scan_id": "019e4d47-fdbe-729c-a0f6-656f8a966d61",
+        "provider_uid": "project-3a51a40b-8c9e-4126-804",
+        "provider": "gcp"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+        "created_time": 1779387824,
+        "created_time_dt": "2026-05-22T01:23:44.190965",
+        "desc": "Project IAM assignments are analyzed for **Cloud KMS** separation of duties: principals simultaneously granted `roles/cloudkms.admin` and any of `roles/cloudkms.cryptoKeyEncrypterDecrypter`, `roles/cloudkms.cryptoKeyEncrypter`, or `roles/cloudkms.cryptoKeyDecrypter`.",
+        "title": "Project members are not assigned both Cloud KMS Admin and CryptoKey Encrypter/Decrypter roles",
+        "types": [],
+        "uid": "prowler-gcp-iam_role_kms_enforce_separation_of_duties-project-3a51a40b-8c9e-4126-804-global-GCP Infrastructure Benchmark"
+    },
+    "resources": [
+        {
+            "region": "global",
+            "data": {
+                "details": "",
+                "metadata": {
+                    "number": 1000412170283,
+                    "id": "project-3a51a40b-8c9e-4126-804",
+                    "name": "GCP Infrastructure Benchmark",
+                    "organization": {
+                        "id": "483422357489",
+                        "name": "organizations/483422357489",
+                        "display_name": null
+                    },
+                    "labels": {},
+                    "lifecycle_state": "ACTIVE"
+                }
+            },
+            "group": {
+                "name": "iam"
+            },
+            "labels": [],
+            "name": "GCP Infrastructure Benchmark",
+            "type": "cloudresourcemanager.googleapis.com/Project",
+            "uid": "project-3a51a40b-8c9e-4126-804"
+        }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+        "account": {
+            "name": "GCP Infrastructure Benchmark",
+            "type": "GCP Account",
+            "type_id": 5,
+            "uid": "project-3a51a40b-8c9e-4126-804",
+            "labels": []
+        },
+        "org": {
+            "uid": "483422357489"
+        },
+        "provider": "gcp",
+        "region": "global"
+    },
+    "remediation": {
+        "desc": "Apply **least privilege** and **separation of duties**:\n- Never combine `roles/cloudkms.admin` with any `roles/cloudkms.cryptoKey*`\n- Isolate key management and usage in dedicated projects\n- Require approvals, log all key access, and monitor\n- Avoid broad `roles/owner` on key scopes",
+        "references": [
+            "https://hub.prowler.com/check/iam_role_kms_enforce_separation_of_duties"
+        ]
+    },
+    "risk_details": "Combining key management and key usage undermines **confidentiality**, **integrity**, and **availability**:\n- Unauthorized decryption of sensitive data\n- Tampering with policies or rotation to conceal access\n- Disabling or destroying keys, causing outages\n\nThis concentration of power reduces oversight and auditability.",
+    "time": 1779387824,
+    "time_dt": "2026-05-22T01:23:44.190965",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+},{
+    "message": "Principle of separation of duties was not enforced for Service-Account Related Roles in project project-3a51a40b-8c9e-4126-804 in members serviceAccount:github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com.",
+    "metadata": {
+        "event_code": "iam_role_sa_enforce_separation_of_duties",
+        "product": {
+            "name": "Prowler",
+            "uid": "prowler",
+            "vendor_name": "Prowler",
+            "version": "5.27.1"
+        },
+        "profiles": [
+            "cloud",
+            "datetime"
+        ],
+        "tenant_uid": "483422357489",
+        "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Principle of separation of duties was not enforced for Service-Account Related Roles in project project-3a51a40b-8c9e-4126-804 in members serviceAccount:github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com.",
+    "status_id": 1,
+    "unmapped": {
+        "related_url": "",
+        "categories": [
+            "identity-access"
+        ],
+        "depends_on": [],
+        "related_to": [],
+        "additional_urls": [
+            "https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudIAM/enforce-separation-of-duties-for-service-account-roles.html",
+            "https://docs.cloud.google.com/iam/docs/service-account-overview",
+            "https://cloud.google.com/iam/docs/understanding-roles"
+        ],
+        "notes": "",
+        "compliance": {
+            "CIS-2.0": [
+                "1.8"
+            ],
+            "CCC-v2025.10": [
+                "CCC.Core.CN05.AR01",
+                "CCC.Core.CN05.AR02",
+                "CCC.Core.CN05.AR06",
+                "CCC.IAM.CN03.AR01",
+                "CCC.IAM.CN03.AR02"
+            ],
+            "SecNumCloud-3.2": [
+                "9.1",
+                "9.3"
+            ],
+            "PCI-4.0": [
+                "7.2.1.16",
+                "7.2.1.19",
+                "7.2.2.19",
+                "7.2.5.13",
+                "7.3.1.7",
+                "7.3.1.12",
+                "7.3.1.13",
+                "7.3.3.12",
+                "8.2.7.11",
+                "8.2.7.13",
+                "8.3.4.11"
+            ],
+            "ISO27001-2022": [
+                "A.5.3",
+                "A.5.15",
+                "A.5.18",
+                "A.8.2"
+            ],
+            "CSA-CCM-4.0": [
+                "IAM-04",
+                "IAM-09",
+                "IAM-10"
+            ],
+            "NIS2": [
+                "1.2.4",
+                "3.1.3",
+                "6.2.2.b",
+                "11.1.2.c",
+                "11.2.2.a",
+                "11.2.2.d",
+                "11.3.1",
+                "11.3.2.b",
+                "11.3.2.c",
+                "11.3.2.d",
+                "11.4.2.b",
+                "11.4.2.c"
+            ],
+            "ENS-RD2022": [
+                "op.acc.3.gcp.org.1"
+            ],
+            "C5-2025": [
+                "OIS-02.01B",
+                "OIS-04.01B",
+                "HR-01.01B",
+                "IAM-01.01B",
+                "IAM-06.01B",
+                "IAM-06.02B",
+                "IAM-10.01B",
+                "IAM-10.02B",
+                "PSS-09.01AC"
+            ],
+            "HIPAA": [
+                "164_308_a_3_i"
+            ],
+            "MITRE-ATTACK": [
+                "T1078",
+                "T1098",
+                "T1556",
+                "T1578",
+                "T1550",
+                "T1606",
+                "T1040",
+                "T1087",
+                "T1580",
+                "T1538",
+                "T1069"
+            ],
+            "SOC2": [
+                "cc_1_3",
+                "cc_6_3"
+            ],
+            "FedRAMP-20x-KSI-Low-25.05C": [
+                "ksi-iam"
+            ],
+            "RBI-Cyber-Security-Framework": [
+                "annex_i_7_1"
+            ]
+        },
+        "scan_id": "019e4d47-fdbe-729c-a0f6-656f8a966d61",
+        "provider_uid": "project-3a51a40b-8c9e-4126-804",
+        "provider": "gcp"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+        "created_time": 1779387824,
+        "created_time_dt": "2026-05-22T01:23:44.190965",
+        "desc": "Google Cloud IAM policies are evaluated to find principals granted both `roles/iam.serviceAccountAdmin` and `roles/iam.serviceAccountUser` within a project. **Service-account related roles** are expected to be segregated so that service account lifecycle management is distinct from their use or impersonation.",
+        "title": "Project enforces separation of duties for Service Account Admin and Service Account User roles",
+        "types": [],
+        "uid": "prowler-gcp-iam_role_sa_enforce_separation_of_duties-project-3a51a40b-8c9e-4126-804-global-GCP Infrastructure Benchmark"
+    },
+    "resources": [
+        {
+            "region": "global",
+            "data": {
+                "details": "",
+                "metadata": {
+                    "number": 1000412170283,
+                    "id": "project-3a51a40b-8c9e-4126-804",
+                    "name": "GCP Infrastructure Benchmark",
+                    "organization": {
+                        "id": "483422357489",
+                        "name": "organizations/483422357489",
+                        "display_name": null
+                    },
+                    "labels": {},
+                    "lifecycle_state": "ACTIVE"
+                }
+            },
+            "group": {
+                "name": "iam"
+            },
+            "labels": [],
+            "name": "GCP Infrastructure Benchmark",
+            "type": "cloudresourcemanager.googleapis.com/Project",
+            "uid": "project-3a51a40b-8c9e-4126-804"
+        }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+        "account": {
+            "name": "GCP Infrastructure Benchmark",
+            "type": "GCP Account",
+            "type_id": 5,
+            "uid": "project-3a51a40b-8c9e-4126-804",
+            "labels": []
+        },
+        "org": {
+            "uid": "483422357489"
+        },
+        "provider": "gcp",
+        "region": "global"
+    },
+    "remediation": {
+        "desc": "Enforce separation of duties: assign `roles/iam.serviceAccountAdmin` for lifecycle tasks and `roles/iam.serviceAccountUser` for attach/impersonate, never both to one principal.\n- Apply **least privilege** with narrow scope and conditions\n- Use temporary elevation/approvals\n- Regularly audit IAM bindings and logs",
+        "references": [
+            "https://hub.prowler.com/check/iam_role_sa_enforce_separation_of_duties"
+        ]
+    },
+    "risk_details": "With both roles, a principal can create or modify service accounts and then use or attach them to workloads, enabling unchecked impersonation. This endangers confidentiality (expanded data access), integrity (policy/workload changes), and availability (persistence or sabotage via privileged automation).",
+    "time": 1779387824,
+    "time_dt": "2026-05-22T01:23:44.190965",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+},{
+    "message": "Account project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com has no administrative privileges.",
+    "metadata": {
+        "event_code": "iam_sa_no_administrative_privileges",
+        "product": {
+            "name": "Prowler",
+            "uid": "prowler",
+            "vendor_name": "Prowler",
+            "version": "5.27.1"
+        },
+        "profiles": [
+            "cloud",
+            "datetime"
+        ],
+        "tenant_uid": "483422357489",
+        "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Account project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com has no administrative privileges.",
+    "status_id": 1,
+    "unmapped": {
+        "related_url": "",
+        "categories": [
+            "identity-access"
+        ],
+        "depends_on": [],
+        "related_to": [],
+        "additional_urls": [
+            "https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudIAM/restrict-admin-access-for-service-accounts.html",
+            "https://cloud.google.com/iam/docs/manage-access-service-accounts"
+        ],
+        "notes": "",
+        "compliance": {
+            "CIS-2.0": [
+                "1.5"
+            ],
+            "CCC-v2025.10": [
+                "CCC.Core.CN05.AR01",
+                "CCC.Core.CN05.AR02",
+                "CCC.Core.CN05.AR06",
+                "CCC.Monitor.CN06.AR01",
+                "CCC.Vector.CN02.AR01",
+                "CCC.IAM.CN02.AR01",
+                "CCC.IAM.CN02.AR02",
+                "CCC.IAM.CN04.AR01"
+            ],
+            "CIS-3.0": [
+                "1.5"
+            ],
+            "SecNumCloud-3.2": [
+                "9.1",
+                "9.3"
+            ],
+            "PCI-4.0": [
+                "1.5.1.31",
+                "7.2.1.5",
+                "7.2.1.11",
+                "7.2.1.14",
+                "7.2.1.15",
+                "7.2.1.16",
+                "7.2.1.19",
+                "7.2.2.5",
+                "7.2.2.14",
+                "7.2.2.15",
+                "7.2.2.16",
+                "7.2.2.17",
+                "7.2.2.19",
+                "7.2.3.7",
+                "7.2.5.3",
+                "7.2.5.7",
+                "7.2.5.10",
+                "7.2.5.11",
+                "7.2.5.12",
+                "7.2.5.13",
+                "7.3.1.3",
+                "7.3.1.7",
+                "7.3.1.10",
+                "7.3.1.11",
+                "7.3.1.12",
+                "7.3.1.13",
+                "7.3.2.3",
+                "7.3.2.7",
+                "7.3.2.8",
+                "7.3.2.10",
+                "7.3.2.11",
+                "7.3.2.13",
+                "7.3.3.3",
+                "7.3.3.7",
+                "7.3.3.10",
+                "7.3.3.11",
+                "7.3.3.12",
+                "7.3.3.13",
+                "8.2.1.4",
+                "8.2.2.6",
+                "8.2.5.4",
+                "8.2.7.3",
+                "8.2.7.10",
+                "8.2.7.11",
+                "8.2.7.13",
+                "8.2.8.5",
+                "8.2.8.9",
+                "8.2.8.12",
+                "8.2.8.13",
+                "8.2.8.15",
+                "8.3.4.3",
+                "8.3.4.10",
+                "8.3.4.11",
+                "8.3.4.12",
+                "8.3.4.13"
+            ],
+            "ProwlerThreatScore-1.0": [
+                "1.2.2"
+            ],
+            "ISO27001-2022": [
+                "A.5.15",
+                "A.5.18",
+                "A.8.2",
+                "A.8.3"
+            ],
+            "CSA-CCM-4.0": [
+                "IAM-05",
+                "IAM-09",
+                "IAM-10",
+                "IAM-16"
+            ],
+            "NIS2": [
+                "3.2.3.e",
+                "6.2.2.b",
+                "6.7.2.e",
+                "6.7.2.g",
+                "11.1.2.c",
+                "11.2.2.a",
+                "11.2.2.d",
+                "11.3.1",
+                "11.3.2.b",
+                "11.3.2.c",
+                "11.3.2.d",
+                "11.4.2.a",
+                "11.4.2.c"
+            ],
+            "CIS-4.0": [
+                "1.5"
+            ],
+            "ENS-RD2022": [
+                "op.acc.3.gcp.iam.1",
+                "opc.acc.4.gcp.iam.1"
+            ],
+            "C5-2025": [
+                "HR-01.01B",
+                "OPS-05.02AC",
+                "IAM-01.01B",
+                "IAM-06.01B"
+            ],
+            "HIPAA": [
+                "164_308_a_1_ii_b",
+                "164_308_a_3_i",
+                "164_308_a_4_i",
+                "164_312_a_1"
+            ],
+            "MITRE-ATTACK": [
+                "T1078",
+                "T1098",
+                "T1556",
+                "T1578",
+                "T1550",
+                "T1606",
+                "T1040",
+                "T1087",
+                "T1580",
+                "T1538",
+                "T1069"
+            ],
+            "SOC2": [
+                "cc_1_3",
+                "cc_6_3"
+            ],
+            "FedRAMP-20x-KSI-Low-25.05C": [
+                "ksi-iam"
+            ],
+            "RBI-Cyber-Security-Framework": [
+                "annex_i_7_1"
+            ]
+        },
+        "scan_id": "019e4d47-fdbe-729c-a0f6-656f8a966d61",
+        "provider_uid": "project-3a51a40b-8c9e-4126-804",
+        "provider": "gcp"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+        "created_time": 1779387824,
+        "created_time_dt": "2026-05-22T01:23:44.190965",
+        "desc": "Google Cloud service accounts with **high-privilege IAM roles** are identified, including `roles/owner`, `roles/editor`, or any role containing `admin`. The evaluation looks for service accounts bound to these roles in IAM policies across the project hierarchy.",
+        "title": "Service account has no administrative privileges",
+        "types": [],
+        "uid": "prowler-gcp-iam_sa_no_administrative_privileges-project-3a51a40b-8c9e-4126-804-global-projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com"
+    },
+    "resources": [
+        {
+            "region": "global",
+            "data": {
+                "details": "",
+                "metadata": {
+                    "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com",
+                    "email": "project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com",
+                    "display_name": "App Engine default service account",
+                    "keys": [
+                        {
+                            "name": "eeea995a06c025d12024c015fd365096e63e31a7",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "SYSTEM_MANAGED",
+                            "valid_after": "2026-05-13 20:01:56",
+                            "valid_before": "2026-05-30 20:01:56"
+                        }
+                    ],
+                    "project_id": "project-3a51a40b-8c9e-4126-804",
+                    "uniqueId": "106984744873912285255"
+                }
+            },
+            "group": {
+                "name": "iam"
+            },
+            "labels": [],
+            "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com",
+            "type": "iam.googleapis.com/ServiceAccount",
+            "uid": "project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com"
+        }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+        "account": {
+            "name": "GCP Infrastructure Benchmark",
+            "type": "GCP Account",
+            "type_id": 5,
+            "uid": "project-3a51a40b-8c9e-4126-804",
+            "labels": []
+        },
+        "org": {
+            "uid": "483422357489"
+        },
+        "provider": "gcp",
+        "region": "global"
+    },
+    "remediation": {
+        "desc": "Apply **least privilege**: replace `roles/owner`, `roles/editor`, and roles containing `admin` with narrowly scoped predefined or custom roles. Use **separation of duties**, **temporary elevation**, and **IAM Conditions** to limit scope and time. Prefer **impersonation** over long-lived keys and monitor SA usage.",
+        "references": [
+            "https://hub.prowler.com/check/iam_sa_no_administrative_privileges"
+        ]
+    },
+    "risk_details": "Over-privileged service accounts jeopardize the CIA triad:\n- Confidentiality: data can be read and exfiltrated\n- Integrity: configs, IAM, and code can be altered\n- Availability: resources can be deleted or halted\n\nCompromise via key theft or impersonation enables lateral movement and persistence.",
+    "time": 1779387824,
+    "time_dt": "2026-05-22T01:23:44.190965",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+},{
+    "message": "Account 1000412170283-compute@developer.gserviceaccount.com has no administrative privileges.",
+    "metadata": {
+        "event_code": "iam_sa_no_administrative_privileges",
+        "product": {
+            "name": "Prowler",
+            "uid": "prowler",
+            "vendor_name": "Prowler",
+            "version": "5.27.1"
+        },
+        "profiles": [
+            "cloud",
+            "datetime"
+        ],
+        "tenant_uid": "483422357489",
+        "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Account 1000412170283-compute@developer.gserviceaccount.com has no administrative privileges.",
+    "status_id": 1,
+    "unmapped": {
+        "related_url": "",
+        "categories": [
+            "identity-access"
+        ],
+        "depends_on": [],
+        "related_to": [],
+        "additional_urls": [
+            "https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudIAM/restrict-admin-access-for-service-accounts.html",
+            "https://cloud.google.com/iam/docs/manage-access-service-accounts"
+        ],
+        "notes": "",
+        "compliance": {
+            "CIS-2.0": [
+                "1.5"
+            ],
+            "CCC-v2025.10": [
+                "CCC.Core.CN05.AR01",
+                "CCC.Core.CN05.AR02",
+                "CCC.Core.CN05.AR06",
+                "CCC.Monitor.CN06.AR01",
+                "CCC.Vector.CN02.AR01",
+                "CCC.IAM.CN02.AR01",
+                "CCC.IAM.CN02.AR02",
+                "CCC.IAM.CN04.AR01"
+            ],
+            "CIS-3.0": [
+                "1.5"
+            ],
+            "SecNumCloud-3.2": [
+                "9.1",
+                "9.3"
+            ],
+            "PCI-4.0": [
+                "1.5.1.31",
+                "7.2.1.5",
+                "7.2.1.11",
+                "7.2.1.14",
+                "7.2.1.15",
+                "7.2.1.16",
+                "7.2.1.19",
+                "7.2.2.5",
+                "7.2.2.14",
+                "7.2.2.15",
+                "7.2.2.16",
+                "7.2.2.17",
+                "7.2.2.19",
+                "7.2.3.7",
+                "7.2.5.3",
+                "7.2.5.7",
+                "7.2.5.10",
+                "7.2.5.11",
+                "7.2.5.12",
+                "7.2.5.13",
+                "7.3.1.3",
+                "7.3.1.7",
+                "7.3.1.10",
+                "7.3.1.11",
+                "7.3.1.12",
+                "7.3.1.13",
+                "7.3.2.3",
+                "7.3.2.7",
+                "7.3.2.8",
+                "7.3.2.10",
+                "7.3.2.11",
+                "7.3.2.13",
+                "7.3.3.3",
+                "7.3.3.7",
+                "7.3.3.10",
+                "7.3.3.11",
+                "7.3.3.12",
+                "7.3.3.13",
+                "8.2.1.4",
+                "8.2.2.6",
+                "8.2.5.4",
+                "8.2.7.3",
+                "8.2.7.10",
+                "8.2.7.11",
+                "8.2.7.13",
+                "8.2.8.5",
+                "8.2.8.9",
+                "8.2.8.12",
+                "8.2.8.13",
+                "8.2.8.15",
+                "8.3.4.3",
+                "8.3.4.10",
+                "8.3.4.11",
+                "8.3.4.12",
+                "8.3.4.13"
+            ],
+            "ProwlerThreatScore-1.0": [
+                "1.2.2"
+            ],
+            "ISO27001-2022": [
+                "A.5.15",
+                "A.5.18",
+                "A.8.2",
+                "A.8.3"
+            ],
+            "CSA-CCM-4.0": [
+                "IAM-05",
+                "IAM-09",
+                "IAM-10",
+                "IAM-16"
+            ],
+            "NIS2": [
+                "3.2.3.e",
+                "6.2.2.b",
+                "6.7.2.e",
+                "6.7.2.g",
+                "11.1.2.c",
+                "11.2.2.a",
+                "11.2.2.d",
+                "11.3.1",
+                "11.3.2.b",
+                "11.3.2.c",
+                "11.3.2.d",
+                "11.4.2.a",
+                "11.4.2.c"
+            ],
+            "CIS-4.0": [
+                "1.5"
+            ],
+            "ENS-RD2022": [
+                "op.acc.3.gcp.iam.1",
+                "opc.acc.4.gcp.iam.1"
+            ],
+            "C5-2025": [
+                "HR-01.01B",
+                "OPS-05.02AC",
+                "IAM-01.01B",
+                "IAM-06.01B"
+            ],
+            "HIPAA": [
+                "164_308_a_1_ii_b",
+                "164_308_a_3_i",
+                "164_308_a_4_i",
+                "164_312_a_1"
+            ],
+            "MITRE-ATTACK": [
+                "T1078",
+                "T1098",
+                "T1556",
+                "T1578",
+                "T1550",
+                "T1606",
+                "T1040",
+                "T1087",
+                "T1580",
+                "T1538",
+                "T1069"
+            ],
+            "SOC2": [
+                "cc_1_3",
+                "cc_6_3"
+            ],
+            "FedRAMP-20x-KSI-Low-25.05C": [
+                "ksi-iam"
+            ],
+            "RBI-Cyber-Security-Framework": [
+                "annex_i_7_1"
+            ]
+        },
+        "scan_id": "019e4d47-fdbe-729c-a0f6-656f8a966d61",
+        "provider_uid": "project-3a51a40b-8c9e-4126-804",
+        "provider": "gcp"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+        "created_time": 1779387824,
+        "created_time_dt": "2026-05-22T01:23:44.190965",
+        "desc": "Google Cloud service accounts with **high-privilege IAM roles** are identified, including `roles/owner`, `roles/editor`, or any role containing `admin`. The evaluation looks for service accounts bound to these roles in IAM policies across the project hierarchy.",
+        "title": "Service account has no administrative privileges",
+        "types": [],
+        "uid": "prowler-gcp-iam_sa_no_administrative_privileges-project-3a51a40b-8c9e-4126-804-global-projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/1000412170283-compute@developer.gserviceaccount.com"
+    },
+    "resources": [
+        {
+            "region": "global",
+            "data": {
+                "details": "",
+                "metadata": {
+                    "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/1000412170283-compute@developer.gserviceaccount.com",
+                    "email": "1000412170283-compute@developer.gserviceaccount.com",
+                    "display_name": "Compute Engine default service account",
+                    "keys": [
+                        {
+                            "name": "968b1f0c148ed1d630a21241bf37847f2e1b6e61",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "SYSTEM_MANAGED",
+                            "valid_after": "2026-05-10 19:51:00",
+                            "valid_before": "2026-05-27 19:51:00"
+                        },
+                        {
+                            "name": "aee3a03b77465a2a9eb7a712af08aec333445747",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "SYSTEM_MANAGED",
+                            "valid_after": "2026-05-19 19:51:00",
+                            "valid_before": "2026-06-04 19:51:00"
+                        }
+                    ],
+                    "project_id": "project-3a51a40b-8c9e-4126-804",
+                    "uniqueId": "106265122513052664359"
+                }
+            },
+            "group": {
+                "name": "iam"
+            },
+            "labels": [],
+            "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/1000412170283-compute@developer.gserviceaccount.com",
+            "type": "iam.googleapis.com/ServiceAccount",
+            "uid": "1000412170283-compute@developer.gserviceaccount.com"
+        }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+        "account": {
+            "name": "GCP Infrastructure Benchmark",
+            "type": "GCP Account",
+            "type_id": 5,
+            "uid": "project-3a51a40b-8c9e-4126-804",
+            "labels": []
+        },
+        "org": {
+            "uid": "483422357489"
+        },
+        "provider": "gcp",
+        "region": "global"
+    },
+    "remediation": {
+        "desc": "Apply **least privilege**: replace `roles/owner`, `roles/editor`, and roles containing `admin` with narrowly scoped predefined or custom roles. Use **separation of duties**, **temporary elevation**, and **IAM Conditions** to limit scope and time. Prefer **impersonation** over long-lived keys and monitor SA usage.",
+        "references": [
+            "https://hub.prowler.com/check/iam_sa_no_administrative_privileges"
+        ]
+    },
+    "risk_details": "Over-privileged service accounts jeopardize the CIA triad:\n- Confidentiality: data can be read and exfiltrated\n- Integrity: configs, IAM, and code can be altered\n- Availability: resources can be deleted or halted\n\nCompromise via key theft or impersonation enables lateral movement and persistence.",
+    "time": 1779387824,
+    "time_dt": "2026-05-22T01:23:44.190965",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+},{
+    "message": "Account app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com has no administrative privileges.",
+    "metadata": {
+        "event_code": "iam_sa_no_administrative_privileges",
+        "product": {
+            "name": "Prowler",
+            "uid": "prowler",
+            "vendor_name": "Prowler",
+            "version": "5.27.1"
+        },
+        "profiles": [
+            "cloud",
+            "datetime"
+        ],
+        "tenant_uid": "483422357489",
+        "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Account app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com has no administrative privileges.",
+    "status_id": 1,
+    "unmapped": {
+        "related_url": "",
+        "categories": [
+            "identity-access"
+        ],
+        "depends_on": [],
+        "related_to": [],
+        "additional_urls": [
+            "https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudIAM/restrict-admin-access-for-service-accounts.html",
+            "https://cloud.google.com/iam/docs/manage-access-service-accounts"
+        ],
+        "notes": "",
+        "compliance": {
+            "CIS-2.0": [
+                "1.5"
+            ],
+            "CCC-v2025.10": [
+                "CCC.Core.CN05.AR01",
+                "CCC.Core.CN05.AR02",
+                "CCC.Core.CN05.AR06",
+                "CCC.Monitor.CN06.AR01",
+                "CCC.Vector.CN02.AR01",
+                "CCC.IAM.CN02.AR01",
+                "CCC.IAM.CN02.AR02",
+                "CCC.IAM.CN04.AR01"
+            ],
+            "CIS-3.0": [
+                "1.5"
+            ],
+            "SecNumCloud-3.2": [
+                "9.1",
+                "9.3"
+            ],
+            "PCI-4.0": [
+                "1.5.1.31",
+                "7.2.1.5",
+                "7.2.1.11",
+                "7.2.1.14",
+                "7.2.1.15",
+                "7.2.1.16",
+                "7.2.1.19",
+                "7.2.2.5",
+                "7.2.2.14",
+                "7.2.2.15",
+                "7.2.2.16",
+                "7.2.2.17",
+                "7.2.2.19",
+                "7.2.3.7",
+                "7.2.5.3",
+                "7.2.5.7",
+                "7.2.5.10",
+                "7.2.5.11",
+                "7.2.5.12",
+                "7.2.5.13",
+                "7.3.1.3",
+                "7.3.1.7",
+                "7.3.1.10",
+                "7.3.1.11",
+                "7.3.1.12",
+                "7.3.1.13",
+                "7.3.2.3",
+                "7.3.2.7",
+                "7.3.2.8",
+                "7.3.2.10",
+                "7.3.2.11",
+                "7.3.2.13",
+                "7.3.3.3",
+                "7.3.3.7",
+                "7.3.3.10",
+                "7.3.3.11",
+                "7.3.3.12",
+                "7.3.3.13",
+                "8.2.1.4",
+                "8.2.2.6",
+                "8.2.5.4",
+                "8.2.7.3",
+                "8.2.7.10",
+                "8.2.7.11",
+                "8.2.7.13",
+                "8.2.8.5",
+                "8.2.8.9",
+                "8.2.8.12",
+                "8.2.8.13",
+                "8.2.8.15",
+                "8.3.4.3",
+                "8.3.4.10",
+                "8.3.4.11",
+                "8.3.4.12",
+                "8.3.4.13"
+            ],
+            "ProwlerThreatScore-1.0": [
+                "1.2.2"
+            ],
+            "ISO27001-2022": [
+                "A.5.15",
+                "A.5.18",
+                "A.8.2",
+                "A.8.3"
+            ],
+            "CSA-CCM-4.0": [
+                "IAM-05",
+                "IAM-09",
+                "IAM-10",
+                "IAM-16"
+            ],
+            "NIS2": [
+                "3.2.3.e",
+                "6.2.2.b",
+                "6.7.2.e",
+                "6.7.2.g",
+                "11.1.2.c",
+                "11.2.2.a",
+                "11.2.2.d",
+                "11.3.1",
+                "11.3.2.b",
+                "11.3.2.c",
+                "11.3.2.d",
+                "11.4.2.a",
+                "11.4.2.c"
+            ],
+            "CIS-4.0": [
+                "1.5"
+            ],
+            "ENS-RD2022": [
+                "op.acc.3.gcp.iam.1",
+                "opc.acc.4.gcp.iam.1"
+            ],
+            "C5-2025": [
+                "HR-01.01B",
+                "OPS-05.02AC",
+                "IAM-01.01B",
+                "IAM-06.01B"
+            ],
+            "HIPAA": [
+                "164_308_a_1_ii_b",
+                "164_308_a_3_i",
+                "164_308_a_4_i",
+                "164_312_a_1"
+            ],
+            "MITRE-ATTACK": [
+                "T1078",
+                "T1098",
+                "T1556",
+                "T1578",
+                "T1550",
+                "T1606",
+                "T1040",
+                "T1087",
+                "T1580",
+                "T1538",
+                "T1069"
+            ],
+            "SOC2": [
+                "cc_1_3",
+                "cc_6_3"
+            ],
+            "FedRAMP-20x-KSI-Low-25.05C": [
+                "ksi-iam"
+            ],
+            "RBI-Cyber-Security-Framework": [
+                "annex_i_7_1"
+            ]
+        },
+        "scan_id": "019e4d47-fdbe-729c-a0f6-656f8a966d61",
+        "provider_uid": "project-3a51a40b-8c9e-4126-804",
+        "provider": "gcp"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+        "created_time": 1779387824,
+        "created_time_dt": "2026-05-22T01:23:44.190965",
+        "desc": "Google Cloud service accounts with **high-privilege IAM roles** are identified, including `roles/owner`, `roles/editor`, or any role containing `admin`. The evaluation looks for service accounts bound to these roles in IAM policies across the project hierarchy.",
+        "title": "Service account has no administrative privileges",
+        "types": [],
+        "uid": "prowler-gcp-iam_sa_no_administrative_privileges-project-3a51a40b-8c9e-4126-804-global-projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com"
+    },
+    "resources": [
+        {
+            "region": "global",
+            "data": {
+                "details": "",
+                "metadata": {
+                    "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+                    "email": "app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+                    "display_name": "Application Service Account (Least Privilege)",
+                    "keys": [
+                        {
+                            "name": "b3b154b8d7a118e2b9bb500a879955916929a422",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "SYSTEM_MANAGED",
+                            "valid_after": "2026-05-18 09:54:18",
+                            "valid_before": "2028-05-24 18:43:24"
+                        }
+                    ],
+                    "project_id": "project-3a51a40b-8c9e-4126-804",
+                    "uniqueId": "107067271762907184914"
+                }
+            },
+            "group": {
+                "name": "iam"
+            },
+            "labels": [],
+            "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+            "type": "iam.googleapis.com/ServiceAccount",
+            "uid": "app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com"
+        }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+        "account": {
+            "name": "GCP Infrastructure Benchmark",
+            "type": "GCP Account",
+            "type_id": 5,
+            "uid": "project-3a51a40b-8c9e-4126-804",
+            "labels": []
+        },
+        "org": {
+            "uid": "483422357489"
+        },
+        "provider": "gcp",
+        "region": "global"
+    },
+    "remediation": {
+        "desc": "Apply **least privilege**: replace `roles/owner`, `roles/editor`, and roles containing `admin` with narrowly scoped predefined or custom roles. Use **separation of duties**, **temporary elevation**, and **IAM Conditions** to limit scope and time. Prefer **impersonation** over long-lived keys and monitor SA usage.",
+        "references": [
+            "https://hub.prowler.com/check/iam_sa_no_administrative_privileges"
+        ]
+    },
+    "risk_details": "Over-privileged service accounts jeopardize the CIA triad:\n- Confidentiality: data can be read and exfiltrated\n- Integrity: configs, IAM, and code can be altered\n- Availability: resources can be deleted or halted\n\nCompromise via key theft or impersonation enables lateral movement and persistence.",
+    "time": 1779387824,
+    "time_dt": "2026-05-22T01:23:44.190965",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+},{
+    "message": "Account github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com has administrative privileges with roles/storage.admin.",
+    "metadata": {
+        "event_code": "iam_sa_no_administrative_privileges",
+        "product": {
+            "name": "Prowler",
+            "uid": "prowler",
+            "vendor_name": "Prowler",
+            "version": "5.27.1"
+        },
+        "profiles": [
+            "cloud",
+            "datetime"
+        ],
+        "tenant_uid": "483422357489",
+        "version": "1.5.0"
+    },
+    "severity_id": 4,
+    "severity": "High",
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Account github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com has administrative privileges with roles/storage.admin.",
+    "status_id": 1,
+    "unmapped": {
+        "related_url": "",
+        "categories": [
+            "identity-access"
+        ],
+        "depends_on": [],
+        "related_to": [],
+        "additional_urls": [
+            "https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudIAM/restrict-admin-access-for-service-accounts.html",
+            "https://cloud.google.com/iam/docs/manage-access-service-accounts"
+        ],
+        "notes": "",
+        "compliance": {
+            "CIS-2.0": [
+                "1.5"
+            ],
+            "CCC-v2025.10": [
+                "CCC.Core.CN05.AR01",
+                "CCC.Core.CN05.AR02",
+                "CCC.Core.CN05.AR06",
+                "CCC.Monitor.CN06.AR01",
+                "CCC.Vector.CN02.AR01",
+                "CCC.IAM.CN02.AR01",
+                "CCC.IAM.CN02.AR02",
+                "CCC.IAM.CN04.AR01"
+            ],
+            "CIS-3.0": [
+                "1.5"
+            ],
+            "SecNumCloud-3.2": [
+                "9.1",
+                "9.3"
+            ],
+            "PCI-4.0": [
+                "1.5.1.31",
+                "7.2.1.5",
+                "7.2.1.11",
+                "7.2.1.14",
+                "7.2.1.15",
+                "7.2.1.16",
+                "7.2.1.19",
+                "7.2.2.5",
+                "7.2.2.14",
+                "7.2.2.15",
+                "7.2.2.16",
+                "7.2.2.17",
+                "7.2.2.19",
+                "7.2.3.7",
+                "7.2.5.3",
+                "7.2.5.7",
+                "7.2.5.10",
+                "7.2.5.11",
+                "7.2.5.12",
+                "7.2.5.13",
+                "7.3.1.3",
+                "7.3.1.7",
+                "7.3.1.10",
+                "7.3.1.11",
+                "7.3.1.12",
+                "7.3.1.13",
+                "7.3.2.3",
+                "7.3.2.7",
+                "7.3.2.8",
+                "7.3.2.10",
+                "7.3.2.11",
+                "7.3.2.13",
+                "7.3.3.3",
+                "7.3.3.7",
+                "7.3.3.10",
+                "7.3.3.11",
+                "7.3.3.12",
+                "7.3.3.13",
+                "8.2.1.4",
+                "8.2.2.6",
+                "8.2.5.4",
+                "8.2.7.3",
+                "8.2.7.10",
+                "8.2.7.11",
+                "8.2.7.13",
+                "8.2.8.5",
+                "8.2.8.9",
+                "8.2.8.12",
+                "8.2.8.13",
+                "8.2.8.15",
+                "8.3.4.3",
+                "8.3.4.10",
+                "8.3.4.11",
+                "8.3.4.12",
+                "8.3.4.13"
+            ],
+            "ProwlerThreatScore-1.0": [
+                "1.2.2"
+            ],
+            "ISO27001-2022": [
+                "A.5.15",
+                "A.5.18",
+                "A.8.2",
+                "A.8.3"
+            ],
+            "CSA-CCM-4.0": [
+                "IAM-05",
+                "IAM-09",
+                "IAM-10",
+                "IAM-16"
+            ],
+            "NIS2": [
+                "3.2.3.e",
+                "6.2.2.b",
+                "6.7.2.e",
+                "6.7.2.g",
+                "11.1.2.c",
+                "11.2.2.a",
+                "11.2.2.d",
+                "11.3.1",
+                "11.3.2.b",
+                "11.3.2.c",
+                "11.3.2.d",
+                "11.4.2.a",
+                "11.4.2.c"
+            ],
+            "CIS-4.0": [
+                "1.5"
+            ],
+            "ENS-RD2022": [
+                "op.acc.3.gcp.iam.1",
+                "opc.acc.4.gcp.iam.1"
+            ],
+            "C5-2025": [
+                "HR-01.01B",
+                "OPS-05.02AC",
+                "IAM-01.01B",
+                "IAM-06.01B"
+            ],
+            "HIPAA": [
+                "164_308_a_1_ii_b",
+                "164_308_a_3_i",
+                "164_308_a_4_i",
+                "164_312_a_1"
+            ],
+            "MITRE-ATTACK": [
+                "T1078",
+                "T1098",
+                "T1556",
+                "T1578",
+                "T1550",
+                "T1606",
+                "T1040",
+                "T1087",
+                "T1580",
+                "T1538",
+                "T1069"
+            ],
+            "SOC2": [
+                "cc_1_3",
+                "cc_6_3"
+            ],
+            "FedRAMP-20x-KSI-Low-25.05C": [
+                "ksi-iam"
+            ],
+            "RBI-Cyber-Security-Framework": [
+                "annex_i_7_1"
+            ]
+        },
+        "scan_id": "019e4d47-fdbe-729c-a0f6-656f8a966d61",
+        "provider_uid": "project-3a51a40b-8c9e-4126-804",
+        "provider": "gcp"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+        "created_time": 1779387824,
+        "created_time_dt": "2026-05-22T01:23:44.190965",
+        "desc": "Google Cloud service accounts with **high-privilege IAM roles** are identified, including `roles/owner`, `roles/editor`, or any role containing `admin`. The evaluation looks for service accounts bound to these roles in IAM policies across the project hierarchy.",
+        "title": "Service account has no administrative privileges",
+        "types": [],
+        "uid": "prowler-gcp-iam_sa_no_administrative_privileges-project-3a51a40b-8c9e-4126-804-global-projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com"
+    },
+    "resources": [
+        {
+            "region": "global",
+            "data": {
+                "details": "",
+                "metadata": {
+                    "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+                    "email": "github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+                    "display_name": "GitHub Actions SA",
+                    "keys": [
+                        {
+                            "name": "e4bbc405ae8f25b19b438c42d3d017feebc43480",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "SYSTEM_MANAGED",
+                            "valid_after": "2026-05-10 19:51:01",
+                            "valid_before": "2026-05-27 19:51:01"
+                        },
+                        {
+                            "name": "e08abbd02ef885618cb93000c6b81cb943579f62",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "SYSTEM_MANAGED",
+                            "valid_after": "2026-05-19 19:51:01",
+                            "valid_before": "2026-06-04 19:51:01"
+                        },
+                        {
+                            "name": "c86ce1be65bdfce0a57b6dd4e60526705f7c522c",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "USER_MANAGED",
+                            "valid_after": "2026-05-14 18:14:47",
+                            "valid_before": "9999-12-31 23:59:59"
+                        }
+                    ],
+                    "project_id": "project-3a51a40b-8c9e-4126-804",
+                    "uniqueId": "105363209079347668720"
+                }
+            },
+            "group": {
+                "name": "iam"
+            },
+            "labels": [],
+            "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+            "type": "iam.googleapis.com/ServiceAccount",
+            "uid": "github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com"
+        }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+        "account": {
+            "name": "GCP Infrastructure Benchmark",
+            "type": "GCP Account",
+            "type_id": 5,
+            "uid": "project-3a51a40b-8c9e-4126-804",
+            "labels": []
+        },
+        "org": {
+            "uid": "483422357489"
+        },
+        "provider": "gcp",
+        "region": "global"
+    },
+    "remediation": {
+        "desc": "Apply **least privilege**: replace `roles/owner`, `roles/editor`, and roles containing `admin` with narrowly scoped predefined or custom roles. Use **separation of duties**, **temporary elevation**, and **IAM Conditions** to limit scope and time. Prefer **impersonation** over long-lived keys and monitor SA usage.",
+        "references": [
+            "https://hub.prowler.com/check/iam_sa_no_administrative_privileges"
+        ]
+    },
+    "risk_details": "Over-privileged service accounts jeopardize the CIA triad:\n- Confidentiality: data can be read and exfiltrated\n- Integrity: configs, IAM, and code can be altered\n- Availability: resources can be deleted or halted\n\nCompromise via key theft or impersonation enables lateral movement and persistence.",
+    "time": 1779387824,
+    "time_dt": "2026-05-22T01:23:44.190965",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+},{
+    "message": "Account project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com does not have user-managed keys.",
+    "metadata": {
+        "event_code": "iam_sa_no_user_managed_keys",
+        "product": {
+            "name": "Prowler",
+            "uid": "prowler",
+            "vendor_name": "Prowler",
+            "version": "5.27.1"
+        },
+        "profiles": [
+            "cloud",
+            "datetime"
+        ],
+        "tenant_uid": "483422357489",
+        "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Account project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com does not have user-managed keys.",
+    "status_id": 1,
+    "unmapped": {
+        "related_url": "",
+        "categories": [
+            "secrets",
+            "identity-access"
+        ],
+        "depends_on": [],
+        "related_to": [],
+        "additional_urls": [
+            "https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudIAM/delete-user-managed-service-account-keys.html",
+            "https://cloud.google.com/iam/docs/creating-managing-service-account-keys"
+        ],
+        "notes": "",
+        "compliance": {
+            "CIS-2.0": [
+                "1.4"
+            ],
+            "CCC-v2025.10": [
+                "CCC.Core.CN05.AR06",
+                "CCC.Monitor.CN06.AR01",
+                "CCC.IAM.CN01.AR01",
+                "CCC.IAM.CN01.AR02"
+            ],
+            "CIS-3.0": [
+                "1.4"
+            ],
+            "SecNumCloud-3.2": [
+                "10.5"
+            ],
+            "PCI-4.0": [
+                "3.5.1.1.8",
+                "3.5.1.3.16",
+                "3.6.1.3.8",
+                "3.6.1.4.8",
+                "3.7.2.8",
+                "3.7.7.8",
+                "7.2.1.10",
+                "7.2.5.1.2",
+                "7.3.1.6",
+                "7.3.1.7",
+                "7.3.2.7",
+                "7.3.3.6",
+                "8.2.1.1",
+                "8.2.1.4",
+                "8.2.2.6",
+                "8.2.5.4"
+            ],
+            "ISO27001-2022": [
+                "A.5.15",
+                "A.8.2"
+            ],
+            "NIS2": [
+                "6.2.2.b",
+                "9.2.c",
+                "9.2.c.i",
+                "9.2.c.xii",
+                "11.1.2.c",
+                "11.2.2.a",
+                "11.2.2.d",
+                "11.3.1",
+                "11.3.2.a",
+                "11.3.2.c",
+                "11.3.2.d",
+                "11.4.2.c",
+                "11.5.4"
+            ],
+            "CIS-4.0": [
+                "1.4"
+            ],
+            "ENS-RD2022": [
+                "op.acc.2.gcp.rbak.1",
+                "op.acc.3.gcp.iam.1"
+            ],
+            "C5-2025": [
+                "OIS-02.01B",
+                "OPS-05.02AC",
+                "IAM-06.01B",
+                "IAM-06.02B",
+                "IAM-08.02B",
+                "CRY-05.02B"
+            ],
+            "HIPAA": [
+                "164_308_a_3_i",
+                "164_312_a_2_i",
+                "164_312_d"
+            ],
+            "MITRE-ATTACK": [
+                "T1078",
+                "T1098",
+                "T1556",
+                "T1578",
+                "T1550",
+                "T1580",
+                "T1538",
+                "T1069"
+            ],
+            "SOC2": [
+                "cc_1_3"
+            ],
+            "FedRAMP-20x-KSI-Low-25.05C": [
+                "ksi-iam"
+            ],
+            "RBI-Cyber-Security-Framework": [
+                "annex_i_7_1"
+            ]
+        },
+        "scan_id": "019e4d47-fdbe-729c-a0f6-656f8a966d61",
+        "provider_uid": "project-3a51a40b-8c9e-4126-804",
+        "provider": "gcp"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+        "created_time": 1779387824,
+        "created_time_dt": "2026-05-22T01:23:44.190965",
+        "desc": "**IAM service accounts** do not have keys of type `USER_MANAGED`; only Google-managed keys (or no keys) are present.",
+        "title": "Service account has no user-managed keys",
+        "types": [],
+        "uid": "prowler-gcp-iam_sa_no_user_managed_keys-project-3a51a40b-8c9e-4126-804-global-projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com"
+    },
+    "resources": [
+        {
+            "region": "global",
+            "data": {
+                "details": "",
+                "metadata": {
+                    "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com",
+                    "email": "project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com",
+                    "display_name": "App Engine default service account",
+                    "keys": [
+                        {
+                            "name": "eeea995a06c025d12024c015fd365096e63e31a7",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "SYSTEM_MANAGED",
+                            "valid_after": "2026-05-13 20:01:56",
+                            "valid_before": "2026-05-30 20:01:56"
+                        }
+                    ],
+                    "project_id": "project-3a51a40b-8c9e-4126-804",
+                    "uniqueId": "106984744873912285255"
+                }
+            },
+            "group": {
+                "name": "iam"
+            },
+            "labels": [],
+            "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com",
+            "type": "iam.googleapis.com/ServiceAccount",
+            "uid": "project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com"
+        }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+        "account": {
+            "name": "GCP Infrastructure Benchmark",
+            "type": "GCP Account",
+            "type_id": 5,
+            "uid": "project-3a51a40b-8c9e-4126-804",
+            "labels": []
+        },
+        "org": {
+            "uid": "483422357489"
+        },
+        "provider": "gcp",
+        "region": "global"
+    },
+    "remediation": {
+        "desc": "Avoid **user-managed keys**. Use **service account impersonation** or **Workload Identity Federation** for short-lived credentials and **least privilege**. Enforce `iam.disableServiceAccountKeyCreation`, restrict who can create keys, and monitor usage. *If exceptions are unavoidable*, tightly scope, rotate aggressively, and store keys securely.",
+        "references": [
+            "https://hub.prowler.com/check/iam_sa_no_user_managed_keys"
+        ]
+    },
+    "risk_details": "**User-managed keys** are downloadable and long-lived, increasing theft and reuse risk. An attacker with a key can impersonate the service account, perform unauthorized API calls, exfiltrate data, and alter resources, impacting **confidentiality** and **integrity**, and potentially **availability**. Copies in repos or logs can evade centralized rotation and revocation.",
+    "time": 1779387824,
+    "time_dt": "2026-05-22T01:23:44.190965",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+},{
+    "message": "Account 1000412170283-compute@developer.gserviceaccount.com does not have user-managed keys.",
+    "metadata": {
+        "event_code": "iam_sa_no_user_managed_keys",
+        "product": {
+            "name": "Prowler",
+            "uid": "prowler",
+            "vendor_name": "Prowler",
+            "version": "5.27.1"
+        },
+        "profiles": [
+            "cloud",
+            "datetime"
+        ],
+        "tenant_uid": "483422357489",
+        "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Account 1000412170283-compute@developer.gserviceaccount.com does not have user-managed keys.",
+    "status_id": 1,
+    "unmapped": {
+        "related_url": "",
+        "categories": [
+            "secrets",
+            "identity-access"
+        ],
+        "depends_on": [],
+        "related_to": [],
+        "additional_urls": [
+            "https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudIAM/delete-user-managed-service-account-keys.html",
+            "https://cloud.google.com/iam/docs/creating-managing-service-account-keys"
+        ],
+        "notes": "",
+        "compliance": {
+            "CIS-2.0": [
+                "1.4"
+            ],
+            "CCC-v2025.10": [
+                "CCC.Core.CN05.AR06",
+                "CCC.Monitor.CN06.AR01",
+                "CCC.IAM.CN01.AR01",
+                "CCC.IAM.CN01.AR02"
+            ],
+            "CIS-3.0": [
+                "1.4"
+            ],
+            "SecNumCloud-3.2": [
+                "10.5"
+            ],
+            "PCI-4.0": [
+                "3.5.1.1.8",
+                "3.5.1.3.16",
+                "3.6.1.3.8",
+                "3.6.1.4.8",
+                "3.7.2.8",
+                "3.7.7.8",
+                "7.2.1.10",
+                "7.2.5.1.2",
+                "7.3.1.6",
+                "7.3.1.7",
+                "7.3.2.7",
+                "7.3.3.6",
+                "8.2.1.1",
+                "8.2.1.4",
+                "8.2.2.6",
+                "8.2.5.4"
+            ],
+            "ISO27001-2022": [
+                "A.5.15",
+                "A.8.2"
+            ],
+            "NIS2": [
+                "6.2.2.b",
+                "9.2.c",
+                "9.2.c.i",
+                "9.2.c.xii",
+                "11.1.2.c",
+                "11.2.2.a",
+                "11.2.2.d",
+                "11.3.1",
+                "11.3.2.a",
+                "11.3.2.c",
+                "11.3.2.d",
+                "11.4.2.c",
+                "11.5.4"
+            ],
+            "CIS-4.0": [
+                "1.4"
+            ],
+            "ENS-RD2022": [
+                "op.acc.2.gcp.rbak.1",
+                "op.acc.3.gcp.iam.1"
+            ],
+            "C5-2025": [
+                "OIS-02.01B",
+                "OPS-05.02AC",
+                "IAM-06.01B",
+                "IAM-06.02B",
+                "IAM-08.02B",
+                "CRY-05.02B"
+            ],
+            "HIPAA": [
+                "164_308_a_3_i",
+                "164_312_a_2_i",
+                "164_312_d"
+            ],
+            "MITRE-ATTACK": [
+                "T1078",
+                "T1098",
+                "T1556",
+                "T1578",
+                "T1550",
+                "T1580",
+                "T1538",
+                "T1069"
+            ],
+            "SOC2": [
+                "cc_1_3"
+            ],
+            "FedRAMP-20x-KSI-Low-25.05C": [
+                "ksi-iam"
+            ],
+            "RBI-Cyber-Security-Framework": [
+                "annex_i_7_1"
+            ]
+        },
+        "scan_id": "019e4d47-fdbe-729c-a0f6-656f8a966d61",
+        "provider_uid": "project-3a51a40b-8c9e-4126-804",
+        "provider": "gcp"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+        "created_time": 1779387824,
+        "created_time_dt": "2026-05-22T01:23:44.190965",
+        "desc": "**IAM service accounts** do not have keys of type `USER_MANAGED`; only Google-managed keys (or no keys) are present.",
+        "title": "Service account has no user-managed keys",
+        "types": [],
+        "uid": "prowler-gcp-iam_sa_no_user_managed_keys-project-3a51a40b-8c9e-4126-804-global-projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/1000412170283-compute@developer.gserviceaccount.com"
+    },
+    "resources": [
+        {
+            "region": "global",
+            "data": {
+                "details": "",
+                "metadata": {
+                    "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/1000412170283-compute@developer.gserviceaccount.com",
+                    "email": "1000412170283-compute@developer.gserviceaccount.com",
+                    "display_name": "Compute Engine default service account",
+                    "keys": [
+                        {
+                            "name": "968b1f0c148ed1d630a21241bf37847f2e1b6e61",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "SYSTEM_MANAGED",
+                            "valid_after": "2026-05-10 19:51:00",
+                            "valid_before": "2026-05-27 19:51:00"
+                        },
+                        {
+                            "name": "aee3a03b77465a2a9eb7a712af08aec333445747",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "SYSTEM_MANAGED",
+                            "valid_after": "2026-05-19 19:51:00",
+                            "valid_before": "2026-06-04 19:51:00"
+                        }
+                    ],
+                    "project_id": "project-3a51a40b-8c9e-4126-804",
+                    "uniqueId": "106265122513052664359"
+                }
+            },
+            "group": {
+                "name": "iam"
+            },
+            "labels": [],
+            "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/1000412170283-compute@developer.gserviceaccount.com",
+            "type": "iam.googleapis.com/ServiceAccount",
+            "uid": "1000412170283-compute@developer.gserviceaccount.com"
+        }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+        "account": {
+            "name": "GCP Infrastructure Benchmark",
+            "type": "GCP Account",
+            "type_id": 5,
+            "uid": "project-3a51a40b-8c9e-4126-804",
+            "labels": []
+        },
+        "org": {
+            "uid": "483422357489"
+        },
+        "provider": "gcp",
+        "region": "global"
+    },
+    "remediation": {
+        "desc": "Avoid **user-managed keys**. Use **service account impersonation** or **Workload Identity Federation** for short-lived credentials and **least privilege**. Enforce `iam.disableServiceAccountKeyCreation`, restrict who can create keys, and monitor usage. *If exceptions are unavoidable*, tightly scope, rotate aggressively, and store keys securely.",
+        "references": [
+            "https://hub.prowler.com/check/iam_sa_no_user_managed_keys"
+        ]
+    },
+    "risk_details": "**User-managed keys** are downloadable and long-lived, increasing theft and reuse risk. An attacker with a key can impersonate the service account, perform unauthorized API calls, exfiltrate data, and alter resources, impacting **confidentiality** and **integrity**, and potentially **availability**. Copies in repos or logs can evade centralized rotation and revocation.",
+    "time": 1779387824,
+    "time_dt": "2026-05-22T01:23:44.190965",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+},{
+    "message": "Account app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com does not have user-managed keys.",
+    "metadata": {
+        "event_code": "iam_sa_no_user_managed_keys",
+        "product": {
+            "name": "Prowler",
+            "uid": "prowler",
+            "vendor_name": "Prowler",
+            "version": "5.27.1"
+        },
+        "profiles": [
+            "cloud",
+            "datetime"
+        ],
+        "tenant_uid": "483422357489",
+        "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Account app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com does not have user-managed keys.",
+    "status_id": 1,
+    "unmapped": {
+        "related_url": "",
+        "categories": [
+            "secrets",
+            "identity-access"
+        ],
+        "depends_on": [],
+        "related_to": [],
+        "additional_urls": [
+            "https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudIAM/delete-user-managed-service-account-keys.html",
+            "https://cloud.google.com/iam/docs/creating-managing-service-account-keys"
+        ],
+        "notes": "",
+        "compliance": {
+            "CIS-2.0": [
+                "1.4"
+            ],
+            "CCC-v2025.10": [
+                "CCC.Core.CN05.AR06",
+                "CCC.Monitor.CN06.AR01",
+                "CCC.IAM.CN01.AR01",
+                "CCC.IAM.CN01.AR02"
+            ],
+            "CIS-3.0": [
+                "1.4"
+            ],
+            "SecNumCloud-3.2": [
+                "10.5"
+            ],
+            "PCI-4.0": [
+                "3.5.1.1.8",
+                "3.5.1.3.16",
+                "3.6.1.3.8",
+                "3.6.1.4.8",
+                "3.7.2.8",
+                "3.7.7.8",
+                "7.2.1.10",
+                "7.2.5.1.2",
+                "7.3.1.6",
+                "7.3.1.7",
+                "7.3.2.7",
+                "7.3.3.6",
+                "8.2.1.1",
+                "8.2.1.4",
+                "8.2.2.6",
+                "8.2.5.4"
+            ],
+            "ISO27001-2022": [
+                "A.5.15",
+                "A.8.2"
+            ],
+            "NIS2": [
+                "6.2.2.b",
+                "9.2.c",
+                "9.2.c.i",
+                "9.2.c.xii",
+                "11.1.2.c",
+                "11.2.2.a",
+                "11.2.2.d",
+                "11.3.1",
+                "11.3.2.a",
+                "11.3.2.c",
+                "11.3.2.d",
+                "11.4.2.c",
+                "11.5.4"
+            ],
+            "CIS-4.0": [
+                "1.4"
+            ],
+            "ENS-RD2022": [
+                "op.acc.2.gcp.rbak.1",
+                "op.acc.3.gcp.iam.1"
+            ],
+            "C5-2025": [
+                "OIS-02.01B",
+                "OPS-05.02AC",
+                "IAM-06.01B",
+                "IAM-06.02B",
+                "IAM-08.02B",
+                "CRY-05.02B"
+            ],
+            "HIPAA": [
+                "164_308_a_3_i",
+                "164_312_a_2_i",
+                "164_312_d"
+            ],
+            "MITRE-ATTACK": [
+                "T1078",
+                "T1098",
+                "T1556",
+                "T1578",
+                "T1550",
+                "T1580",
+                "T1538",
+                "T1069"
+            ],
+            "SOC2": [
+                "cc_1_3"
+            ],
+            "FedRAMP-20x-KSI-Low-25.05C": [
+                "ksi-iam"
+            ],
+            "RBI-Cyber-Security-Framework": [
+                "annex_i_7_1"
+            ]
+        },
+        "scan_id": "019e4d47-fdbe-729c-a0f6-656f8a966d61",
+        "provider_uid": "project-3a51a40b-8c9e-4126-804",
+        "provider": "gcp"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+        "created_time": 1779387824,
+        "created_time_dt": "2026-05-22T01:23:44.190965",
+        "desc": "**IAM service accounts** do not have keys of type `USER_MANAGED`; only Google-managed keys (or no keys) are present.",
+        "title": "Service account has no user-managed keys",
+        "types": [],
+        "uid": "prowler-gcp-iam_sa_no_user_managed_keys-project-3a51a40b-8c9e-4126-804-global-projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com"
+    },
+    "resources": [
+        {
+            "region": "global",
+            "data": {
+                "details": "",
+                "metadata": {
+                    "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+                    "email": "app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+                    "display_name": "Application Service Account (Least Privilege)",
+                    "keys": [
+                        {
+                            "name": "b3b154b8d7a118e2b9bb500a879955916929a422",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "SYSTEM_MANAGED",
+                            "valid_after": "2026-05-18 09:54:18",
+                            "valid_before": "2028-05-24 18:43:24"
+                        }
+                    ],
+                    "project_id": "project-3a51a40b-8c9e-4126-804",
+                    "uniqueId": "107067271762907184914"
+                }
+            },
+            "group": {
+                "name": "iam"
+            },
+            "labels": [],
+            "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+            "type": "iam.googleapis.com/ServiceAccount",
+            "uid": "app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com"
+        }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+        "account": {
+            "name": "GCP Infrastructure Benchmark",
+            "type": "GCP Account",
+            "type_id": 5,
+            "uid": "project-3a51a40b-8c9e-4126-804",
+            "labels": []
+        },
+        "org": {
+            "uid": "483422357489"
+        },
+        "provider": "gcp",
+        "region": "global"
+    },
+    "remediation": {
+        "desc": "Avoid **user-managed keys**. Use **service account impersonation** or **Workload Identity Federation** for short-lived credentials and **least privilege**. Enforce `iam.disableServiceAccountKeyCreation`, restrict who can create keys, and monitor usage. *If exceptions are unavoidable*, tightly scope, rotate aggressively, and store keys securely.",
+        "references": [
+            "https://hub.prowler.com/check/iam_sa_no_user_managed_keys"
+        ]
+    },
+    "risk_details": "**User-managed keys** are downloadable and long-lived, increasing theft and reuse risk. An attacker with a key can impersonate the service account, perform unauthorized API calls, exfiltrate data, and alter resources, impacting **confidentiality** and **integrity**, and potentially **availability**. Copies in repos or logs can evade centralized rotation and revocation.",
+    "time": 1779387824,
+    "time_dt": "2026-05-22T01:23:44.190965",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+},{
+    "message": "Account github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com has user-managed keys.",
+    "metadata": {
+        "event_code": "iam_sa_no_user_managed_keys",
+        "product": {
+            "name": "Prowler",
+            "uid": "prowler",
+            "vendor_name": "Prowler",
+            "version": "5.27.1"
+        },
+        "profiles": [
+            "cloud",
+            "datetime"
+        ],
+        "tenant_uid": "483422357489",
+        "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Account github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com has user-managed keys.",
+    "status_id": 1,
+    "unmapped": {
+        "related_url": "",
+        "categories": [
+            "secrets",
+            "identity-access"
+        ],
+        "depends_on": [],
+        "related_to": [],
+        "additional_urls": [
+            "https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudIAM/delete-user-managed-service-account-keys.html",
+            "https://cloud.google.com/iam/docs/creating-managing-service-account-keys"
+        ],
+        "notes": "",
+        "compliance": {
+            "CIS-2.0": [
+                "1.4"
+            ],
+            "CCC-v2025.10": [
+                "CCC.Core.CN05.AR06",
+                "CCC.Monitor.CN06.AR01",
+                "CCC.IAM.CN01.AR01",
+                "CCC.IAM.CN01.AR02"
+            ],
+            "CIS-3.0": [
+                "1.4"
+            ],
+            "SecNumCloud-3.2": [
+                "10.5"
+            ],
+            "PCI-4.0": [
+                "3.5.1.1.8",
+                "3.5.1.3.16",
+                "3.6.1.3.8",
+                "3.6.1.4.8",
+                "3.7.2.8",
+                "3.7.7.8",
+                "7.2.1.10",
+                "7.2.5.1.2",
+                "7.3.1.6",
+                "7.3.1.7",
+                "7.3.2.7",
+                "7.3.3.6",
+                "8.2.1.1",
+                "8.2.1.4",
+                "8.2.2.6",
+                "8.2.5.4"
+            ],
+            "ISO27001-2022": [
+                "A.5.15",
+                "A.8.2"
+            ],
+            "NIS2": [
+                "6.2.2.b",
+                "9.2.c",
+                "9.2.c.i",
+                "9.2.c.xii",
+                "11.1.2.c",
+                "11.2.2.a",
+                "11.2.2.d",
+                "11.3.1",
+                "11.3.2.a",
+                "11.3.2.c",
+                "11.3.2.d",
+                "11.4.2.c",
+                "11.5.4"
+            ],
+            "CIS-4.0": [
+                "1.4"
+            ],
+            "ENS-RD2022": [
+                "op.acc.2.gcp.rbak.1",
+                "op.acc.3.gcp.iam.1"
+            ],
+            "C5-2025": [
+                "OIS-02.01B",
+                "OPS-05.02AC",
+                "IAM-06.01B",
+                "IAM-06.02B",
+                "IAM-08.02B",
+                "CRY-05.02B"
+            ],
+            "HIPAA": [
+                "164_308_a_3_i",
+                "164_312_a_2_i",
+                "164_312_d"
+            ],
+            "MITRE-ATTACK": [
+                "T1078",
+                "T1098",
+                "T1556",
+                "T1578",
+                "T1550",
+                "T1580",
+                "T1538",
+                "T1069"
+            ],
+            "SOC2": [
+                "cc_1_3"
+            ],
+            "FedRAMP-20x-KSI-Low-25.05C": [
+                "ksi-iam"
+            ],
+            "RBI-Cyber-Security-Framework": [
+                "annex_i_7_1"
+            ]
+        },
+        "scan_id": "019e4d47-fdbe-729c-a0f6-656f8a966d61",
+        "provider_uid": "project-3a51a40b-8c9e-4126-804",
+        "provider": "gcp"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+        "created_time": 1779387824,
+        "created_time_dt": "2026-05-22T01:23:44.190965",
+        "desc": "**IAM service accounts** do not have keys of type `USER_MANAGED`; only Google-managed keys (or no keys) are present.",
+        "title": "Service account has no user-managed keys",
+        "types": [],
+        "uid": "prowler-gcp-iam_sa_no_user_managed_keys-project-3a51a40b-8c9e-4126-804-global-projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com"
+    },
+    "resources": [
+        {
+            "region": "global",
+            "data": {
+                "details": "",
+                "metadata": {
+                    "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+                    "email": "github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+                    "display_name": "GitHub Actions SA",
+                    "keys": [
+                        {
+                            "name": "e4bbc405ae8f25b19b438c42d3d017feebc43480",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "SYSTEM_MANAGED",
+                            "valid_after": "2026-05-10 19:51:01",
+                            "valid_before": "2026-05-27 19:51:01"
+                        },
+                        {
+                            "name": "e08abbd02ef885618cb93000c6b81cb943579f62",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "SYSTEM_MANAGED",
+                            "valid_after": "2026-05-19 19:51:01",
+                            "valid_before": "2026-06-04 19:51:01"
+                        },
+                        {
+                            "name": "c86ce1be65bdfce0a57b6dd4e60526705f7c522c",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "USER_MANAGED",
+                            "valid_after": "2026-05-14 18:14:47",
+                            "valid_before": "9999-12-31 23:59:59"
+                        }
+                    ],
+                    "project_id": "project-3a51a40b-8c9e-4126-804",
+                    "uniqueId": "105363209079347668720"
+                }
+            },
+            "group": {
+                "name": "iam"
+            },
+            "labels": [],
+            "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+            "type": "iam.googleapis.com/ServiceAccount",
+            "uid": "github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com"
+        }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+        "account": {
+            "name": "GCP Infrastructure Benchmark",
+            "type": "GCP Account",
+            "type_id": 5,
+            "uid": "project-3a51a40b-8c9e-4126-804",
+            "labels": []
+        },
+        "org": {
+            "uid": "483422357489"
+        },
+        "provider": "gcp",
+        "region": "global"
+    },
+    "remediation": {
+        "desc": "Avoid **user-managed keys**. Use **service account impersonation** or **Workload Identity Federation** for short-lived credentials and **least privilege**. Enforce `iam.disableServiceAccountKeyCreation`, restrict who can create keys, and monitor usage. *If exceptions are unavoidable*, tightly scope, rotate aggressively, and store keys securely.",
+        "references": [
+            "https://hub.prowler.com/check/iam_sa_no_user_managed_keys"
+        ]
+    },
+    "risk_details": "**User-managed keys** are downloadable and long-lived, increasing theft and reuse risk. An attacker with a key can impersonate the service account, perform unauthorized API calls, exfiltrate data, and alter resources, impacting **confidentiality** and **integrity**, and potentially **availability**. Copies in repos or logs can evade centralized rotation and revocation.",
+    "time": 1779387824,
+    "time_dt": "2026-05-22T01:23:44.190965",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+},{
+    "message": "User-managed key c86ce1be65bdfce0a57b6dd4e60526705f7c522c for account github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com was rotated over the last 90 days (7 days ago).",
+    "metadata": {
+        "event_code": "iam_sa_user_managed_key_rotate_90_days",
+        "product": {
+            "name": "Prowler",
+            "uid": "prowler",
+            "vendor_name": "Prowler",
+            "version": "5.27.1"
+        },
+        "profiles": [
+            "cloud",
+            "datetime"
+        ],
+        "tenant_uid": "483422357489",
+        "version": "1.5.0"
+    },
+    "severity_id": 2,
+    "severity": "Low",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "User-managed key c86ce1be65bdfce0a57b6dd4e60526705f7c522c for account github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com was rotated over the last 90 days (7 days ago).",
+    "status_id": 1,
+    "unmapped": {
+        "related_url": "",
+        "categories": [
+            "secrets"
+        ],
+        "depends_on": [],
+        "related_to": [],
+        "additional_urls": [
+            "https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudIAM/rotate-service-account-user-managed-keys.html",
+            "https://cloud.google.com/iam/docs/creating-managing-service-account-keys"
+        ],
+        "notes": "",
+        "compliance": {
+            "CIS-2.0": [
+                "1.7"
+            ],
+            "CCC-v2025.10": [
+                "CCC.Core.CN05.AR06",
+                "CCC.IAM.CN06.AR01"
+            ],
+            "CIS-3.0": [
+                "1.7"
+            ],
+            "SecNumCloud-3.2": [
+                "9.4",
+                "10.5"
+            ],
+            "PCI-4.0": [
+                "3.7.5.2",
+                "7.2.5.1.2",
+                "8.3.10.1.1",
+                "8.3.5.1",
+                "8.3.7.1",
+                "8.3.9.1",
+                "8.6.3.1"
+            ],
+            "ProwlerThreatScore-1.0": [
+                "1.1.1"
+            ],
+            "ISO27001-2022": [
+                "A.5.16"
+            ],
+            "CSA-CCM-4.0": [
+                "CEK-12",
+                "IAM-08"
+            ],
+            "NIS2": [
+                "9.2.c",
+                "9.2.c.i",
+                "9.2.c.ii",
+                "9.2.c.v",
+                "9.2.c.vi",
+                "9.2.c.vii",
+                "9.2.c.xii",
+                "11.5.4",
+                "11.6.2.c",
+                "12.2.2.a",
+                "12.2.2.b"
+            ],
+            "CIS-4.0": [
+                "1.7"
+            ],
+            "ENS-RD2022": [
+                "op.acc.6.r1.gcp.ip.1"
+            ],
+            "C5-2025": [
+                "IAM-08.02B",
+                "IAM-08.05B",
+                "CRY-03.01B",
+                "CRY-07.01B",
+                "CRY-09.02B",
+                "CRY-11.01B",
+                "CRY-19.01B",
+                "DEV-12.02B"
+            ],
+            "MITRE-ATTACK": [
+                "T1078",
+                "T1098"
+            ],
+            "FedRAMP-20x-KSI-Low-25.05C": [
+                "ksi-iam",
+                "ksi-tpr",
+                "ksi-iam-07"
+            ]
+        },
+        "scan_id": "019e4d47-fdbe-729c-a0f6-656f8a966d61",
+        "provider_uid": "project-3a51a40b-8c9e-4126-804",
+        "provider": "gcp"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+        "created_time": 1779387824,
+        "created_time_dt": "2026-05-22T01:23:44.190965",
+        "desc": "**GCP IAM service account user-managed keys** are evaluated by last rotation. Keys of type `USER_MANAGED` older than `90` days are identified; those rotated within `90` days align with the expected rotation cadence.",
+        "title": "Service account user-managed key has been rotated within the last 90 days",
+        "types": [],
+        "uid": "prowler-gcp-iam_sa_user_managed_key_rotate_90_days-project-3a51a40b-8c9e-4126-804-global-github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com"
+    },
+    "resources": [
+        {
+            "region": "global",
+            "data": {
+                "details": "",
+                "metadata": {
+                    "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+                    "email": "github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+                    "display_name": "GitHub Actions SA",
+                    "keys": [
+                        {
+                            "name": "e4bbc405ae8f25b19b438c42d3d017feebc43480",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "SYSTEM_MANAGED",
+                            "valid_after": "2026-05-10 19:51:01",
+                            "valid_before": "2026-05-27 19:51:01"
+                        },
+                        {
+                            "name": "e08abbd02ef885618cb93000c6b81cb943579f62",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "SYSTEM_MANAGED",
+                            "valid_after": "2026-05-19 19:51:01",
+                            "valid_before": "2026-06-04 19:51:01"
+                        },
+                        {
+                            "name": "c86ce1be65bdfce0a57b6dd4e60526705f7c522c",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "USER_MANAGED",
+                            "valid_after": "2026-05-14 18:14:47",
+                            "valid_before": "9999-12-31 23:59:59"
+                        }
+                    ],
+                    "project_id": "project-3a51a40b-8c9e-4126-804",
+                    "uniqueId": "105363209079347668720"
+                }
+            },
+            "group": {
+                "name": "iam"
+            },
+            "labels": [],
+            "name": "github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+            "type": "iam.googleapis.com/ServiceAccountKey",
+            "uid": "c86ce1be65bdfce0a57b6dd4e60526705f7c522c"
+        }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+        "account": {
+            "name": "GCP Infrastructure Benchmark",
+            "type": "GCP Account",
+            "type_id": 5,
+            "uid": "project-3a51a40b-8c9e-4126-804",
+            "labels": []
+        },
+        "org": {
+            "uid": "483422357489"
+        },
+        "provider": "gcp",
+        "region": "global"
+    },
+    "remediation": {
+        "desc": "Rotate **user-managed keys** at least every `90` days and prefer **Workload Identity Federation** or other short-lived credentials over static keys.\n- Minimize key count; remove unused keys\n- Enforce **least privilege** on service accounts\n- Automate rotation and alert on aged keys\n- Set key expiry as **defense in depth**",
+        "references": [
+            "https://hub.prowler.com/check/iam_sa_user_managed_key_rotate_90_days"
+        ]
+    },
+    "risk_details": "**Stale service account keys** extend exposure of **long-lived credentials**. A leaked or retained key can grant persistent API access, enabling **data exfiltration**, tampering, and lateral movement. Weak rotation reduces revocation effectiveness and erodes **confidentiality** and **integrity**.",
+    "time": 1779387824,
+    "time_dt": "2026-05-22T01:23:44.190965",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+},{
+    "message": "User-managed key c86ce1be65bdfce0a57b6dd4e60526705f7c522c for Service Account github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com was used over the last 180 days.",
+    "metadata": {
+        "event_code": "iam_sa_user_managed_key_unused",
+        "product": {
+            "name": "Prowler",
+            "uid": "prowler",
+            "vendor_name": "Prowler",
+            "version": "5.27.1"
+        },
+        "profiles": [
+            "cloud",
+            "datetime"
+        ],
+        "tenant_uid": "483422357489",
+        "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "User-managed key c86ce1be65bdfce0a57b6dd4e60526705f7c522c for Service Account github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com was used over the last 180 days.",
+    "status_id": 1,
+    "unmapped": {
+        "related_url": "",
+        "categories": [
+            "secrets"
+        ],
+        "depends_on": [],
+        "related_to": [],
+        "additional_urls": [
+            "https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudIAM/delete-user-managed-service-account-keys.html",
+            "https://cloud.google.com/iam/docs/creating-managing-service-account-keys",
+            "https://docs.cloud.google.com/iam/docs/samples/iam-delete-key",
+            "https://cloud.google.com/iam/docs/service-account-overview#identify-unused"
+        ],
+        "notes": "",
+        "compliance": {
+            "CCC-v2025.10": [
+                "CCC.Core.CN05.AR06",
+                "CCC.IAM.CN07.AR01",
+                "CCC.IAM.CN08.AR01"
+            ],
+            "SecNumCloud-3.2": [
+                "9.2",
+                "9.4",
+                "10.5"
+            ],
+            "CSA-CCM-4.0": [
+                "IAM-03",
+                "IAM-07",
+                "IAM-08"
+            ],
+            "NIS2": [
+                "6.2.2.b",
+                "9.2.c",
+                "9.2.c.i",
+                "9.2.c.vii",
+                "9.2.c.xii",
+                "11.5.4"
+            ],
+            "C5-2025": [
+                "OPS-05.02AC",
+                "IAM-08.05B"
+            ],
+            "HIPAA": [
+                "164_308_a_3_i",
+                "164_312_a_2_i"
+            ],
+            "MITRE-ATTACK": [
+                "T1078"
+            ],
+            "SOC2": [
+                "cc_1_3",
+                "cc_6_3"
+            ],
+            "FedRAMP-20x-KSI-Low-25.05C": [
+                "ksi-iam",
+                "ksi-iam-07"
+            ]
+        },
+        "scan_id": "019e4d47-fdbe-729c-a0f6-656f8a966d61",
+        "provider_uid": "project-3a51a40b-8c9e-4126-804",
+        "provider": "gcp"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+        "created_time": 1779387824,
+        "created_time_dt": "2026-05-22T01:23:44.190965",
+        "desc": "**User-managed service account keys** with no recorded activity during the last `max_unused_account_days` are identified using key-usage metrics per service account.",
+        "title": "User-managed service account key was used within the allowed inactivity period",
+        "types": [],
+        "uid": "prowler-gcp-iam_sa_user_managed_key_unused-project-3a51a40b-8c9e-4126-804-global-github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com"
+    },
+    "resources": [
+        {
+            "region": "global",
+            "data": {
+                "details": "",
+                "metadata": {
+                    "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+                    "email": "github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+                    "display_name": "GitHub Actions SA",
+                    "keys": [
+                        {
+                            "name": "e4bbc405ae8f25b19b438c42d3d017feebc43480",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "SYSTEM_MANAGED",
+                            "valid_after": "2026-05-10 19:51:01",
+                            "valid_before": "2026-05-27 19:51:01"
+                        },
+                        {
+                            "name": "e08abbd02ef885618cb93000c6b81cb943579f62",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "SYSTEM_MANAGED",
+                            "valid_after": "2026-05-19 19:51:01",
+                            "valid_before": "2026-06-04 19:51:01"
+                        },
+                        {
+                            "name": "c86ce1be65bdfce0a57b6dd4e60526705f7c522c",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "USER_MANAGED",
+                            "valid_after": "2026-05-14 18:14:47",
+                            "valid_before": "9999-12-31 23:59:59"
+                        }
+                    ],
+                    "project_id": "project-3a51a40b-8c9e-4126-804",
+                    "uniqueId": "105363209079347668720"
+                }
+            },
+            "group": {
+                "name": "iam"
+            },
+            "labels": [],
+            "name": "github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+            "type": "iam.googleapis.com/ServiceAccountKey",
+            "uid": "c86ce1be65bdfce0a57b6dd4e60526705f7c522c"
+        }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+        "account": {
+            "name": "GCP Infrastructure Benchmark",
+            "type": "GCP Account",
+            "type_id": 5,
+            "uid": "project-3a51a40b-8c9e-4126-804",
+            "labels": []
+        },
+        "org": {
+            "uid": "483422357489"
+        },
+        "provider": "gcp",
+        "region": "global"
+    },
+    "remediation": {
+        "desc": "Prefer **managed workload identities** and **service account impersonation** over user-managed keys. Enforce `iam.disableServiceAccountKeyCreation`, remove unused keys, and use short key lifetimes with rotation when unavoidable. Apply **least privilege**, monitor key usage, and enforce **separation of duties** to limit blast radius.",
+        "references": [
+            "https://hub.prowler.com/check/iam_sa_user_managed_key_unused"
+        ]
+    },
+    "risk_details": "**Stale user-managed keys** expand exposure of long-lived credentials. If leaked, an attacker can authenticate as the service account off-platform, bypass network controls, access data, alter resources, and persist-compromising confidentiality and integrity, and risking availability via destructive changes.",
+    "time": 1779387824,
+    "time_dt": "2026-05-22T01:23:44.190965",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+},{
+    "message": "Service Account project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com was not used over the last 180 days.",
+    "metadata": {
+        "event_code": "iam_service_account_unused",
+        "product": {
+            "name": "Prowler",
+            "uid": "prowler",
+            "vendor_name": "Prowler",
+            "version": "5.27.1"
+        },
+        "profiles": [
+            "cloud",
+            "datetime"
+        ],
+        "tenant_uid": "483422357489",
+        "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "FAIL",
+    "status_detail": "Service Account project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com was not used over the last 180 days.",
+    "status_id": 1,
+    "unmapped": {
+        "related_url": "",
+        "categories": [
+            "identity-access"
+        ],
+        "depends_on": [],
+        "related_to": [],
+        "additional_urls": [
+            "https://cloud.google.com/iam/docs/best-practices-service-accounts?ref=alphasec.io",
+            "https://cloud.google.com/iam/docs/service-account-overview#identify-unused"
+        ],
+        "notes": "",
+        "compliance": {
+            "CCC-v2025.10": [
+                "CCC.Core.CN05.AR06",
+                "CCC.IAM.CN07.AR01",
+                "CCC.IAM.CN08.AR01"
+            ],
+            "SecNumCloud-3.2": [
+                "9.2",
+                "9.4"
+            ],
+            "CSA-CCM-4.0": [
+                "IAM-03",
+                "IAM-07",
+                "IAM-08"
+            ],
+            "NIS2": [
+                "6.2.2.b",
+                "11.1.2.c",
+                "11.2.2.a",
+                "11.2.2.d",
+                "11.3.1",
+                "11.3.2.a",
+                "11.3.2.c",
+                "11.4.2.a",
+                "11.4.2.c",
+                "11.5.4"
+            ],
+            "C5-2025": [
+                "OIS-02.01B",
+                "OPS-05.02AC",
+                "IAM-06.02B"
+            ],
+            "MITRE-ATTACK": [
+                "T1078"
+            ],
+            "FedRAMP-20x-KSI-Low-25.05C": [
+                "ksi-iam",
+                "ksi-tpr",
+                "ksi-iam-07"
+            ]
+        },
+        "scan_id": "019e4d47-fdbe-729c-a0f6-656f8a966d61",
+        "provider_uid": "project-3a51a40b-8c9e-4126-804",
+        "provider": "gcp"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+        "created_time": 1779387824,
+        "created_time_dt": "2026-05-22T01:23:44.190965",
+        "desc": "Google Cloud service accounts are evaluated for **recent usage** within a configurable window (default `180` days) using usage telemetry.\n\nIt highlights which accounts show activity versus those with **no observed use** in that period.",
+        "title": "Service account was used within the configured maximum unused period",
+        "types": [],
+        "uid": "prowler-gcp-iam_service_account_unused-project-3a51a40b-8c9e-4126-804-global-projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com"
+    },
+    "resources": [
+        {
+            "region": "global",
+            "data": {
+                "details": "",
+                "metadata": {
+                    "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com",
+                    "email": "project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com",
+                    "display_name": "App Engine default service account",
+                    "keys": [
+                        {
+                            "name": "eeea995a06c025d12024c015fd365096e63e31a7",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "SYSTEM_MANAGED",
+                            "valid_after": "2026-05-13 20:01:56",
+                            "valid_before": "2026-05-30 20:01:56"
+                        }
+                    ],
+                    "project_id": "project-3a51a40b-8c9e-4126-804",
+                    "uniqueId": "106984744873912285255"
+                }
+            },
+            "group": {
+                "name": "iam"
+            },
+            "labels": [],
+            "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com",
+            "type": "iam.googleapis.com/ServiceAccount",
+            "uid": "project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com"
+        }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+        "account": {
+            "name": "GCP Infrastructure Benchmark",
+            "type": "GCP Account",
+            "type_id": 5,
+            "uid": "project-3a51a40b-8c9e-4126-804",
+            "labels": []
+        },
+        "org": {
+            "uid": "483422357489"
+        },
+        "provider": "gcp",
+        "region": "global"
+    },
+    "remediation": {
+        "desc": "Apply **least privilege** and **reduce attack surface**:\n- Verify inactivity, then *disable* and later delete unused accounts\n- Revoke role bindings and keys; favor short-lived impersonation over keys\n- Avoid powerful defaults; enforce separation of duties\n- Continuously monitor usage and alert on dormancy",
+        "references": [
+            "https://hub.prowler.com/check/iam_service_account_unused"
+        ]
+    },
+    "risk_details": "Dormant but permissioned service accounts threaten **confidentiality** and **integrity** via:\n- **Impersonation/privilege escalation** through stale roles or leaked keys\n- **Lateral movement** and persistent access\nThey also weaken **accountability**, obscuring audit trails when reactivated unnoticed.",
+    "time": 1779387824,
+    "time_dt": "2026-05-22T01:23:44.190965",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+},{
+    "message": "Service Account 1000412170283-compute@developer.gserviceaccount.com was used over the last 180 days.",
+    "metadata": {
+        "event_code": "iam_service_account_unused",
+        "product": {
+            "name": "Prowler",
+            "uid": "prowler",
+            "vendor_name": "Prowler",
+            "version": "5.27.1"
+        },
+        "profiles": [
+            "cloud",
+            "datetime"
+        ],
+        "tenant_uid": "483422357489",
+        "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Service Account 1000412170283-compute@developer.gserviceaccount.com was used over the last 180 days.",
+    "status_id": 1,
+    "unmapped": {
+        "related_url": "",
+        "categories": [
+            "identity-access"
+        ],
+        "depends_on": [],
+        "related_to": [],
+        "additional_urls": [
+            "https://cloud.google.com/iam/docs/best-practices-service-accounts?ref=alphasec.io",
+            "https://cloud.google.com/iam/docs/service-account-overview#identify-unused"
+        ],
+        "notes": "",
+        "compliance": {
+            "CCC-v2025.10": [
+                "CCC.Core.CN05.AR06",
+                "CCC.IAM.CN07.AR01",
+                "CCC.IAM.CN08.AR01"
+            ],
+            "SecNumCloud-3.2": [
+                "9.2",
+                "9.4"
+            ],
+            "CSA-CCM-4.0": [
+                "IAM-03",
+                "IAM-07",
+                "IAM-08"
+            ],
+            "NIS2": [
+                "6.2.2.b",
+                "11.1.2.c",
+                "11.2.2.a",
+                "11.2.2.d",
+                "11.3.1",
+                "11.3.2.a",
+                "11.3.2.c",
+                "11.4.2.a",
+                "11.4.2.c",
+                "11.5.4"
+            ],
+            "C5-2025": [
+                "OIS-02.01B",
+                "OPS-05.02AC",
+                "IAM-06.02B"
+            ],
+            "MITRE-ATTACK": [
+                "T1078"
+            ],
+            "FedRAMP-20x-KSI-Low-25.05C": [
+                "ksi-iam",
+                "ksi-tpr",
+                "ksi-iam-07"
+            ]
+        },
+        "scan_id": "019e4d47-fdbe-729c-a0f6-656f8a966d61",
+        "provider_uid": "project-3a51a40b-8c9e-4126-804",
+        "provider": "gcp"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+        "created_time": 1779387824,
+        "created_time_dt": "2026-05-22T01:23:44.190965",
+        "desc": "Google Cloud service accounts are evaluated for **recent usage** within a configurable window (default `180` days) using usage telemetry.\n\nIt highlights which accounts show activity versus those with **no observed use** in that period.",
+        "title": "Service account was used within the configured maximum unused period",
+        "types": [],
+        "uid": "prowler-gcp-iam_service_account_unused-project-3a51a40b-8c9e-4126-804-global-projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/1000412170283-compute@developer.gserviceaccount.com"
+    },
+    "resources": [
+        {
+            "region": "global",
+            "data": {
+                "details": "",
+                "metadata": {
+                    "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/1000412170283-compute@developer.gserviceaccount.com",
+                    "email": "1000412170283-compute@developer.gserviceaccount.com",
+                    "display_name": "Compute Engine default service account",
+                    "keys": [
+                        {
+                            "name": "968b1f0c148ed1d630a21241bf37847f2e1b6e61",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "SYSTEM_MANAGED",
+                            "valid_after": "2026-05-10 19:51:00",
+                            "valid_before": "2026-05-27 19:51:00"
+                        },
+                        {
+                            "name": "aee3a03b77465a2a9eb7a712af08aec333445747",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "SYSTEM_MANAGED",
+                            "valid_after": "2026-05-19 19:51:00",
+                            "valid_before": "2026-06-04 19:51:00"
+                        }
+                    ],
+                    "project_id": "project-3a51a40b-8c9e-4126-804",
+                    "uniqueId": "106265122513052664359"
+                }
+            },
+            "group": {
+                "name": "iam"
+            },
+            "labels": [],
+            "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/1000412170283-compute@developer.gserviceaccount.com",
+            "type": "iam.googleapis.com/ServiceAccount",
+            "uid": "1000412170283-compute@developer.gserviceaccount.com"
+        }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+        "account": {
+            "name": "GCP Infrastructure Benchmark",
+            "type": "GCP Account",
+            "type_id": 5,
+            "uid": "project-3a51a40b-8c9e-4126-804",
+            "labels": []
+        },
+        "org": {
+            "uid": "483422357489"
+        },
+        "provider": "gcp",
+        "region": "global"
+    },
+    "remediation": {
+        "desc": "Apply **least privilege** and **reduce attack surface**:\n- Verify inactivity, then *disable* and later delete unused accounts\n- Revoke role bindings and keys; favor short-lived impersonation over keys\n- Avoid powerful defaults; enforce separation of duties\n- Continuously monitor usage and alert on dormancy",
+        "references": [
+            "https://hub.prowler.com/check/iam_service_account_unused"
+        ]
+    },
+    "risk_details": "Dormant but permissioned service accounts threaten **confidentiality** and **integrity** via:\n- **Impersonation/privilege escalation** through stale roles or leaked keys\n- **Lateral movement** and persistent access\nThey also weaken **accountability**, obscuring audit trails when reactivated unnoticed.",
+    "time": 1779387824,
+    "time_dt": "2026-05-22T01:23:44.190965",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+},{
+    "message": "Service Account app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com was used over the last 180 days.",
+    "metadata": {
+        "event_code": "iam_service_account_unused",
+        "product": {
+            "name": "Prowler",
+            "uid": "prowler",
+            "vendor_name": "Prowler",
+            "version": "5.27.1"
+        },
+        "profiles": [
+            "cloud",
+            "datetime"
+        ],
+        "tenant_uid": "483422357489",
+        "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Service Account app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com was used over the last 180 days.",
+    "status_id": 1,
+    "unmapped": {
+        "related_url": "",
+        "categories": [
+            "identity-access"
+        ],
+        "depends_on": [],
+        "related_to": [],
+        "additional_urls": [
+            "https://cloud.google.com/iam/docs/best-practices-service-accounts?ref=alphasec.io",
+            "https://cloud.google.com/iam/docs/service-account-overview#identify-unused"
+        ],
+        "notes": "",
+        "compliance": {
+            "CCC-v2025.10": [
+                "CCC.Core.CN05.AR06",
+                "CCC.IAM.CN07.AR01",
+                "CCC.IAM.CN08.AR01"
+            ],
+            "SecNumCloud-3.2": [
+                "9.2",
+                "9.4"
+            ],
+            "CSA-CCM-4.0": [
+                "IAM-03",
+                "IAM-07",
+                "IAM-08"
+            ],
+            "NIS2": [
+                "6.2.2.b",
+                "11.1.2.c",
+                "11.2.2.a",
+                "11.2.2.d",
+                "11.3.1",
+                "11.3.2.a",
+                "11.3.2.c",
+                "11.4.2.a",
+                "11.4.2.c",
+                "11.5.4"
+            ],
+            "C5-2025": [
+                "OIS-02.01B",
+                "OPS-05.02AC",
+                "IAM-06.02B"
+            ],
+            "MITRE-ATTACK": [
+                "T1078"
+            ],
+            "FedRAMP-20x-KSI-Low-25.05C": [
+                "ksi-iam",
+                "ksi-tpr",
+                "ksi-iam-07"
+            ]
+        },
+        "scan_id": "019e4d47-fdbe-729c-a0f6-656f8a966d61",
+        "provider_uid": "project-3a51a40b-8c9e-4126-804",
+        "provider": "gcp"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+        "created_time": 1779387824,
+        "created_time_dt": "2026-05-22T01:23:44.190965",
+        "desc": "Google Cloud service accounts are evaluated for **recent usage** within a configurable window (default `180` days) using usage telemetry.\n\nIt highlights which accounts show activity versus those with **no observed use** in that period.",
+        "title": "Service account was used within the configured maximum unused period",
+        "types": [],
+        "uid": "prowler-gcp-iam_service_account_unused-project-3a51a40b-8c9e-4126-804-global-projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com"
+    },
+    "resources": [
+        {
+            "region": "global",
+            "data": {
+                "details": "",
+                "metadata": {
+                    "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+                    "email": "app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+                    "display_name": "Application Service Account (Least Privilege)",
+                    "keys": [
+                        {
+                            "name": "b3b154b8d7a118e2b9bb500a879955916929a422",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "SYSTEM_MANAGED",
+                            "valid_after": "2026-05-18 09:54:18",
+                            "valid_before": "2028-05-24 18:43:24"
+                        }
+                    ],
+                    "project_id": "project-3a51a40b-8c9e-4126-804",
+                    "uniqueId": "107067271762907184914"
+                }
+            },
+            "group": {
+                "name": "iam"
+            },
+            "labels": [],
+            "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+            "type": "iam.googleapis.com/ServiceAccount",
+            "uid": "app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com"
+        }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+        "account": {
+            "name": "GCP Infrastructure Benchmark",
+            "type": "GCP Account",
+            "type_id": 5,
+            "uid": "project-3a51a40b-8c9e-4126-804",
+            "labels": []
+        },
+        "org": {
+            "uid": "483422357489"
+        },
+        "provider": "gcp",
+        "region": "global"
+    },
+    "remediation": {
+        "desc": "Apply **least privilege** and **reduce attack surface**:\n- Verify inactivity, then *disable* and later delete unused accounts\n- Revoke role bindings and keys; favor short-lived impersonation over keys\n- Avoid powerful defaults; enforce separation of duties\n- Continuously monitor usage and alert on dormancy",
+        "references": [
+            "https://hub.prowler.com/check/iam_service_account_unused"
+        ]
+    },
+    "risk_details": "Dormant but permissioned service accounts threaten **confidentiality** and **integrity** via:\n- **Impersonation/privilege escalation** through stale roles or leaked keys\n- **Lateral movement** and persistent access\nThey also weaken **accountability**, obscuring audit trails when reactivated unnoticed.",
+    "time": 1779387824,
+    "time_dt": "2026-05-22T01:23:44.190965",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+},{
+    "message": "Service Account github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com was used over the last 180 days.",
+    "metadata": {
+        "event_code": "iam_service_account_unused",
+        "product": {
+            "name": "Prowler",
+            "uid": "prowler",
+            "vendor_name": "Prowler",
+            "version": "5.27.1"
+        },
+        "profiles": [
+            "cloud",
+            "datetime"
+        ],
+        "tenant_uid": "483422357489",
+        "version": "1.5.0"
+    },
+    "severity_id": 3,
+    "severity": "Medium",
+    "status": "New",
+    "status_code": "PASS",
+    "status_detail": "Service Account github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com was used over the last 180 days.",
+    "status_id": 1,
+    "unmapped": {
+        "related_url": "",
+        "categories": [
+            "identity-access"
+        ],
+        "depends_on": [],
+        "related_to": [],
+        "additional_urls": [
+            "https://cloud.google.com/iam/docs/best-practices-service-accounts?ref=alphasec.io",
+            "https://cloud.google.com/iam/docs/service-account-overview#identify-unused"
+        ],
+        "notes": "",
+        "compliance": {
+            "CCC-v2025.10": [
+                "CCC.Core.CN05.AR06",
+                "CCC.IAM.CN07.AR01",
+                "CCC.IAM.CN08.AR01"
+            ],
+            "SecNumCloud-3.2": [
+                "9.2",
+                "9.4"
+            ],
+            "CSA-CCM-4.0": [
+                "IAM-03",
+                "IAM-07",
+                "IAM-08"
+            ],
+            "NIS2": [
+                "6.2.2.b",
+                "11.1.2.c",
+                "11.2.2.a",
+                "11.2.2.d",
+                "11.3.1",
+                "11.3.2.a",
+                "11.3.2.c",
+                "11.4.2.a",
+                "11.4.2.c",
+                "11.5.4"
+            ],
+            "C5-2025": [
+                "OIS-02.01B",
+                "OPS-05.02AC",
+                "IAM-06.02B"
+            ],
+            "MITRE-ATTACK": [
+                "T1078"
+            ],
+            "FedRAMP-20x-KSI-Low-25.05C": [
+                "ksi-iam",
+                "ksi-tpr",
+                "ksi-iam-07"
+            ]
+        },
+        "scan_id": "019e4d47-fdbe-729c-a0f6-656f8a966d61",
+        "provider_uid": "project-3a51a40b-8c9e-4126-804",
+        "provider": "gcp"
+    },
+    "activity_name": "Create",
+    "activity_id": 1,
+    "finding_info": {
+        "created_time": 1779387824,
+        "created_time_dt": "2026-05-22T01:23:44.190965",
+        "desc": "Google Cloud service accounts are evaluated for **recent usage** within a configurable window (default `180` days) using usage telemetry.\n\nIt highlights which accounts show activity versus those with **no observed use** in that period.",
+        "title": "Service account was used within the configured maximum unused period",
+        "types": [],
+        "uid": "prowler-gcp-iam_service_account_unused-project-3a51a40b-8c9e-4126-804-global-projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com"
+    },
+    "resources": [
+        {
+            "region": "global",
+            "data": {
+                "details": "",
+                "metadata": {
+                    "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+                    "email": "github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+                    "display_name": "GitHub Actions SA",
+                    "keys": [
+                        {
+                            "name": "e4bbc405ae8f25b19b438c42d3d017feebc43480",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "SYSTEM_MANAGED",
+                            "valid_after": "2026-05-10 19:51:01",
+                            "valid_before": "2026-05-27 19:51:01"
+                        },
+                        {
+                            "name": "e08abbd02ef885618cb93000c6b81cb943579f62",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "SYSTEM_MANAGED",
+                            "valid_after": "2026-05-19 19:51:01",
+                            "valid_before": "2026-06-04 19:51:01"
+                        },
+                        {
+                            "name": "c86ce1be65bdfce0a57b6dd4e60526705f7c522c",
+                            "origin": "GOOGLE_PROVIDED",
+                            "type": "USER_MANAGED",
+                            "valid_after": "2026-05-14 18:14:47",
+                            "valid_before": "9999-12-31 23:59:59"
+                        }
+                    ],
+                    "project_id": "project-3a51a40b-8c9e-4126-804",
+                    "uniqueId": "105363209079347668720"
+                }
+            },
+            "group": {
+                "name": "iam"
+            },
+            "labels": [],
+            "name": "projects/project-3a51a40b-8c9e-4126-804/serviceAccounts/github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com",
+            "type": "iam.googleapis.com/ServiceAccount",
+            "uid": "github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com"
+        }
+    ],
+    "category_name": "Findings",
+    "category_uid": 2,
+    "class_name": "Detection Finding",
+    "class_uid": 2004,
+    "cloud": {
+        "account": {
+            "name": "GCP Infrastructure Benchmark",
+            "type": "GCP Account",
+            "type_id": 5,
+            "uid": "project-3a51a40b-8c9e-4126-804",
+            "labels": []
+        },
+        "org": {
+            "uid": "483422357489"
+        },
+        "provider": "gcp",
+        "region": "global"
+    },
+    "remediation": {
+        "desc": "Apply **least privilege** and **reduce attack surface**:\n- Verify inactivity, then *disable* and later delete unused accounts\n- Revoke role bindings and keys; favor short-lived impersonation over keys\n- Avoid powerful defaults; enforce separation of duties\n- Continuously monitor usage and alert on dormancy",
+        "references": [
+            "https://hub.prowler.com/check/iam_service_account_unused"
+        ]
+    },
+    "risk_details": "Dormant but permissioned service accounts threaten **confidentiality** and **integrity** via:\n- **Impersonation/privilege escalation** through stale roles or leaked keys\n- **Lateral movement** and persistent access\nThey also weaken **accountability**, obscuring audit trails when reactivated unnoticed.",
+    "time": 1779387824,
+    "time_dt": "2026-05-22T01:23:44.190965",
+    "type_uid": 200401,
+    "type_name": "Detection Finding: Create"
+}]

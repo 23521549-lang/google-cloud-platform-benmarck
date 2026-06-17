@@ -1,0 +1,311 @@
+AUTH_METHOD;TIMESTAMP;ACCOUNT_UID;ACCOUNT_NAME;ACCOUNT_EMAIL;ACCOUNT_ORGANIZATION_UID;ACCOUNT_ORGANIZATION_NAME;ACCOUNT_TAGS;FINDING_UID;PROVIDER;CHECK_ID;CHECK_TITLE;CHECK_TYPE;STATUS;STATUS_EXTENDED;MUTED;SERVICE_NAME;SUBSERVICE_NAME;SEVERITY;RESOURCE_TYPE;RESOURCE_UID;RESOURCE_NAME;RESOURCE_DETAILS;RESOURCE_TAGS;PARTITION;REGION;DESCRIPTION;RISK;RELATED_URL;REMEDIATION_RECOMMENDATION_TEXT;REMEDIATION_RECOMMENDATION_URL;REMEDIATION_CODE_NATIVEIAC;REMEDIATION_CODE_TERRAFORM;REMEDIATION_CODE_CLI;REMEDIATION_CODE_OTHER;COMPLIANCE;CATEGORIES;DEPENDS_ON;RELATED_TO;NOTES;PROWLER_VERSION;ADDITIONAL_URLS;ACCOUNT_OU_UID;ACCOUNT_OU_NAME
+Principal: default;2026-05-22 01:21:48.693065;project-3a51a40b-8c9e-4126-804;GCP Infrastructure Benchmark;;483422357489;;;prowler-gcp-apikeys_key_exists-project-3a51a40b-8c9e-4126-804-global-GCP Infrastructure Benchmark;gcp;apikeys_key_exists;Project has no active API keys;;PASS;Project project-3a51a40b-8c9e-4126-804 does not have active API Keys.;False;apikeys;;medium;apikeys.googleapis.com/Key;project-3a51a40b-8c9e-4126-804;GCP Infrastructure Benchmark;;;;global;Google Cloud projects are evaluated for **active API keys**. The finding indicates whether any keys exist and are enabled in the project, regardless of restrictions or usage.;Active API keys are **bearer tokens** often exposed in clients and lack **user identity**. Compromise enables unauthorized API calls causing data exposure (C), unauthorized changes (I), quota/service exhaustion (A), and **billing abuse**. Keys can be harvested from code, logs, or intercepted requests.;;Prefer **service accounts** with short-lived credentials or **OAuth 2.0**, enforcing **least privilege**. *If keys are necessary*, restrict by API and application, store them in a secrets manager, rotate and revoke promptly, monitor with alerts as **defense in depth**, and remove unused keys.;https://hub.prowler.com/check/apikeys_key_exists;;;;"1. In the Google Cloud Console, go to APIs & Services > Credentials
+2. In the API keys section, for each key with state Active, click its row > Delete > Confirm
+3. Repeat until no API keys remain in the project
+4. Refresh the page to verify the API keys list is empty";CIS-2.0: 1.12 | CCC-v2025.10: CCC.Core.CN03.AR02, CCC.Core.CN03.AR04, CCC.Monitor.CN03.AR01 | CIS-3.0: 1.12 | ProwlerThreatScore-1.0: 1.1.2 | NIS2: 9.2.c, 9.2.c.i, 9.2.c.ii, 9.2.c.xii | CIS-4.0: 1.12 | ENS-RD2022: op.acc.2.gcp.rbak.1 | C5-2025: PSS-05.01B | MITRE-ATTACK: T1098 | FedRAMP-20x-KSI-Low-25.05C: ksi-iam;secrets;;;;5.27.1;https://cloud.google.com/docs/authentication/api-keys;;
+Principal: default;2026-05-22 01:21:48.693065;project-3a51a40b-8c9e-4126-804;GCP Infrastructure Benchmark;;483422357489;;;prowler-gcp-cloudsql_instance_automated_backups-project-3a51a40b-8c9e-4126-804-asia-southeast1-benchmark-postgres;gcp;cloudsql_instance_automated_backups;Cloud SQL database instance has automated backups configured;;FAIL;Database Instance benchmark-postgres does not have automated backups configured.;False;cloudsql;;high;sqladmin.googleapis.com/Instance;benchmark-postgres;benchmark-postgres;;;;asia-southeast1;**Cloud SQL instances** are checked for **automated backups** being configured to run on a schedule and support point-in-time recovery.;Absent **automated backups**, unintended deletes, corruption, or ransomware can become irreversible. This degrades data **integrity** and **availability**, removes point-in-time recovery options, and widens `RPO`/`RTO`, causing prolonged outages and incomplete restoration after incidents or schema changes.;;Enable **automated backups** on all Cloud SQL instances holding important data. Set retention and schedules to meet `RPO`/`RTO`, and enable point-in-time recovery. Apply **least privilege** to backup access, use **separation of duties**, consider cross-region resilience, and regularly test restores with monitoring and alerts for failures.;https://hub.prowler.com/check/cloudsql_instance_automated_backups;;"```hcl
+resource ""google_sql_database_instance"" ""<example_resource_name>"" {
+  name             = ""<example_resource_id>""
+  database_version = ""POSTGRES_14""
+  region           = ""<REGION>""
+
+  settings {
+    tier = ""db-custom-1-3840""
+
+    backup_configuration {
+      enabled    = true      # Critical: turns on automated backups
+      start_time = ""02:00""  # Critical: required to enable backups and set start time
+    }
+  }
+}
+```";gcloud sql instances patch <INSTANCE_NAME> --backup-start-time <HH:MM>;"1. In Google Cloud Console, go to Cloud SQL > Instances
+2. Click your instance name, then click Edit
+3. In the Backups section, enable Automated backups and set a Start time
+4. Click Save to apply";CIS-2.0: 6.7 | CCC-v2025.10: CCC.Core.CN08.AR01, CCC.Core.CN14.AR01, CCC.Core.CN14.AR02, CCC.Core.CN14.AR03, CCC.RDMS.CN03.AR01 | CIS-3.0: 6.7 | SecNumCloud-3.2: 12.5, 17.5, 17.6 | PCI-4.0: 1.5.1.27, 10.3.2.16, 10.3.3.1, 10.3.3.8, 10.3.3.14, 10.3.3.20, 10.3.3.21, 3.5.1.3.21, 3.5.1.22, 3.5.1.23, 3.5.1.26, 3.5.1.27, 6.3.3.10, 8.3.2.38, 8.3.2.43, 8.3.2.44, A1.1.2.12, A3.4.1.14 | ISO27001-2022: A.8.13 | CSA-CCM-4.0: BCR-08 | NIS2: 4.1.1, 4.1.2.f, 4.1.2.g, 4.1.4, 4.2.2.b, 4.2.2.e, 12.1.2.c | CIS-4.0: 6.7 | ENS-RD2022: mp.info.6.gcp.bk.1, mp.info.6.r2.gcp.bk.1 | C5-2025: OIS-08.09B, AM-09.01B, OPS-06.01B, OPS-07.01B, OPS-08.01B, OPS-08.03B, OPS-09.02B, CRY-05.01B, DEV-11.02B, BCM-01.02B, BCM-01.05B | SOC2: cc_7_4, cc_7_5, pi_1_5 | FedRAMP-20x-KSI-Low-25.05C: ksi-rpl, ksi-tpr | RBI-Cyber-Security-Framework: annex_i_12;resilience;;;;5.27.1;https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudSQL/enable-automated-backups.html | https://cloud.google.com/sql/docs/mysql/backup-recovery/backups | https://cloud.google.com/sql/docs/postgres/configure-ssl-instance/;;
+Principal: default;2026-05-22 01:21:48.693065;project-3a51a40b-8c9e-4126-804;GCP Infrastructure Benchmark;;483422357489;;;prowler-gcp-cloudsql_instance_postgres_enable_pgaudit_flag-project-3a51a40b-8c9e-4126-804-asia-southeast1-benchmark-postgres;gcp;cloudsql_instance_postgres_enable_pgaudit_flag;Cloud SQL PostgreSQL instance has 'cloudsql.enable_pgaudit' flag set to 'on';;PASS;PostgreSQL Instance benchmark-postgres has 'cloudsql.enable_pgaudit' flag set to 'on'.;False;cloudsql;;high;sqladmin.googleapis.com/Instance;benchmark-postgres;benchmark-postgres;;;;asia-southeast1;**Cloud SQL for PostgreSQL** instances are evaluated for the database flag `cloudsql.enable_pgaudit` being set to `on`;Without `cloudsql.enable_pgaudit`, **database activity** lacks granular audit trails. Undetected reads/writes enable insider abuse, credential reuse, or SQL injection without evidence, harming **confidentiality** and **integrity**. Poor traceability slows incident response, forensics, and undermines compliance.;;Enable `cloudsql.enable_pgaudit` and configure **pgAudit** to log required classes (e.g., `read`, `write`, `ddl`) under least privilege. Centralize logs, enforce retention and RBAC, and monitor with alerts. *Scope auditing to sensitive data to reduce noise and overhead, and review coverage regularly.*;https://hub.prowler.com/check/cloudsql_instance_postgres_enable_pgaudit_flag;;"```hcl
+resource ""google_sql_database_instance"" ""<example_resource_name>"" {
+  name             = ""<example_resource_id>""
+  region           = ""us-central1""
+  database_version = ""POSTGRES_14""
+
+  settings {
+    tier = ""db-custom-1-3840""
+    database_flags {
+      name  = ""cloudsql.enable_pgaudit""  # Critical: enable pgAudit
+      value = ""on""                        # Critical: set flag to 'on' to pass the check
+    }
+  }
+}
+```";gcloud sql instances patch <example_resource_id> --database-flags cloudsql.enable_pgaudit=on;"1. In Google Cloud Console, go to SQL
+2. Select your PostgreSQL instance and click Edit
+3. In Database flags, click Add item
+4. Set Flag to cloudsql.enable_pgaudit and Value to on
+5. Click Save and restart if prompted";CIS-2.0: 6.2.8 | CIS-3.0: 6.2.8 | SecNumCloud-3.2: 12.6 | PCI-4.0: 10.2.2.8, 10.3.1.8, 10.3.2.2 | ProwlerThreatScore-1.0: 3.1.15 | CSA-CCM-4.0: LOG-08 | CIS-4.0: 6.2.8 | FedRAMP-20x-KSI-Low-25.05C: ksi-mla, ksi-svc;logging | forensics-ready;;;;5.27.1;https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudSQL/postgre-sql-audit-flag.html | https://cloud.google.com/sql/docs/postgres/flags | https://cloud.google.com/sql/docs/postgres/pg-audit;;
+Principal: default;2026-05-22 01:21:48.693065;project-3a51a40b-8c9e-4126-804;GCP Infrastructure Benchmark;;483422357489;;;prowler-gcp-cloudsql_instance_postgres_log_connections_flag-project-3a51a40b-8c9e-4126-804-asia-southeast1-benchmark-postgres;gcp;cloudsql_instance_postgres_log_connections_flag;Cloud SQL PostgreSQL instance has log_connections flag set to on;;PASS;PostgreSQL Instance benchmark-postgres has 'log_connections' flag set to 'on'.;False;cloudsql;;medium;sqladmin.googleapis.com/Instance;benchmark-postgres;benchmark-postgres;;;;asia-southeast1;**Cloud SQL for PostgreSQL** instances have the `log_connections` flag set to `on`, causing the server to record every connection attempt and the result of client authentication.;Without connection logs, unauthorized access attempts can go unnoticed. Attackers may brute-force or reuse credentials without audit evidence, enabling stealthy data access (**confidentiality**), changes via compromised accounts (**integrity**), and connection floods that impact service (**availability**).;;"Enable `log_connections`=`on` for all PostgreSQL instances.
+- Apply **defense in depth**: also capture disconnects and audit events
+- Centralize logs, retain them, and alert on anomalies
+- Enforce **least privilege** and strong authentication to reduce exposure and improve detection";https://hub.prowler.com/check/cloudsql_instance_postgres_log_connections_flag;;"```hcl
+resource ""google_sql_database_instance"" ""<example_resource_name>"" {
+  name             = ""<example_resource_name>""
+  database_version = ""POSTGRES_14""
+  region           = ""<region>""
+
+  settings {
+    tier = ""db-f1-micro""
+
+    # Critical: enables connection logging to pass the check
+    database_flags {
+      name  = ""log_connections""  # critical
+      value = ""on""                # critical
+    }
+  }
+}
+```";gcloud sql instances patch <INSTANCE_NAME> --database-flags=log_connections=on;"1. In Google Cloud Console, go to Cloud SQL > Instances
+2. Open your PostgreSQL instance and click Edit
+3. In Flags, click Add item, select log_connections, set value to on
+4. Click Save and confirm the restart";CIS-2.0: 6.2.2 | CIS-3.0: 6.2.2 | SecNumCloud-3.2: 12.6 | PCI-4.0: 10.2.1.1.12, 10.2.1.1.23, 10.2.1.1.25, 10.2.1.1.26, 10.2.1.2.20, 10.2.1.2.22, 10.2.1.2.23, 10.2.1.3.22, 10.2.1.3.23, 10.2.1.4.20, 10.2.1.4.22, 10.2.1.4.23, 10.2.1.5.20, 10.2.1.5.22, 10.2.1.5.23, 10.2.1.6.20, 10.2.1.6.22, 10.2.1.6.23, 10.2.1.7.20, 10.2.1.7.22, 10.2.1.7.23, 10.2.1.10, 10.2.1.22, 10.2.1.23, 10.2.2.22, 10.2.2.23, 10.3.1.10, 10.3.1.22, 10.3.1.23, 10.3.3.4, 10.6.3.25, 10.6.3.28, 10.6.3.29, 5.3.4.23, 5.3.4.27, 5.3.4.28, A1.2.1.26, A1.2.1.27 | ProwlerThreatScore-1.0: 3.1.9 | ISO27001-2022: A.8.16 | CSA-CCM-4.0: LOG-08 | NIS2: 3.2.1, 3.2.3.a, 3.2.3.c, 3.2.3.d, 3.2.3.e, 3.6.2, 7.2.b, 11.5.2.d | CIS-4.0: 6.2.2 | ENS-RD2022: op.ext.4.gcp.acc.1 | C5-2025: OIS-05.01B, AM-01.01AC, AM-09.03AC, OPS-11.02AC, OPS-12.01B, OPS-13.02B, OPS-15.01B, OPS-15.02B, OPS-15.03B, OPS-26.05B, OPS-26.01AS, IAM-03.01AC, IAM-07.04B, COS-03.02B, DEV-08.02B, SSO-05.01AC, SIM-01.02AC, INQ-04.01AC, PSS-04.01B, PSS-04.05B | SOC2: cc_7_2, cc_7_3, cc_a_1_1, pi_1_3 | FedRAMP-20x-KSI-Low-25.05C: ksi-mla, ksi-svc;logging;;;;5.27.1;https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudSQL/enable-log-connections-flag.html | https://cloud.google.com/sql/docs/postgres/flags;;
+Principal: default;2026-05-22 01:21:48.693065;project-3a51a40b-8c9e-4126-804;GCP Infrastructure Benchmark;;483422357489;;;prowler-gcp-cloudsql_instance_postgres_log_disconnections_flag-project-3a51a40b-8c9e-4126-804-asia-southeast1-benchmark-postgres;gcp;cloudsql_instance_postgres_log_disconnections_flag;Cloud SQL PostgreSQL instance has log_disconnections flag set to on;;PASS;PostgreSQL Instance benchmark-postgres has 'log_disconnections' flag set to 'on'.;False;cloudsql;;medium;sqladmin.googleapis.com/Instance;benchmark-postgres;benchmark-postgres;;;;asia-southeast1;**Cloud SQL for PostgreSQL** instances have the `log_disconnections` flag set to `on`, creating a record each time a client session ends, including its duration and status;"Without **disconnection logs**, session lifecycles lack visibility, obscuring **credential misuse**, **session hijacking**, and short-lived data exfiltration.
+
+Weak audit trails hinder correlation and forensics, undermining confidentiality and integrity and slowing incident response.";;"Enable `log_disconnections=on` to ensure complete session auditing.
+- Pair with `log_connections` and a consistent `log_line_prefix`
+- Centralize and retain logs; alert on anomalies
+- Apply **defense in depth** with routine review of access and audit events";https://hub.prowler.com/check/cloudsql_instance_postgres_log_disconnections_flag;;"```hcl
+resource ""google_sql_database_instance"" ""<example_resource_name>"" {
+  name             = ""<example_resource_name>""
+  region           = ""<REGION>""
+  database_version = ""POSTGRES_14""
+
+  settings {
+    tier = ""<TIER>""
+
+    # Critical: enable disconnect logging
+    database_flags {
+      name  = ""log_disconnections""  # sets the required flag
+      value = ""on""                   # ensures the check passes
+    }
+  }
+}
+```";gcloud sql instances patch <example_resource_name> --database-flags=log_disconnections=on;"1. In Google Cloud Console, go to Cloud SQL > Instances
+2. Click your PostgreSQL instance
+3. Click Edit
+4. In Database flags, click Add item
+5. Select log_disconnections and set value to on
+6. Click Save and confirm the restart";CIS-2.0: 6.2.3 | CIS-3.0: 6.2.3 | SecNumCloud-3.2: 12.6 | PCI-4.0: 10.2.1.1.26, 10.2.1.2.22, 10.2.1.2.23, 10.2.1.3.23, 10.2.1.4.22, 10.2.1.4.23, 10.2.1.5.23, 10.2.1.6.23, 10.2.1.7.23, 10.2.1.22, 10.2.1.23, 10.2.2.23, 10.3.1.23, 10.6.3.29, 5.3.4.27, 5.3.4.28, A1.2.1.27 | ProwlerThreatScore-1.0: 3.1.10 | ISO27001-2022: A.8.16 | CSA-CCM-4.0: LOG-08 | NIS2: 3.2.1, 3.2.3.d, 3.6.2, 7.2.b, 11.5.2.d | CIS-4.0: 6.2.3 | ENS-RD2022: op.ext.4.gcp.acc.1 | C5-2025: OIS-05.01B, AM-01.01AC, AM-09.03AC, OPS-11.02AC, OPS-12.01B, OPS-13.02B, OPS-15.01B, OPS-15.02B, OPS-15.03B, OPS-26.05B, OPS-26.01AS, IAM-03.01AC, IAM-07.04B, COS-03.02B, DEV-08.02B, SSO-05.01AC, SIM-01.02AC, PSS-04.01B, PSS-04.05B | SOC2: cc_7_2, cc_7_3, cc_a_1_1, pi_1_3 | FedRAMP-20x-KSI-Low-25.05C: ksi-mla, ksi-svc;logging;;;;5.27.1;https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudSQL/enable-log-connections-flag.html | https://cloud.google.com/sql/docs/postgres/flags;;
+Principal: default;2026-05-22 01:21:48.693065;project-3a51a40b-8c9e-4126-804;GCP Infrastructure Benchmark;;483422357489;;;prowler-gcp-cloudsql_instance_postgres_log_error_verbosity_flag-project-3a51a40b-8c9e-4126-804-asia-southeast1-benchmark-postgres;gcp;cloudsql_instance_postgres_log_error_verbosity_flag;Cloud SQL PostgreSQL instance has log_error_verbosity flag set to default;;PASS;PostgreSQL Instance benchmark-postgres has 'log_error_verbosity' flag set to 'default'.;False;cloudsql;;medium;sqladmin.googleapis.com/Instance;benchmark-postgres;benchmark-postgres;;;;asia-southeast1;"**Cloud SQL for PostgreSQL** evaluates the `log_error_verbosity` database flag and expects the value `default`.
+
+Configurations using `terse` or `verbose` are flagged as deviations.";With `verbose`, logs may reveal SQLSTATE, code paths, and function details, aiding recon and leaking metadata (**confidentiality**). With `terse`, missing DETAIL/HINT/CONTEXT hinders detection and forensics, reducing **integrity** of investigations and **availability** of operational insight.;;"Set `log_error_verbosity` to `default` to balance **data minimization** and **observability**.
+
+- Avoid `verbose` in production; restrict log access (least privilege)
+- Avoid `terse` except briefly to curb noise
+- Centralize logs with retention and tamper protection for **defense in depth**";https://hub.prowler.com/check/cloudsql_instance_postgres_log_error_verbosity_flag;;"```hcl
+resource ""google_sql_database_instance"" ""main"" {
+  name             = ""<example_resource_name>""
+  region           = ""<example_region>""
+  database_version = ""POSTGRES_14""
+
+  settings {
+    tier = ""<example_machine_tier>""
+
+    database_flags {
+      name  = ""log_error_verbosity""
+      value = ""default"" # Critical: sets the flag to default to pass the check
+    }
+  }
+}
+```";gcloud sql instances patch <INSTANCE_NAME> --database-flags=log_error_verbosity=default;"1. In Google Cloud Console, go to Cloud SQL > Instances
+2. Open the PostgreSQL instance
+3. Click Edit
+4. In Database flags, set log_error_verbosity to default (or remove the custom value)
+5. Click Save (the instance may restart)";CIS-2.0: 6.2.1 | CIS-3.0: 6.2.1 | PCI-4.0: 10.2.1.1.12, 10.2.1.1.23, 10.2.1.2.20, 10.2.1.4.20, 10.2.1.5.20, 10.2.1.6.20, 10.2.1.6.22, 10.2.1.7.10, 10.2.1.7.20, 10.2.1.10, 10.3.1.10, 10.3.1.22, 10.6.3.12, 10.6.3.25, 5.3.4.23, 5.3.4.28, A1.2.1.26 | ISO27001-2022: A.8.16 | NIS2: 3.2.1, 3.6.2, 7.2.b, 11.5.2.d | CIS-4.0: 6.2.1 | C5-2025: OIS-05.01B, AM-01.01AC, AM-09.03AC, OPS-11.02AC, OPS-13.02B, OPS-15.01B, OPS-15.02B, OPS-15.03B, OPS-17.02B, OPS-26.05B, OPS-26.01AS, IAM-03.01AC, IAM-07.04B, DEV-08.02B, SSO-05.01AC, SIM-01.02AC, PSS-04.01B, PSS-04.05B | SOC2: cc_7_2, cc_7_3, cc_a_1_1 | FedRAMP-20x-KSI-Low-25.05C: ksi-mla, ksi-svc;logging;;;;5.27.1;https://cloud.google.com/sql/docs/postgres/flags;;
+Principal: default;2026-05-22 01:21:48.693065;project-3a51a40b-8c9e-4126-804;GCP Infrastructure Benchmark;;483422357489;;;prowler-gcp-cloudsql_instance_postgres_log_min_duration_statement_flag-project-3a51a40b-8c9e-4126-804-asia-southeast1-benchmark-postgres;gcp;cloudsql_instance_postgres_log_min_duration_statement_flag;Cloud SQL PostgreSQL instance has the log_min_duration_statement flag set to -1;;PASS;PostgreSQL Instance benchmark-postgres has 'log_min_duration_statement' flag set to '-1'.;False;cloudsql;;medium;sqladmin.googleapis.com/Instance;benchmark-postgres;benchmark-postgres;;;;asia-southeast1;**Cloud SQL for PostgreSQL** evaluates whether `log_min_duration_statement` is set to `-1`, disabling **statement duration logging**.;When duration-based statement logging is enabled, logs can capture full SQL with literals, exposing **confidential data** in log stores. Adversaries or over-privileged users could harvest secrets/PII, profile schemas, and support **lateral movement**. Heavy logging can also raise costs and impact availability under load.;;Keep `log_min_duration_statement` at `-1` in production to avoid writing sensitive query text to logs. Apply **least privilege** to log access, enforce **data minimization** with redaction and short retention. *If troubleshooting is required*, enable narrowly and temporarily, prefer non-prod, and monitor access.;https://hub.prowler.com/check/cloudsql_instance_postgres_log_min_duration_statement_flag;;"```hcl
+resource ""google_sql_database_instance"" ""<example_resource_name>"" {
+  name             = ""<example_resource_id>""
+  region           = ""<region>""
+  database_version = ""POSTGRES_14""
+
+  settings {
+    tier = ""<tier>""
+    # Critical: set to -1 to pass the check
+    database_flags {
+      name  = ""log_min_duration_statement""  # Critical
+      value = ""-1""                          # Critical
+    }
+  }
+}
+```";gcloud sql instances patch <example_resource_id> --database-flags=log_min_duration_statement=-1;"1. In Google Cloud Console, go to SQL > Instances
+2. Select your PostgreSQL instance
+3. Click Edit
+4. In Database flags, add or edit log_min_duration_statement and set it to -1
+5. Click Save (the instance may restart)";CIS-2.0: 6.2.7 | CIS-3.0: 6.2.7 | ProwlerThreatScore-1.0: 3.1.14 | ISO27001-2022: A.8.16 | NIS2: 3.2.1, 3.6.2, 7.2.b, 11.5.2.d | CIS-4.0: 6.2.7 | C5-2025: OIS-05.01B, AM-01.01AC, AM-09.03AC, OPS-11.02AC, OPS-12.01B, OPS-13.02B, OPS-15.01B, OPS-15.02B, OPS-15.03B, OPS-26.05B, OPS-26.01AS, IAM-03.01AC, IAM-07.04B, DEV-08.02B, SSO-05.01AC, SIM-01.02AC, PSS-04.01B, PSS-04.05B | SOC2: cc_7_2, cc_7_3, cc_a_1_1 | FedRAMP-20x-KSI-Low-25.05C: ksi-mla, ksi-svc;logging;;;;5.27.1;https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudSQL/configure-log-min-error-statement-flag.html | https://cloud.google.com/sql/docs/postgres/flags;;
+Principal: default;2026-05-22 01:21:48.693065;project-3a51a40b-8c9e-4126-804;GCP Infrastructure Benchmark;;483422357489;;;prowler-gcp-cloudsql_instance_postgres_log_min_error_statement_flag-project-3a51a40b-8c9e-4126-804-asia-southeast1-benchmark-postgres;gcp;cloudsql_instance_postgres_log_min_error_statement_flag;Cloud SQL for PostgreSQL instance has log_min_error_statement set to error;;PASS;PostgreSQL Instance benchmark-postgres has 'log_min_error_statement' flag set minimum to 'error'.;False;cloudsql;;medium;sqladmin.googleapis.com/Instance;benchmark-postgres;benchmark-postgres;;;;asia-southeast1;**Cloud SQL for PostgreSQL** uses the `log_min_error_statement` flag and expects it set to `error`, the severity threshold that controls when SQL text is logged with error messages.;"An incorrect threshold skews visibility and exposure:
+- Lower than `error`: logs excessive SQL, risking **confidentiality** loss and alert noise (monitoring availability).
+- Higher than `error`: omits query context for real errors, weakening audit trail **integrity** and incident response.";;Set `log_min_error_statement` to `error` to balance insight and exposure. Enforce a **logging policy** that limits sensitive data in queries and supports **defense in depth**. Periodically review severity and retention to match workload and compliance needs and maintain reliable forensic readiness.;https://hub.prowler.com/check/cloudsql_instance_postgres_log_min_error_statement_flag;;"```hcl
+resource ""google_sql_database_instance"" ""<example_resource_name>"" {
+  name             = ""<example_resource_name>""
+  database_version = ""POSTGRES_14""
+  region           = ""us-central1""
+
+  settings {
+    tier = ""db-custom-2-7680""
+    database_flags {
+      name  = ""log_min_error_statement""  # critical: requires minimum 'error' level
+      value = ""error""                     # sets the flag to pass the check
+    }
+  }
+}
+```";gcloud sql instances patch <example_resource_name> --database-flags=log_min_error_statement=error;"1. In Google Cloud Console, go to Cloud SQL > Instances and open your PostgreSQL instance
+2. Click Edit
+3. In Database flags, click Add item, select log_min_error_statement, set value to error
+4. Click Save (the instance will restart)";CIS-2.0: 6.2.6 | CIS-3.0: 6.2.6 | SecNumCloud-3.2: 12.6 | PCI-4.0: 10.2.1.1.12, 10.2.1.1.23, 10.2.1.1.25, 10.2.1.1.26, 10.2.1.2.20, 10.2.1.2.22, 10.2.1.2.23, 10.2.1.3.23, 10.2.1.4.10, 10.2.1.4.20, 10.2.1.4.22, 10.2.1.4.23, 10.2.1.5.10, 10.2.1.5.20, 10.2.1.5.22, 10.2.1.5.23, 10.2.1.6.20, 10.2.1.6.22, 10.2.1.6.23, 10.2.1.7.10, 10.2.1.7.20, 10.2.1.7.22, 10.2.1.7.23, 10.2.1.10, 10.2.1.22, 10.2.1.23, 10.2.2.15, 10.2.2.22, 10.2.2.23, 10.3.1.10, 10.3.1.22, 10.3.1.23, 10.3.2.2, 10.3.3.4, 10.3.4.3, 10.6.3.12, 10.6.3.25, 10.6.3.28, 10.6.3.29, 5.3.4.8, 5.3.4.23, 5.3.4.27, A1.2.1.26, A1.2.1.27 | ProwlerThreatScore-1.0: 3.1.13 | ISO27001-2022: A.8.16 | NIS2: 3.2.1, 3.6.2, 7.2.b, 11.5.2.d | CIS-4.0: 6.2.6 | C5-2025: OIS-05.01B, AM-01.01AC, AM-09.03AC, OPS-11.02AC, OPS-13.02B, OPS-15.01B, OPS-15.02B, OPS-15.03B, OPS-17.02B, OPS-26.05B, OPS-26.01AS, IAM-03.01AC, IAM-07.04B, DEV-08.02B, SSO-05.01AC, SIM-01.02AC, PSS-04.01B, PSS-04.05B | SOC2: cc_7_2, cc_7_3, cc_a_1_1 | FedRAMP-20x-KSI-Low-25.05C: ksi-mla, ksi-svc;logging;;;;5.27.1;https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudSQL/configure-log-min-error-statement-flag.html | https://cloud.google.com/sql/docs/postgres/flags;;
+Principal: default;2026-05-22 01:21:48.693065;project-3a51a40b-8c9e-4126-804;GCP Infrastructure Benchmark;;483422357489;;;prowler-gcp-cloudsql_instance_postgres_log_min_messages_flag-project-3a51a40b-8c9e-4126-804-asia-southeast1-benchmark-postgres;gcp;cloudsql_instance_postgres_log_min_messages_flag;Cloud SQL PostgreSQL instance has the log_min_messages flag set to WARNING or higher;;PASS;PostgreSQL Instance benchmark-postgres has 'log_min_messages' flag set to an acceptable severity level: 'WARNING'.;False;cloudsql;;medium;sqladmin.googleapis.com/Instance;benchmark-postgres;benchmark-postgres;;;;asia-southeast1;**Cloud SQL for PostgreSQL** instances are evaluated for the `log_min_messages` flag being set to a sufficiently high severity. Instances with the flag missing or set below `ERROR` (e.g., `DEBUG*`, `INFO`, `NOTICE`) are identified.;Insufficient `log_min_messages` severity degrades **audit log integrity**, causing real failures to be treated as non-errors or lack context. This delays detection and impairs **forensics**, enabling unnoticed data tampering or repeated faulty operations, impacting the **integrity** and **availability** of the service.;;Set `log_min_messages` to **ERROR or stricter** to ensure error statements are captured with context. Align with centralized logging, retention, and review processes. Prefer **defense in depth** by preserving actionable error telemetry, while balancing verbosity and cost per your logging policy.;https://hub.prowler.com/check/cloudsql_instance_postgres_log_min_messages_flag;;"```hcl
+resource ""google_sql_database_instance"" ""<example_resource_name>"" {
+  name             = ""<example_resource_name>""
+  region           = ""<example_region>""
+  database_version = ""POSTGRES_14""
+
+  settings {
+    tier = ""db-f1-micro""
+
+    # Critical: sets the minimum PostgreSQL log level to WARNING (or higher) to pass the check
+    database_flags {
+      name  = ""log_min_messages""  # sets the flag
+      value = ""warning""            # acceptable level (WARNING or higher)
+    }
+  }
+}
+```";gcloud sql instances patch <example_resource_name> --database-flags=log_min_messages=warning;"1. In Google Cloud Console, go to SQL and select your PostgreSQL instance
+2. Click Edit
+3. In Database flags, click Add item
+4. Choose log_min_messages and set value to warning
+5. Click Save and confirm the restart";CIS-2.0: 6.2.5 | CIS-3.0: 6.2.5 | SecNumCloud-3.2: 12.6 | PCI-4.0: 10.2.1.1.12, 10.2.1.1.26, 10.2.1.2.22, 10.2.1.2.23, 10.2.1.3.23, 10.2.1.4.10, 10.2.1.4.22, 10.2.1.4.23, 10.2.1.5.10, 10.2.1.5.23, 10.2.1.6.23, 10.2.1.7.10, 10.2.1.7.20, 10.2.1.7.23, 10.2.1.10, 10.2.1.22, 10.2.1.23, 10.2.2.15, 10.2.2.23, 10.3.1.10, 10.3.1.22, 10.3.1.23, 10.6.3.12, 10.6.3.29, 5.3.4.27, 5.3.4.28, A1.2.1.26, A1.2.1.27 | ProwlerThreatScore-1.0: 3.1.12 | ISO27001-2022: A.8.16 | NIS2: 3.2.1, 3.6.2, 7.2.b, 11.5.2.d | CIS-4.0: 6.2.5 | C5-2025: OIS-05.01B, AM-01.01AC, AM-09.03AC, OPS-11.02AC, OPS-13.02B, OPS-15.01B, OPS-15.02B, OPS-15.03B, OPS-17.02B, OPS-26.05B, OPS-26.01AS, IAM-03.01AC, IAM-07.04B, DEV-08.02B, SSO-05.01AC, SIM-01.02AC, PSS-04.01B, PSS-04.05B | SOC2: cc_7_2, cc_7_3, cc_a_1_1 | FedRAMP-20x-KSI-Low-25.05C: ksi-mla, ksi-svc;logging;;;;5.27.1;https://cloud.google.com/sql/docs/postgres/flags;;
+Principal: default;2026-05-22 01:21:48.693065;project-3a51a40b-8c9e-4126-804;GCP Infrastructure Benchmark;;483422357489;;;prowler-gcp-cloudsql_instance_postgres_log_statement_flag-project-3a51a40b-8c9e-4126-804-asia-southeast1-benchmark-postgres;gcp;cloudsql_instance_postgres_log_statement_flag;Cloud SQL PostgreSQL instance has 'log_statement' flag set to 'ddl';;PASS;PostgreSQL Instance benchmark-postgres has 'log_statement' flag set to 'ddl'.;False;cloudsql;;medium;sqladmin.googleapis.com/Instance;benchmark-postgres;benchmark-postgres;;;;asia-southeast1;**Cloud SQL for PostgreSQL** instances have `log_statement` set to `ddl`, recording only data definition statements in server logs;"Missing `ddl` logging leaves schema changes untracked, undermining **integrity** and hindering investigations.
+
+Excessive logging (e.g., `all`) can inflate volumes, impair **availability**, raise costs, and leak sensitive values, harming **confidentiality**.";;Configure `log_statement` to `ddl` to capture schema changes without excessive noise. Apply **defense in depth**: use targeted auditing for data access, restrict and monitor log access with **least privilege**, and enforce log retention and rotation to protect availability.;https://hub.prowler.com/check/cloudsql_instance_postgres_log_statement_flag;;"```hcl
+resource ""google_sql_database_instance"" ""<example_resource_name>"" {
+  name             = ""<example_resource_name>""
+  region           = ""<region>""
+  database_version = ""POSTGRES_14""
+
+  settings {
+    tier = ""db-custom-2-7680""
+
+    # Critical: sets PostgreSQL 'log_statement' to 'ddl' to pass the check
+    database_flags {
+      name  = ""log_statement""   # required flag name
+      value = ""ddl""             # required value
+    }
+  }
+}
+```";gcloud sql instances patch <example_resource_name> --database-flags=log_statement=ddl;"1. In Google Cloud Console, go to SQL > Instances and open <example_resource_name>
+2. Click Edit
+3. In Database flags, click Add item
+4. Select log_statement and set value to ddl
+5. Click Save";CIS-2.0: 6.2.4 | CIS-3.0: 6.2.4 | SecNumCloud-3.2: 12.6 | PCI-4.0: 10.2.1.1.23, 10.2.1.2.20, 10.2.1.4.20, 10.2.1.5.20, 10.2.1.6.20, 10.6.3.25, 5.3.4.23 | ProwlerThreatScore-1.0: 3.1.11 | ISO27001-2022: A.8.16 | CSA-CCM-4.0: LOG-08 | NIS2: 3.2.1, 3.6.2, 7.2.b, 11.5.2.d | CIS-4.0: 6.2.4 | C5-2025: OIS-05.01B, AM-01.01AC, AM-09.03AC, OPS-11.02AC, OPS-13.02B, OPS-15.01B, OPS-15.02B, OPS-15.03B, OPS-17.02B, OPS-26.05B, OPS-26.01AS, IAM-03.01AC, IAM-07.04B, DEV-08.02B, SSO-05.01AC, SIM-01.02AC, INQ-04.01AC, PSS-04.01B, PSS-04.05B | SOC2: cc_7_2, cc_7_3, cc_a_1_1, pi_1_3 | FedRAMP-20x-KSI-Low-25.05C: ksi-mla, ksi-svc;logging;;;;5.27.1;https://cloud.google.com/sql/docs/postgres/flags;;
+Principal: default;2026-05-22 01:21:48.693065;project-3a51a40b-8c9e-4126-804;GCP Infrastructure Benchmark;;483422357489;;;prowler-gcp-cloudsql_instance_public_access-project-3a51a40b-8c9e-4126-804-asia-southeast1-benchmark-postgres;gcp;cloudsql_instance_public_access;Cloud SQL instance does not allow 0.0.0.0/0 in authorized networks;;PASS;Database Instance benchmark-postgres does not whitelist all Public IP Addresses.;False;cloudsql;;critical;sqladmin.googleapis.com/Instance;benchmark-postgres;benchmark-postgres;;;;asia-southeast1;"**Cloud SQL authorized networks** are checked for the open CIDR `0.0.0.0/0` on instances using a public IP.
+
+The finding flags configurations where a catch-all entry exists instead of specific client ranges.";Allowing `0.0.0.0/0` makes the database reachable from the Internet, degrading **confidentiality** and **availability**. Attackers can brute-force credentials, probe for vulnerable endpoints, exfiltrate data via unauthorized queries, and trigger resource exhaustion through automated scanning.;;"Enforce **least privilege** network access:
+- Remove `0.0.0.0/0`; allow only trusted, fixed IP ranges
+- Prefer **private IP** or **Private Service Connect** with VPC controls
+- Use proxied access (Cloud SQL Auth Proxy) over direct public connections
+- Apply org policies to prevent broad allowlists";https://hub.prowler.com/check/cloudsql_instance_public_access;;"```hcl
+resource ""google_sql_database_instance"" ""<example_resource_name>"" {
+  name             = ""<example_resource_name>""
+  database_version = ""<DATABASE_VERSION>""
+
+  settings {
+    tier = ""<TIER>""
+
+    ip_configuration {
+      authorized_networks {
+        value = ""<ALLOWED_CIDR>"" # Critical: remove 0.0.0.0/0; allow only specific CIDR to pass the check
+      }
+    }
+  }
+}
+```";"gcloud sql instances patch <INSTANCE_NAME> --authorized-networks=""""";"1. In Google Cloud Console, go to SQL > Instances and select your instance
+2. Open the Connections tab
+3. Under Authorized networks, delete the entry 0.0.0.0/0
+4. Click Save";CIS-2.0: 6.5 | CCC-v2025.10: CCC.Core.CN05.AR04 | CIS-3.0: 6.5, 6.6 | SecNumCloud-3.2: 9.7 | PCI-4.0: 1.2.8.27, 1.2.8.28, 1.2.8.32, 1.3.1.30, 1.3.1.31, 1.3.1.35, 1.3.2.30, 1.3.2.31, 1.3.2.35, 1.3.2.36, 1.4.2.8, 1.4.2.28, 1.4.2.29, 1.4.5.1, 1.5.1.27, 1.5.1.28, 10.3.2.14, 10.3.2.15, 10.3.2.16, 3.5.1.3.19, 3.5.1.3.20, 3.5.1.3.21, 3.5.1.3.24, 7.2.2.22, 7.3.1.16, 7.3.1.17, 7.3.2.17, 7.3.3.16, 7.3.3.17, 8.2.7.14, 8.2.7.16, A1.1.2.2, A1.1.2.10, A1.1.2.11, A1.1.2.12, A1.1.3.16, A1.1.3.27, A1.1.3.28, A1.1.3.31, A1.1.3.32, A3.4.1.12, A3.4.1.13, A3.4.1.14, A3.4.1.25 | ProwlerThreatScore-1.0: 2.2.5, 2.2.6 | ISO27001-2022: A.8.1 | CSA-CCM-4.0: DSP-07, DSP-17 | CIS-4.0: 6.5, 6.6 | ENS-RD2022: op.mon.3.r5.gcp.dm.1 | C5-2025: HR-01.01B, PS-03.02B, IAM-10.01B, IAM-10.02B, CRY-04.01B, CRY-04.01AS, COS-02.01B | HIPAA: 164_308_a_1_ii_b, 164_308_a_4_i, 164_312_a_1 | MITRE-ATTACK: T1190 | SOC2: cc_6_2 | FedRAMP-20x-KSI-Low-25.05C: ksi-cna | RBI-Cyber-Security-Framework: annex_i_1_3;internet-exposed;;;;5.27.1;https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudSQL/publicly-accessible-cloud-sql-instances.html | https://cloud.google.com/sql/docs/mysql/connection-org-policy;;
+Principal: default;2026-05-22 01:21:48.693065;project-3a51a40b-8c9e-4126-804;GCP Infrastructure Benchmark;;483422357489;;;prowler-gcp-cloudsql_instance_ssl_connections-project-3a51a40b-8c9e-4126-804-asia-southeast1-benchmark-postgres;gcp;cloudsql_instance_ssl_connections;Cloud SQL database instance requires SSL for all incoming connections;;PASS;Database Instance benchmark-postgres requires SSL connections.;False;cloudsql;;high;sqladmin.googleapis.com/Instance;benchmark-postgres;benchmark-postgres;;;;asia-southeast1;Cloud SQL instances enforce **SSL/TLS-only connections**, rejecting plaintext traffic. The connection policy requires encryption for all clients (e.g., `ENCRYPTED_ONLY` or `TRUSTED_CLIENT_CERTIFICATE_REQUIRED`) instead of allowing both encrypted and unencrypted connections.;"Without enforced TLS, database traffic is exposed to interception.
+- **MITM** can read creds and query results (**confidentiality**)
+- Inject/alter statements to corrupt data (**integrity**)
+
+Mixed modes cause accidental plaintext use on public or untrusted networks.";;"Require **TLS for all connections**. Prefer `TRUSTED_CLIENT_CERTIFICATE_REQUIRED` or use Cloud SQL Auth Proxy/Connectors for encrypted, authenticated channels.
+- Disallow mixed plaintext/SSL modes
+- Rotate and monitor certificates
+- Combine with **least privilege** and private access";https://hub.prowler.com/check/cloudsql_instance_ssl_connections;;"```hcl
+resource ""google_sql_database_instance"" ""<example_resource_name>"" {
+  name             = ""<example_resource_name>""
+  region           = ""<region>""
+  database_version = ""<database_version>""
+
+  settings {
+    tier = ""<tier>""
+    ip_configuration {
+      ssl_mode = ""ENCRYPTED_ONLY"" # Critical: only allow SSL/TLS-encrypted connections
+    }
+  }
+}
+```";gcloud sql instances patch <INSTANCE_NAME> --ssl-mode=ENCRYPTED_ONLY;"1. In Google Cloud Console, go to Cloud SQL > Instances
+2. Click your instance name
+3. Open Connections > Security tab
+4. Select ""Allow only SSL connections""
+5. Click Save";CIS-2.0: 6.4 | CCC-v2025.10: CCC.Core.CN01.AR01, CCC.Core.CN01.AR03 | CIS-3.0: 6.4 | SecNumCloud-3.2: 10.2 | PCI-4.0: 1.2.5.14, 1.2.8.28, 1.3.1.30, 1.3.1.31, 1.3.2.31, 1.4.2.28, 1.4.2.29, 10.2.1.3.22, 10.3.2.15, 2.2.5.14, 2.2.7.6, 2.2.7.18, 3.5.1.22, 3.5.1.23, 3.5.1.25, 3.5.1.26, 3.5.1.27, 4.2.1.1.10, 4.2.1.1.26, 4.2.1.6, 4.2.1.7, 4.2.1.18, 7.2.1.22, 7.2.2.20, 7.2.2.22, 7.2.5.16, 7.2.5.17, 7.3.1.14, 7.3.2.17, 7.3.3.14, 7.3.3.17, 8.2.7.14, 8.2.7.16, 8.2.7.17, 8.2.8.16, 8.3.2.15, 8.3.2.38, 8.3.2.42, 8.3.2.43, 8.3.2.44, 8.3.2.47, A1.1.2.11 | ProwlerThreatScore-1.0: 4.1.2 | ISO27001-2022: A.8.12 | CSA-CCM-4.0: CEK-03, DSP-10, IPY-03, IVS-07 | NIS2: 12.2.2.c | CIS-4.0: 6.4 | ENS-RD2022: op.acc.6.r3.gcp.iam.2 | C5-2025: OIS-08.02B, IAM-09.03B, CRY-04.01B, CRY-04.01AS, COS-02.01B, COS-03.02B, COS-08.02B | MITRE-ATTACK: T1040, T1530 | SOC2: cc_6_7 | FedRAMP-20x-KSI-Low-25.05C: ksi-svc | RBI-Cyber-Security-Framework: annex_i_1_3;encryption;;;;5.27.1;https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudSQL/enable-ssl-for-incoming-connections.html | https://cloud.google.com/sql/docs/postgres/configure-ssl-instance/;;
+Principal: default;2026-05-22 01:21:48.693065;project-3a51a40b-8c9e-4126-804;GCP Infrastructure Benchmark;;483422357489;;;prowler-gcp-cloudstorage_bucket_log_retention_policy_lock-project-3a51a40b-8c9e-4126-804-asia-southeast1-benchmark-storage-3a51a40b-8c9e-4126-804;gcp;cloudstorage_bucket_log_retention_policy_lock;Cloud Storage log sink bucket has a retention policy with Bucket Lock enabled;;PASS;Log Sink Bucket benchmark-storage-3a51a40b-8c9e-4126-804 has a Retention Policy with Bucket Lock.;False;cloudstorage;;high;storage.googleapis.com/Bucket;benchmark-storage-3a51a40b-8c9e-4126-804;benchmark-storage-3a51a40b-8c9e-4126-804;;;;asia-southeast1;**Cloud Storage log sink buckets** have a configured **retention period** with **Bucket Lock** applied, ensuring the retention policy cannot be shortened or removed.;Without a locked retention policy, exported logs can be deleted early or retention reduced, undermining log **integrity** and **availability**. An attacker or malicious insider could purge evidence to evade detection, hindering **forensics** and weakening **non-repudiation** across the environment.;;Set a **retention policy** on every log sink bucket and enable **Bucket Lock**. Choose durations that meet investigative and regulatory needs. Enforce **least privilege** and **separation of duties** for bucket and logging administration, and apply **defense in depth** so no single actor can weaken log retention.;https://hub.prowler.com/check/cloudstorage_bucket_log_retention_policy_lock;;"```hcl
+resource ""google_storage_bucket"" ""<example_resource_name>"" {
+  name     = ""<example_resource_name>""
+  location = ""<LOCATION>""
+
+  retention_policy {
+    retention_period = 86400         # Required: enable a retention policy (1 day)
+    is_locked        = true          # CRITICAL: locks the retention policy (Bucket Lock) to pass the check
+  }
+}
+```";gcloud storage buckets lock-retention-policy gs://<LOG_BUCKET_NAME>;"1. In Google Cloud Console, go to Storage > Buckets and open the bucket used by your Logs Router sink
+2. Click the Configuration tab
+3. Under Retention policy, click Edit, set any required retention duration, and click Save
+4. Click Lock retention policy, type LOCK to confirm, and confirm to permanently lock it";CIS-2.0: 2.3 | CCC-v2025.10: CCC.Core.CN09.AR01, CCC.Core.CN09.AR02, CCC.Core.CN14.AR01, CCC.AuditLog.CN06.AR01, CCC.AuditLog.CN08.AR01, CCC.Logging.CN02.AR01, CCC.Logging.CN02.AR02, CCC.Logging.CN03.AR01, CCC.ObjStor.CN03.AR01, CCC.ObjStor.CN03.AR02, CCC.ObjStor.CN04.AR01, CCC.ObjStor.CN04.AR02 | CIS-3.0: 2.2, 2.3 | SecNumCloud-3.2: 10.4, 12.7, 16.6 | PCI-4.0: 1.3.2.34, 1.5.1.30, 10.2.1.1.7, 10.2.1.1.27, 10.2.1.1.30, 10.2.1.2.7, 10.2.1.2.27, 10.2.1.3.7, 10.2.1.3.24, 10.2.1.4.7, 10.2.1.4.27, 10.2.1.5.7, 10.2.1.5.27, 10.2.1.6.7, 10.2.1.6.27, 10.2.1.7.7, 10.2.1.7.27, 10.2.1.7, 10.2.1.27, 10.2.2.7, 10.2.2.27, 10.3.1.7, 10.3.1.27, 10.3.2.18, 10.3.3.3, 10.3.3.24, 10.3.4.9, 10.5.1.4, 10.5.1.13, 10.6.3.7, 10.6.3.33, 10.6.3.34, 3.2.1.3, 3.2.1.9, 3.3.1.1.3, 3.3.1.1.9, 3.3.1.3.3, 3.3.1.3.9, 3.3.2.3, 3.3.2.9, 3.3.3.3, 3.3.3.9, 3.5.1.3.23, 3.5.1.30, 5.3.4.7, 5.3.4.11, 5.3.4.32, 7.2.1.24, 7.2.1.25, 7.2.1.26, 7.2.2.2, 7.2.2.24, 7.2.2.25, 7.2.2.26, 7.2.5.2, 7.2.5.18, 7.2.5.19, 7.2.5.20, 7.2.6.4, 7.3.1.2, 7.3.1.18, 7.3.1.19, 7.3.1.20, 7.3.2.18, 7.3.2.19, 7.3.3.18, 7.3.3.19, 7.3.3.20, 8.2.7.18, 8.2.7.19, 8.2.7.20, 8.2.8.20, 8.2.8.21, 8.2.8.22, 8.3.2.48, 8.3.4.18, 8.3.4.19, 8.3.4.20, 8.3.4.21, A1.1.2.14, A1.1.3.30, A1.1.3.34, A1.2.1.7, A1.2.1.32, A3.4.1.16 | ProwlerThreatScore-1.0: 3.1.1, 3.2.1 | ISO27001-2022: A.8.10, A.8.16 | CSA-CCM-4.0: CCC-04, IAM-12, LOG-02, LOG-09 | NIS2: 3.2.1, 3.2.5, 3.6.2, 4.1.4, 4.2.2.f, 7.2.b, 11.5.2.d | CIS-4.0: 2.2, 2.3 | ENS-RD2022: op.exp.8.r3.gcp.cs.1 | C5-2025: OIS-05.01B, AM-01.01AC, AM-09.03AC, OPS-11.02AC, OPS-12.01B, OPS-13.02B, OPS-14.02B, OPS-15.01B, OPS-15.02B, OPS-15.03B, OPS-26.05B, OPS-26.01AS, OPS-32.02B, IAM-03.01AC, IAM-07.04B, DEV-08.02B, SSO-05.01AC, SIM-01.02AC, INQ-04.01AC, PSS-04.01B, PSS-04.05B | SOC2: cc_7_2, cc_7_3, cc_a_1_1, cc_c_1_2, pi_1_5 | FedRAMP-20x-KSI-Low-25.05C: ksi-mla, ksi-rpl;logging | forensics-ready;;;;5.27.1;https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudStorage/retention-policies-with-bucket-lock.html | https://docs.cloud.google.com/storage/docs/bucket-lock | https://docs.cloud.google.com/storage/docs/using-bucket-lock | https://docs.cloud.google.com/storage/docs/samples/storage-lock-retention-policy | https://docs.cloud.google.com/logging/docs/export/configure_export_v2;;
+Principal: default;2026-05-22 01:21:48.693065;project-3a51a40b-8c9e-4126-804;GCP Infrastructure Benchmark;;483422357489;;;prowler-gcp-cloudstorage_bucket_public_access-project-3a51a40b-8c9e-4126-804-asia-southeast1-benchmark-storage-3a51a40b-8c9e-4126-804;gcp;cloudstorage_bucket_public_access;Cloud Storage bucket is not publicly accessible;;PASS;Bucket benchmark-storage-3a51a40b-8c9e-4126-804 is not publicly accessible.;False;cloudstorage;;critical;storage.googleapis.com/Bucket;benchmark-storage-3a51a40b-8c9e-4126-804;benchmark-storage-3a51a40b-8c9e-4126-804;;;;asia-southeast1;**Cloud Storage buckets** are assessed for **anonymous or public access** by detecting permissions granted to broad principals like `allUsers` or `allAuthenticatedUsers` that make bucket data reachable without authentication.;"**Public buckets** undermine **confidentiality** and **integrity**. Anyone can list or download objects; if write access exists, content can be overwritten or deleted. Abuse enables hotlinking and malware hosting, impacting **availability** and driving unexpected egress costs.";;Adopt **least privilege**: remove `allUsers`/`allAuthenticatedUsers` and grant only required identities. Enforce **Public Access Prevention** and use uniform bucket-level access. *If external sharing is needed*, issue **signed URLs** or use an authenticated proxy/CDN, and review permissions regularly.;https://hub.prowler.com/check/cloudstorage_bucket_public_access;;"```hcl
+resource ""google_storage_bucket"" ""<example_resource_name>"" {
+  name     = ""<example_resource_name>""
+  location = ""<LOCATION>""
+
+  public_access_prevention = ""enforced"" # Critical: blocks allUsers/allAuthenticatedUsers, making the bucket not publicly accessible
+}
+```";gcloud storage buckets update gs://<example_resource_name> --public-access-prevention enforced;"1. In Google Cloud Console, go to Storage > Buckets and open <example_resource_name>
+2. Click the Permissions tab
+3. Set Public access prevention to Enforced
+4. Click Save";CIS-2.0: 5.1 | CCC-v2025.10: CCC.Core.CN05.AR01, CCC.Core.CN05.AR04, CCC.Core.CN05.AR05, CCC.AuditLog.CN10.AR01, CCC.AuditLog.CN10.AR02, CCC.Logging.CN05.AR01, CCC.Logging.CN05.AR02 | CIS-3.0: 5.1 | SecNumCloud-3.2: 9.7, 12.7 | PCI-4.0: 1.2.5.15, 1.2.8.30, 1.2.8.32, 1.2.8.33, 1.2.8.34, 1.2.8.35, 1.3.1.32, 1.3.1.34, 1.3.1.35, 1.3.1.37, 1.3.1.38, 1.3.1.39, 1.3.2.34, 1.3.2.35, 1.3.2.36, 1.3.2.37, 1.3.2.38, 1.3.2.39, 1.4.2.32, 1.4.2.33, 1.4.2.35, 1.4.2.36, 1.4.2.37, 1.5.1.30, 1.5.1.32, 1.5.1.33, 1.5.1.34, 1.5.1.35, 10.3.2.8, 10.3.2.11, 10.3.2.18, 10.3.2.19, 10.3.2.21, 10.3.2.23, 10.3.2.24, 10.3.2.26, 10.3.3.23, 10.3.4.8, 10.6.3.33, 10.6.3.35, 2.2.5.15, 3.5.1.3.8, 3.5.1.3.23, 3.5.1.3.24, 3.5.1.3.26, 3.5.1.3.28, 3.5.1.3.29, 4.2.1.19, 7.2.1.24, 7.2.1.25, 7.2.1.26, 7.2.1.27, 7.2.2.2, 7.2.2.24, 7.2.2.25, 7.2.2.26, 7.2.2.27, 7.2.5.2, 7.2.5.18, 7.2.5.19, 7.2.5.20, 7.2.5.21, 7.2.6.4, 7.2.6.5, 7.3.1.18, 7.3.1.19, 7.3.1.20, 7.3.1.21, 7.3.2.18, 7.3.2.19, 7.3.2.20, 7.3.2.21, 7.3.3.18, 7.3.3.19, 7.3.3.20, 7.3.3.21, 8.2.7.18, 8.2.7.19, 8.2.7.20, 8.2.7.21, 8.2.8.20, 8.2.8.21, 8.2.8.22, 8.2.8.23, 8.3.2.48, 8.3.4.18, 8.3.4.19, 8.3.4.20, A1.1.2.4, A1.1.2.7, A1.1.2.14, A1.1.2.17, A1.1.2.19, A1.1.2.20, A1.1.2.22, A1.1.3.30, A1.1.3.31, A1.1.3.32, A1.1.3.33, A1.1.3.34, A1.1.3.35, A1.2.1.31, A3.4.1.4, A3.4.1.16, A3.4.1.19, A3.4.1.21, A3.4.1.22, A3.4.1.25 | ProwlerThreatScore-1.0: 2.2.1 | ISO27001-2022: A.8.1, A.8.12 | CSA-CCM-4.0: DSP-07, DSP-17, LOG-04 | CIS-4.0: 5.1 | ENS-RD2022: op.mon.3.r5.gcp.dm.1 | C5-2025: HR-01.01B, PS-03.02B, IAM-10.01B, IAM-10.02B, CRY-04.01B, CRY-04.01AS, CRY-10.01AC, COS-02.01B | HIPAA: 164_308_a_1_ii_b, 164_308_a_4_i, 164_312_a_1 | MITRE-ATTACK: T1190 | SOC2: cc_6_1 | RBI-Cyber-Security-Framework: annex_i_1_3;internet-exposed;;;;5.27.1;https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudStorage/publicly-accessible-storage-buckets.html | https://docs.cloud.google.com/storage/docs/public-access-prevention | https://docs.cloud.google.com/storage/docs/access-control/iam | https://docs.cloud.google.com/storage/docs/access-control/iam-reference | https://docs.cloud.google.com/storage/docs/using-uniform-bucket-level-access;;
+Principal: default;2026-05-22 01:21:48.693065;project-3a51a40b-8c9e-4126-804;GCP Infrastructure Benchmark;;483422357489;;;prowler-gcp-cloudstorage_bucket_public_access-project-3a51a40b-8c9e-4126-804-asia-southeast1-tf-state-3a51a40b-8c9e-4126-804;gcp;cloudstorage_bucket_public_access;Cloud Storage bucket is not publicly accessible;;PASS;Bucket tf-state-3a51a40b-8c9e-4126-804 is not publicly accessible.;False;cloudstorage;;critical;storage.googleapis.com/Bucket;tf-state-3a51a40b-8c9e-4126-804;tf-state-3a51a40b-8c9e-4126-804;;;;asia-southeast1;**Cloud Storage buckets** are assessed for **anonymous or public access** by detecting permissions granted to broad principals like `allUsers` or `allAuthenticatedUsers` that make bucket data reachable without authentication.;"**Public buckets** undermine **confidentiality** and **integrity**. Anyone can list or download objects; if write access exists, content can be overwritten or deleted. Abuse enables hotlinking and malware hosting, impacting **availability** and driving unexpected egress costs.";;Adopt **least privilege**: remove `allUsers`/`allAuthenticatedUsers` and grant only required identities. Enforce **Public Access Prevention** and use uniform bucket-level access. *If external sharing is needed*, issue **signed URLs** or use an authenticated proxy/CDN, and review permissions regularly.;https://hub.prowler.com/check/cloudstorage_bucket_public_access;;"```hcl
+resource ""google_storage_bucket"" ""<example_resource_name>"" {
+  name     = ""<example_resource_name>""
+  location = ""<LOCATION>""
+
+  public_access_prevention = ""enforced"" # Critical: blocks allUsers/allAuthenticatedUsers, making the bucket not publicly accessible
+}
+```";gcloud storage buckets update gs://<example_resource_name> --public-access-prevention enforced;"1. In Google Cloud Console, go to Storage > Buckets and open <example_resource_name>
+2. Click the Permissions tab
+3. Set Public access prevention to Enforced
+4. Click Save";CIS-2.0: 5.1 | CCC-v2025.10: CCC.Core.CN05.AR01, CCC.Core.CN05.AR04, CCC.Core.CN05.AR05, CCC.AuditLog.CN10.AR01, CCC.AuditLog.CN10.AR02, CCC.Logging.CN05.AR01, CCC.Logging.CN05.AR02 | CIS-3.0: 5.1 | SecNumCloud-3.2: 9.7, 12.7 | PCI-4.0: 1.2.5.15, 1.2.8.30, 1.2.8.32, 1.2.8.33, 1.2.8.34, 1.2.8.35, 1.3.1.32, 1.3.1.34, 1.3.1.35, 1.3.1.37, 1.3.1.38, 1.3.1.39, 1.3.2.34, 1.3.2.35, 1.3.2.36, 1.3.2.37, 1.3.2.38, 1.3.2.39, 1.4.2.32, 1.4.2.33, 1.4.2.35, 1.4.2.36, 1.4.2.37, 1.5.1.30, 1.5.1.32, 1.5.1.33, 1.5.1.34, 1.5.1.35, 10.3.2.8, 10.3.2.11, 10.3.2.18, 10.3.2.19, 10.3.2.21, 10.3.2.23, 10.3.2.24, 10.3.2.26, 10.3.3.23, 10.3.4.8, 10.6.3.33, 10.6.3.35, 2.2.5.15, 3.5.1.3.8, 3.5.1.3.23, 3.5.1.3.24, 3.5.1.3.26, 3.5.1.3.28, 3.5.1.3.29, 4.2.1.19, 7.2.1.24, 7.2.1.25, 7.2.1.26, 7.2.1.27, 7.2.2.2, 7.2.2.24, 7.2.2.25, 7.2.2.26, 7.2.2.27, 7.2.5.2, 7.2.5.18, 7.2.5.19, 7.2.5.20, 7.2.5.21, 7.2.6.4, 7.2.6.5, 7.3.1.18, 7.3.1.19, 7.3.1.20, 7.3.1.21, 7.3.2.18, 7.3.2.19, 7.3.2.20, 7.3.2.21, 7.3.3.18, 7.3.3.19, 7.3.3.20, 7.3.3.21, 8.2.7.18, 8.2.7.19, 8.2.7.20, 8.2.7.21, 8.2.8.20, 8.2.8.21, 8.2.8.22, 8.2.8.23, 8.3.2.48, 8.3.4.18, 8.3.4.19, 8.3.4.20, A1.1.2.4, A1.1.2.7, A1.1.2.14, A1.1.2.17, A1.1.2.19, A1.1.2.20, A1.1.2.22, A1.1.3.30, A1.1.3.31, A1.1.3.32, A1.1.3.33, A1.1.3.34, A1.1.3.35, A1.2.1.31, A3.4.1.4, A3.4.1.16, A3.4.1.19, A3.4.1.21, A3.4.1.22, A3.4.1.25 | ProwlerThreatScore-1.0: 2.2.1 | ISO27001-2022: A.8.1, A.8.12 | CSA-CCM-4.0: DSP-07, DSP-17, LOG-04 | CIS-4.0: 5.1 | ENS-RD2022: op.mon.3.r5.gcp.dm.1 | C5-2025: HR-01.01B, PS-03.02B, IAM-10.01B, IAM-10.02B, CRY-04.01B, CRY-04.01AS, CRY-10.01AC, COS-02.01B | HIPAA: 164_308_a_1_ii_b, 164_308_a_4_i, 164_312_a_1 | MITRE-ATTACK: T1190 | SOC2: cc_6_1 | RBI-Cyber-Security-Framework: annex_i_1_3;internet-exposed;;;;5.27.1;https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudStorage/publicly-accessible-storage-buckets.html | https://docs.cloud.google.com/storage/docs/public-access-prevention | https://docs.cloud.google.com/storage/docs/access-control/iam | https://docs.cloud.google.com/storage/docs/access-control/iam-reference | https://docs.cloud.google.com/storage/docs/using-uniform-bucket-level-access;;
+Principal: default;2026-05-22 01:21:48.693065;project-3a51a40b-8c9e-4126-804;GCP Infrastructure Benchmark;;483422357489;;;prowler-gcp-cloudstorage_bucket_uniform_bucket_level_access-project-3a51a40b-8c9e-4126-804-asia-southeast1-benchmark-storage-3a51a40b-8c9e-4126-804;gcp;cloudstorage_bucket_uniform_bucket_level_access;Cloud Storage bucket has uniform bucket-level access enabled;;PASS;Bucket benchmark-storage-3a51a40b-8c9e-4126-804 has uniform Bucket Level Access enabled.;False;cloudstorage;;medium;storage.googleapis.com/Bucket;benchmark-storage-3a51a40b-8c9e-4126-804;benchmark-storage-3a51a40b-8c9e-4126-804;;;;asia-southeast1;Cloud Storage buckets have **uniform bucket-level access (UBLA)** enabled so object permissions are controlled solely by **bucket-level IAM**, with object ACLs disabled.;Without **UBLA**, object ACLs can bypass bucket IAM, enabling unintended public reads or unauthorized writes. This threatens **confidentiality** through data exposure, undermines **integrity** via object tampering, and reduces **auditability** with fragmented, hard-to-review permissions.;;"Enable **UBLA** on all buckets to centralize authorization and apply **least privilege** with IAM. Eliminate reliance on object ACLs; use **Public Access Prevention** and **organization policies** to enforce non-public defaults. Monitor access with logs and periodic reviews as part of **defense in depth**.";https://hub.prowler.com/check/cloudstorage_bucket_uniform_bucket_level_access;;"```hcl
+resource ""google_storage_bucket"" ""<example_resource_name>"" {
+  name     = ""<example_resource_name>""
+  location = ""<LOCATION>""
+
+  uniform_bucket_level_access = true # Critical: enables UBLA so the bucket passes the check
+}
+```";gcloud storage buckets update gs://<example_resource_name> --uniform-bucket-level-access;"1. In Google Cloud Console, go to Storage > Buckets
+2. Click the bucket name (<example_resource_name>)
+3. Open the Permissions tab (or Configuration if shown)
+4. In Access control, select Uniform and click Save";CIS-2.0: 5.2 | CCC-v2025.10: CCC.AuditLog.CN10.AR01, CCC.AuditLog.CN10.AR02, CCC.Logging.CN05.AR01, CCC.Logging.CN05.AR02, CCC.ObjStor.CN02.AR01, CCC.ObjStor.CN02.AR02 | CIS-3.0: 5.2 | SecNumCloud-3.2: 9.7, 12.7 | PCI-4.0: 1.2.5.15, 1.2.8.33, 1.2.8.34, 1.2.8.35, 1.3.1.34, 1.3.1.37, 1.3.1.38, 1.3.1.39, 1.3.2.34, 1.3.2.37, 1.3.2.38, 1.3.2.39, 1.4.2.32, 1.4.2.35, 1.4.2.36, 1.4.2.37, 1.5.1.30, 1.5.1.33, 1.5.1.34, 1.5.1.35, 10.3.2.11, 10.3.2.18, 10.3.2.21, 10.3.2.23, 10.3.2.24, 10.3.2.26, 10.3.3.23, 10.3.4.8, 10.6.3.33, 10.6.3.35, 2.2.5.15, 2.2.7.19, 3.5.1.3.23, 3.5.1.3.26, 3.5.1.3.28, 3.5.1.3.29, 3.5.1.30, 4.2.1.1.27, 4.2.1.19, 7.2.1.24, 7.2.1.25, 7.2.1.26, 7.2.1.27, 7.2.2.24, 7.2.2.25, 7.2.2.26, 7.2.2.27, 7.2.5.18, 7.2.5.19, 7.2.5.20, 7.2.5.21, 7.2.6.4, 7.2.6.5, 7.3.1.18, 7.3.1.19, 7.3.1.20, 7.3.1.21, 7.3.2.18, 7.3.2.19, 7.3.2.20, 7.3.2.21, 7.3.3.18, 7.3.3.19, 7.3.3.20, 7.3.3.21, 8.2.7.18, 8.2.7.19, 8.2.7.20, 8.2.7.21, 8.2.8.20, 8.2.8.21, 8.2.8.22, 8.2.8.23, 8.3.2.48, 8.3.4.18, 8.3.4.19, 8.3.4.20, 8.3.4.21, A1.1.2.14, A1.1.2.17, A1.1.2.19, A1.1.2.20, A1.1.3.30, A1.1.3.33, A1.1.3.34, A1.1.3.35, A1.2.1.31, A3.4.1.16, A3.4.1.19, A3.4.1.21, A3.4.1.22 | CSA-CCM-4.0: IAM-16, LOG-04, LOG-09 | CIS-4.0: 5.2 | C5-2025: HR-01.01B, PS-03.02B, IAM-10.01B, IAM-10.02B, CRY-04.01B, CRY-04.01AS | SOC2: pi_1_4 | FedRAMP-20x-KSI-Low-25.05C: ksi-cna | RBI-Cyber-Security-Framework: annex_i_1_3;identity-access;;;;5.27.1;https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudStorage/enable-uniform-bucket-level-access.html | https://docs.cloud.google.com/storage/docs/using-uniform-bucket-level-access | https://docs.cloud.google.com/storage/docs/public-access-prevention | https://docs.cloud.google.com/storage/docs/access-control/iam;;
+Principal: default;2026-05-22 01:21:48.693065;project-3a51a40b-8c9e-4126-804;GCP Infrastructure Benchmark;;483422357489;;;prowler-gcp-cloudstorage_bucket_uniform_bucket_level_access-project-3a51a40b-8c9e-4126-804-asia-southeast1-tf-state-3a51a40b-8c9e-4126-804;gcp;cloudstorage_bucket_uniform_bucket_level_access;Cloud Storage bucket has uniform bucket-level access enabled;;PASS;Bucket tf-state-3a51a40b-8c9e-4126-804 has uniform Bucket Level Access enabled.;False;cloudstorage;;medium;storage.googleapis.com/Bucket;tf-state-3a51a40b-8c9e-4126-804;tf-state-3a51a40b-8c9e-4126-804;;;;asia-southeast1;Cloud Storage buckets have **uniform bucket-level access (UBLA)** enabled so object permissions are controlled solely by **bucket-level IAM**, with object ACLs disabled.;Without **UBLA**, object ACLs can bypass bucket IAM, enabling unintended public reads or unauthorized writes. This threatens **confidentiality** through data exposure, undermines **integrity** via object tampering, and reduces **auditability** with fragmented, hard-to-review permissions.;;"Enable **UBLA** on all buckets to centralize authorization and apply **least privilege** with IAM. Eliminate reliance on object ACLs; use **Public Access Prevention** and **organization policies** to enforce non-public defaults. Monitor access with logs and periodic reviews as part of **defense in depth**.";https://hub.prowler.com/check/cloudstorage_bucket_uniform_bucket_level_access;;"```hcl
+resource ""google_storage_bucket"" ""<example_resource_name>"" {
+  name     = ""<example_resource_name>""
+  location = ""<LOCATION>""
+
+  uniform_bucket_level_access = true # Critical: enables UBLA so the bucket passes the check
+}
+```";gcloud storage buckets update gs://<example_resource_name> --uniform-bucket-level-access;"1. In Google Cloud Console, go to Storage > Buckets
+2. Click the bucket name (<example_resource_name>)
+3. Open the Permissions tab (or Configuration if shown)
+4. In Access control, select Uniform and click Save";CIS-2.0: 5.2 | CCC-v2025.10: CCC.AuditLog.CN10.AR01, CCC.AuditLog.CN10.AR02, CCC.Logging.CN05.AR01, CCC.Logging.CN05.AR02, CCC.ObjStor.CN02.AR01, CCC.ObjStor.CN02.AR02 | CIS-3.0: 5.2 | SecNumCloud-3.2: 9.7, 12.7 | PCI-4.0: 1.2.5.15, 1.2.8.33, 1.2.8.34, 1.2.8.35, 1.3.1.34, 1.3.1.37, 1.3.1.38, 1.3.1.39, 1.3.2.34, 1.3.2.37, 1.3.2.38, 1.3.2.39, 1.4.2.32, 1.4.2.35, 1.4.2.36, 1.4.2.37, 1.5.1.30, 1.5.1.33, 1.5.1.34, 1.5.1.35, 10.3.2.11, 10.3.2.18, 10.3.2.21, 10.3.2.23, 10.3.2.24, 10.3.2.26, 10.3.3.23, 10.3.4.8, 10.6.3.33, 10.6.3.35, 2.2.5.15, 2.2.7.19, 3.5.1.3.23, 3.5.1.3.26, 3.5.1.3.28, 3.5.1.3.29, 3.5.1.30, 4.2.1.1.27, 4.2.1.19, 7.2.1.24, 7.2.1.25, 7.2.1.26, 7.2.1.27, 7.2.2.24, 7.2.2.25, 7.2.2.26, 7.2.2.27, 7.2.5.18, 7.2.5.19, 7.2.5.20, 7.2.5.21, 7.2.6.4, 7.2.6.5, 7.3.1.18, 7.3.1.19, 7.3.1.20, 7.3.1.21, 7.3.2.18, 7.3.2.19, 7.3.2.20, 7.3.2.21, 7.3.3.18, 7.3.3.19, 7.3.3.20, 7.3.3.21, 8.2.7.18, 8.2.7.19, 8.2.7.20, 8.2.7.21, 8.2.8.20, 8.2.8.21, 8.2.8.22, 8.2.8.23, 8.3.2.48, 8.3.4.18, 8.3.4.19, 8.3.4.20, 8.3.4.21, A1.1.2.14, A1.1.2.17, A1.1.2.19, A1.1.2.20, A1.1.3.30, A1.1.3.33, A1.1.3.34, A1.1.3.35, A1.2.1.31, A3.4.1.16, A3.4.1.19, A3.4.1.21, A3.4.1.22 | CSA-CCM-4.0: IAM-16, LOG-04, LOG-09 | CIS-4.0: 5.2 | C5-2025: HR-01.01B, PS-03.02B, IAM-10.01B, IAM-10.02B, CRY-04.01B, CRY-04.01AS | SOC2: pi_1_4 | FedRAMP-20x-KSI-Low-25.05C: ksi-cna | RBI-Cyber-Security-Framework: annex_i_1_3;identity-access;;;;5.27.1;https://www.trendmicro.com/trendaivisiononecloudriskmanagement/knowledge-base/gcp/CloudStorage/enable-uniform-bucket-level-access.html | https://docs.cloud.google.com/storage/docs/using-uniform-bucket-level-access | https://docs.cloud.google.com/storage/docs/public-access-prevention | https://docs.cloud.google.com/storage/docs/access-control/iam;;

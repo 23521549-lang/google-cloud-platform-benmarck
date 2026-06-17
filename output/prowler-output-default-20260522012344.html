@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <!-- Required meta tags -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <style>
+        .read-more {color: #00f;}
+
+        .bg-success-custom {background-color: #98dea7 !important;}
+
+        .bg-danger {background-color: #f28484 !important;}
+    </style>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css"
+        integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous" />
+    <!-- https://datatables.net/download/index with jQuery, DataTables, Buttons, SearchPanes, and Select //-->
+    <link rel="stylesheet" type="text/css"
+        href="https://cdn.datatables.net/v/dt/jqc-1.12.4/dt-1.10.25/b-1.7.1/sp-1.4.0/sl-1.3.3/datatables.min.css" />
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"
+        integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous" />
+    <style>
+        .show-read-more .more-text {display: none;}
+
+        .dataTable {font-size: 14px;}
+
+        .container-fluid {font-size: 14px;}
+
+        .float-left { float: left !important; max-width: 100%; }
+    </style>
+    <title>Prowler - The Handy Cloud Security Tool</title>
+    </head>
+    <body>
+    <div class="container-fluid">
+        <div class="row mt-3">
+        <div class="col-md-4">
+            <a href="https://github.com/prowler-cloud/prowler/"><img class="float-left card-img-left mt-4 mr-4 ml-4"
+                        src=https://raw.githubusercontent.com/prowler-cloud/prowler/dc7d2d5aeb92fdf12e8604f42ef6472cd3e8e889/docs/img/prowler-logo-black.png
+                        alt="prowler-logo"
+                        style="width: 15rem; height:auto;"/></a>
+            <div class="card">
+            <div class="card-header">
+                Report Information
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                <div class="row">
+                    <div class="col-md-auto">
+                    <b>Version:</b> 5.27.1
+                    </div>
+                </div>
+                </li>
+                <li class="list-group-item">
+                <b>Parameters used:</b> gcp --project-ids project-3a51a40b-8c9e-4126-804 --service iam
+                </li>
+                <li class="list-group-item">
+                <b>Date:</b> 2026-05-22T01:23:44.190965
+                </li>
+            </ul>
+            </div>
+        </div>
+                <div class="col-md-2">
+                    <div class="card">
+                        <div class="card-header">
+                            GCP Assessment Summary
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">
+                                <b>GCP Project IDs:</b> project-3a51a40b-8c9e-4126-804
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">
+                            GCP Credentials
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">
+                                <b>GCP Account:</b> default
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            <div class="col-md-2">
+            <div class="card">
+                <div class="card-header">
+                    Assessment Overview
+                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <b>Total Findings:</b> 19
+                    </li>
+                    <li class="list-group-item">
+                        <b>Passed:</b> 15
+                    </li>
+                    <li class="list-group-item">
+                        <b>Passed (Muted):</b> 0
+                    </li>
+                    <li class="list-group-item">
+                        <b>Failed:</b> 4
+                    </li>
+                    <li class="list-group-item">
+                        <b>Failed (Muted):</b> 0
+                    </li>
+                    <li class="list-group-item">
+                        <b>Total Resources:</b> 7
+                    </li>
+                </ul>
+            </div>
+        </div>
+        </div>
+        </div>
+        <div class="row-mt-3">
+        <div class="col-md-12">
+            <table class="table compact stripe row-border ordering" id="findingsTable" data-order='[[ 5, "asc" ]]' data-page-length='100'>
+            <thead class="thead-light">
+                <tr>
+                    <th scope="col">Status</th>
+                    <th scope="col">Severity</th>
+                    <th scope="col">Service Name</th>
+                    <th scope="col">Region</th>
+                    <th style="width:20%" scope="col">Check ID</th>
+                    <th style="width:20%" scope="col">Check Title</th>
+                    <th scope="col">Resource ID</th>
+                    <th scope="col">Resource Tags</th>
+                    <th scope="col">Status Extended</th>
+                    <th scope="col">Risk</th>
+                    <th scope="col">Recommendation</th>
+                    <th scope="col">Compliance</th>
+                </tr>
+            </thead>
+            <tbody>
+                        <tr class="p-3 mb-2 bg-success-custom">
+                            <td>PASS</td>
+                            <td>medium</td>
+                            <td>iam</td>
+                            <td>global</td>
+                            <td>iam<wbr />_audit<wbr />_logs<wbr />_enabled</td>
+                            <td>GCP project has Cloud Audit Logs enabled</td>
+                            <td>project-3a51a40b-8c9e-4126-804</td>
+                            <td></td>
+                            <td>Audit Logs are enabled for project project-3a51a40b-8c9e-4126-804.</td>
+                            <td><p class="show-read-more">Absent or partial audit logging reduces visibility into who accessed data or changed configurations, hindering detection and forensics.<br />
+<br />
+Misused identities can alter IAM to persist access, exfiltrate data, or delete resources, impacting <strong>confidentiality</strong>, <strong>integrity</strong>, and <strong>availability</strong>.</p></td>
+                            <td><p class="show-read-more">Enable comprehensive <strong>Cloud Audit Logs</strong> for all services and principals, including <code>ADMIN_READ</code>, <code>DATA_READ</code>, <code>DATA_WRITE</code>. <em>Avoid exemptions.</em> Set org/folder defaults, centralize and retain logs, enforce least privilege on log access, protect logs from alteration, and alert on anomalous access.</p> <a class="read-more" href="https://hub.prowler.com/check/iam_audit_logs_enabled"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;CIS-2.0: 2.1
+
+&#x2022;CCC-v2025.10: CCC.Core.CN09.AR02, CCC.Core.CN04.AR01, CCC.Core.CN04.AR02, CCC.Core.CN04.AR03, CCC.AuditLog.CN02.AR01, CCC.AuditLog.CN05.AR01, CCC.Logging.CN01.AR01, CCC.LB.CN04.AR01, CCC.IAM.CN10.AR02
+
+&#x2022;CIS-3.0: 2.1
+
+&#x2022;SecNumCloud-3.2: 12.2, 12.6, 14.2, 16.6, 18.3
+
+&#x2022;PCI-4.0: 1.5.1.31, 10.2.1.1.7, 10.2.1.1.10, 10.2.1.1.20, 10.2.1.1.25, 10.2.1.1.36, 10.2.1.2.1, 10.2.1.2.7, 10.2.1.2.8, 10.2.1.2.19, 10.2.1.2.24, 10.2.1.3.7, 10.2.1.3.8, 10.2.1.3.11, 10.2.1.3.17, 10.2.1.3.19, 10.2.1.4.1, 10.2.1.4.7, 10.2.1.4.8, 10.2.1.4.19, 10.2.1.4.24, 10.2.1.5.1, 10.2.1.5.7, 10.2.1.5.19, 10.2.1.5.24, 10.2.1.6.7, 10.2.1.6.8, 10.2.1.6.24, 10.2.1.7.7, 10.2.1.7.8, 10.2.1.7.19, 10.2.1.7.24, 10.2.1.1, 10.2.1.7, 10.2.1.8, 10.2.1.11, 10.2.1.17, 10.2.1.18, 10.2.1.19, 10.2.1.24, 10.2.1.30, 10.2.2.1, 10.2.2.7, 10.2.2.8, 10.2.2.18, 10.2.2.24, 10.3.1.7, 10.3.1.8, 10.3.1.24, 10.3.2.2, 10.3.2.5, 10.3.3.4, 10.3.3.7, 10.3.4.3, 10.3.4.6, 10.4.1.1.3, 10.5.1.3, 10.6.3.7, 10.6.3.10, 10.6.3.22, 10.6.3.24, 10.6.3.41, 11.5.2.4, 11.6.1.4, 12.10.5.4, 5.3.4.7, 5.3.4.8, 5.3.4.9, 5.3.4.20, 5.3.4.21, 5.3.4.22, 7.2.1.15, 7.2.2.15, 7.2.5.11, 7.3.1.11, 7.3.2.11, 7.3.3.11, 8.2.8.13, A1.2.1.1, A1.2.1.7, A1.2.1.8, A1.2.1.10, A1.2.1.12, A1.2.1.28, A3.3.1.6, A3.5.1.6
+
+&#x2022;ProwlerThreatScore-1.0: 1.3.3
+
+&#x2022;ISO27001-2022: A.8.16
+
+&#x2022;CSA-CCM-4.0: A&A-02, A&A-04, CCC-04, DSP-03, GRC-05, LOG-04, LOG-07, LOG-08, LOG-11, SEF-06
+
+&#x2022;NIS2: 3.1.3, 3.2.1, 3.2.3.c, 3.2.3.d, 3.2.3.e, 3.6.2, 7.2.b, 11.2.2.e, 11.2.2.f, 11.5.2.d
+
+&#x2022;CIS-4.0: 2.1
+
+&#x2022;ENS-RD2022: opc.acc.1.r1.gcp.iam.2, op.acc.6.r5.gcp.cl.1, op.acc.6.r9.gcp.api.1
+
+&#x2022;C5-2025: OIS-05.01B, AM-01.01AC, AM-09.03AC, OPS-11.02AC, OPS-12.01B, OPS-13.01B, OPS-13.02B, OPS-15.01B, OPS-15.02B, OPS-15.03B, OPS-26.05B, OPS-26.01AS, IAM-03.01AC, IAM-06.04B, IAM-07.04B, DEV-08.02B, SSO-05.01AC, SIM-01.02AC, INQ-04.01AC, PSS-04.01B, PSS-04.05B
+
+&#x2022;SOC2: cc_7_2, cc_7_3, cc_a_1_1, pi_1_2, pi_1_3
+
+&#x2022;FedRAMP-20x-KSI-Low-25.05C: ksi-cmt, ksi-mla, ksi-piy, ksi-mla-07
+
+&#x2022;RBI-Cyber-Security-Framework: annex_i_7_4
+</p></td>
+                        </tr>
+                        
+                        <tr class="p-3 mb-2 bg-success-custom">
+                            <td>PASS</td>
+                            <td>high</td>
+                            <td>iam</td>
+                            <td>global</td>
+                            <td>iam<wbr />_cloud<wbr />_asset<wbr />_inventory<wbr />_enabled</td>
+                            <td>Project has Cloud Asset Inventory API enabled</td>
+                            <td>cloudasset.googleapis.com</td>
+                            <td></td>
+                            <td>Cloud Asset Inventory is enabled in project project-3a51a40b-8c9e-4126-804.</td>
+                            <td><p class="show-read-more">Without <strong>Cloud Asset Inventory</strong>, gaps in asset and IAM visibility hinder detection of drift and unauthorized changes, weakening access control integrity and risking data confidentiality. Shadow assets and silent privilege escalation can persist, delaying incident response.</p></td>
+                            <td><p class="show-read-more">Enable <strong>Cloud Asset Inventory</strong> across all projects <em>and, if applicable, at the organization level</em> to maintain authoritative asset and IAM histories. Centralize analysis, retain records per policy, and use the data to enforce <strong>least privilege</strong> and <strong>defense in depth</strong>.</p> <a class="read-more" href="https://hub.prowler.com/check/iam_cloud_asset_inventory_enabled"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;CIS-2.0: 2.13
+
+&#x2022;CCC-v2025.10: CCC.IAM.CN11.AR01
+
+&#x2022;CIS-3.0: 2.13
+
+&#x2022;SecNumCloud-3.2: 8.1, 12.2, 13.1, 14.2, 17.5, 18.3
+
+&#x2022;ProwlerThreatScore-1.0: 3.3.1
+
+&#x2022;ISO27001-2022: A.5.1, A.5.19, A.5.21, A.5.25, A.5.28, A.5.29, A.8.7, A.8.9
+
+&#x2022;CSA-CCM-4.0: A&A-04, DCS-06, DSP-03
+
+&#x2022;NIS2: 3.1.3
+
+&#x2022;CIS-4.0: 2.13
+
+&#x2022;ENS-RD2022: op.exp.1.gcp.scc.1, op.exp.1.r2.gcp.cai.1, op.exp.1.r3.gcp.cai.1
+
+&#x2022;C5-2025: OIS-02.01B
+
+&#x2022;HIPAA: 164_308_a_1_ii_a
+
+&#x2022;MITRE-ATTACK: T1098, T1580
+
+&#x2022;SOC2: cc_1_3, cc_3_4, cc_4_2, cc_6_8, cc_7_1, cc_7_3, cc_8_1
+
+&#x2022;FedRAMP-20x-KSI-Low-25.05C: ksi-cmt, ksi-piy, ksi-mla-07
+
+&#x2022;RBI-Cyber-Security-Framework: annex_i_1_1
+</p></td>
+                        </tr>
+                        
+                        <tr class="p-3 mb-2 bg-success-custom">
+                            <td>PASS</td>
+                            <td>medium</td>
+                            <td>iam</td>
+                            <td>global</td>
+                            <td>iam<wbr />_no<wbr />_service<wbr />_roles<wbr />_at<wbr />_project<wbr />_level</td>
+                            <td>Project has no IAM users assigned the Service Account User or Service Account Token Creator roles at project level</td>
+                            <td>project-3a51a40b-8c9e-4126-804</td>
+                            <td></td>
+                            <td>No IAM Users assigned to service roles at project level project-3a51a40b-8c9e-4126-804.</td>
+                            <td><p class="show-read-more"><strong>Project-wide impersonation rights</strong> enable <strong>privilege escalation</strong> and <strong>lateral movement</strong>. Holders can act as any service account, access data across services, modify resources, and persist access. New service accounts inherit exposure, undermining confidentiality and integrity.</p></td>
+                            <td><p class="show-read-more">Assign <code>roles/iam.serviceAccountUser</code> and <code>roles/iam.serviceAccountTokenCreator</code> only on the specific service account, not at project scope. Enforce <strong>least privilege</strong> and <strong>separation of duties</strong> with per-SA grants, conditional bindings, and time-bound access. Prefer <strong>short-lived impersonation</strong>; review grants regularly.</p> <a class="read-more" href="https://hub.prowler.com/check/iam_no_service_roles_at_project_level"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;CIS-2.0: 1.6
+
+&#x2022;CCC-v2025.10: CCC.Core.CN05.AR01, CCC.Core.CN05.AR02, CCC.Core.CN05.AR06, CCC.RDMS.CN04.AR01, CCC.IAM.CN01.AR01, CCC.IAM.CN01.AR02, CCC.IAM.CN02.AR01, CCC.IAM.CN02.AR02, CCC.IAM.CN03.AR01, CCC.IAM.CN03.AR02
+
+&#x2022;CIS-3.0: 1.6
+
+&#x2022;SecNumCloud-3.2: 9.1, 9.3
+
+&#x2022;PCI-4.0: 1.5.1.31, 7.2.1.16, 7.2.1.19, 7.2.2.17, 7.2.2.19, 7.2.5.7, 7.2.5.10, 7.2.5.13, 7.3.1.7, 7.3.1.12, 7.3.1.13, 7.3.2.13, 7.3.3.10, 7.3.3.12, 7.3.3.13, 8.2.2.6, 8.2.7.11, 8.2.7.13, 8.2.8.9, 8.2.8.15, 8.3.4.11, 8.3.4.12, 8.3.4.13
+
+&#x2022;ProwlerThreatScore-1.0: 1.3.1
+
+&#x2022;ISO27001-2022: A.5.3, A.5.15, A.8.2
+
+&#x2022;CSA-CCM-4.0: IAM-04, IAM-05, IAM-10
+
+&#x2022;NIS2: 6.2.2.b, 6.7.2.g, 11.1.2.c, 11.2.2.d, 11.3.1, 11.3.2.b
+
+&#x2022;CIS-4.0: 1.6
+
+&#x2022;ENS-RD2022: op.acc.1.r1.gcp.iam.1
+
+&#x2022;C5-2025: OIS-02.01B, OPS-05.02AC
+
+&#x2022;HIPAA: 164_308_a_1_ii_b, 164_308_a_3_i, 164_308_a_4_i, 164_312_a_1
+
+&#x2022;MITRE-ATTACK: T1078, T1098, T1556, T1578, T1550, T1606, T1040, T1580, T1538, T1069
+
+&#x2022;SOC2: cc_1_3
+
+&#x2022;FedRAMP-20x-KSI-Low-25.05C: ksi-iam
+
+&#x2022;RBI-Cyber-Security-Framework: annex_i_7_1
+</p></td>
+                        </tr>
+                        
+                        <tr class="p-3 mb-2 bg-success-custom">
+                            <td>PASS</td>
+                            <td>medium</td>
+                            <td>iam</td>
+                            <td>global</td>
+                            <td>iam<wbr />_role<wbr />_kms<wbr />_enforce<wbr />_separation<wbr />_of<wbr />_duties</td>
+                            <td>Project members are not assigned both Cloud KMS Admin and CryptoKey Encrypter/Decrypter roles</td>
+                            <td>project-3a51a40b-8c9e-4126-804</td>
+                            <td></td>
+                            <td>Principle of separation of duties was enforced for KMS-Related Roles in project project-3a51a40b-8c9e-4126-804.</td>
+                            <td><p class="show-read-more">Combining key management and key usage undermines <strong>confidentiality</strong>, <strong>integrity</strong>, and <strong>availability</strong>:<br />
+- Unauthorized decryption of sensitive data<br />
+- Tampering with policies or rotation to conceal access<br />
+- Disabling or destroying keys, causing outages<br />
+<br />
+This concentration of power reduces oversight and auditability.</p></td>
+                            <td><p class="show-read-more">Apply <strong>least privilege</strong> and <strong>separation of duties</strong>:<br />
+- Never combine <code>roles/cloudkms.admin</code> with any <code>roles/cloudkms.cryptoKey*</code><br />
+- Isolate key management and usage in dedicated projects<br />
+- Require approvals, log all key access, and monitor<br />
+- Avoid broad <code>roles/owner</code> on key scopes</p> <a class="read-more" href="https://hub.prowler.com/check/iam_role_kms_enforce_separation_of_duties"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;CIS-2.0: 1.11
+
+&#x2022;CCC-v2025.10: CCC.Core.CN11.AR04, CCC.Core.CN05.AR01, CCC.Core.CN05.AR02, CCC.Core.CN05.AR06, CCC.KeyMgmt.CN02.AR01
+
+&#x2022;CIS-3.0: 1.8, 1.11
+
+&#x2022;SecNumCloud-3.2: 9.3
+
+&#x2022;PCI-4.0: 3.5.1.1.8, 3.5.1.3.16, 3.6.1.2.8, 3.6.1.3.8, 3.6.1.4.8, 3.6.1.8, 3.7.1.9, 3.7.2.8, 3.7.4.5, 3.7.4.9, 3.7.6.8, 3.7.7.8, 4.2.1.1.21, 7.2.1.10, 7.2.2.10, 7.2.3.6, 7.2.5.6, 7.3.1.6, 7.3.2.6, 7.3.3.5, 7.3.3.6, 8.2.7.5, 8.2.7.6, 8.2.8.8, 8.3.4.6
+
+&#x2022;ProwlerThreatScore-1.0: 1.2.5, 1.3.2
+
+&#x2022;ISO27001-2022: A.5.3, A.5.15, A.8.2
+
+&#x2022;CSA-CCM-4.0: CEK-14, IAM-04, IAM-09, IAM-10
+
+&#x2022;NIS2: 1.2.4, 3.1.3, 6.2.2.b, 6.7.2.e, 11.1.2.c, 11.2.2.a, 11.2.2.d, 11.3.1, 11.3.2.b, 11.3.2.c, 11.3.2.d, 11.4.2.b, 11.4.2.c, 11.6.1
+
+&#x2022;CIS-4.0: 1.8, 1.11
+
+&#x2022;ENS-RD2022: op.acc.3.gcp.org.1
+
+&#x2022;C5-2025: OIS-02.01B, OIS-04.01B, HR-01.01B, IAM-01.01B, IAM-06.01B, IAM-06.02B, IAM-10.01B, IAM-10.02B, CRY-03.01B, CRY-10.01B, PSS-05.02B, PSS-09.01AC
+
+&#x2022;HIPAA: 164_308_a_3_i
+
+&#x2022;MITRE-ATTACK: T1078, T1098, T1556, T1578, T1550, T1606, T1040, T1087, T1580, T1538, T1069
+
+&#x2022;SOC2: cc_1_3, cc_6_3
+
+&#x2022;FedRAMP-20x-KSI-Low-25.05C: ksi-iam
+
+&#x2022;RBI-Cyber-Security-Framework: annex_i_7_1
+</p></td>
+                        </tr>
+                        
+                        <tr class="table-danger">
+                            <td>FAIL</td>
+                            <td>medium</td>
+                            <td>iam</td>
+                            <td>global</td>
+                            <td>iam<wbr />_role<wbr />_sa<wbr />_enforce<wbr />_separation<wbr />_of<wbr />_duties</td>
+                            <td>Project enforces separation of duties for Service Account Admin and Service Account User roles</td>
+                            <td>project-3a51a40b-8c9e-4126-804</td>
+                            <td></td>
+                            <td>Principle of separation of duties was not enforced for Service-Account Related Roles in project project-3a51a40b-8c9e-4126-804 in members serviceAccount:github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com.</td>
+                            <td><p class="show-read-more">With both roles, a principal can create or modify service accounts and then use or attach them to workloads, enabling unchecked impersonation. This endangers confidentiality (expanded data access), integrity (policy/workload changes), and availability (persistence or sabotage via privileged automation).</p></td>
+                            <td><p class="show-read-more">Enforce separation of duties: assign <code>roles/iam.serviceAccountAdmin</code> for lifecycle tasks and <code>roles/iam.serviceAccountUser</code> for attach/impersonate, never both to one principal.<br />
+- Apply <strong>least privilege</strong> with narrow scope and conditions<br />
+- Use temporary elevation/approvals<br />
+- Regularly audit IAM bindings and logs</p> <a class="read-more" href="https://hub.prowler.com/check/iam_role_sa_enforce_separation_of_duties"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;CIS-2.0: 1.8
+
+&#x2022;CCC-v2025.10: CCC.Core.CN05.AR01, CCC.Core.CN05.AR02, CCC.Core.CN05.AR06, CCC.IAM.CN03.AR01, CCC.IAM.CN03.AR02
+
+&#x2022;SecNumCloud-3.2: 9.1, 9.3
+
+&#x2022;PCI-4.0: 7.2.1.16, 7.2.1.19, 7.2.2.19, 7.2.5.13, 7.3.1.7, 7.3.1.12, 7.3.1.13, 7.3.3.12, 8.2.7.11, 8.2.7.13, 8.3.4.11
+
+&#x2022;ISO27001-2022: A.5.3, A.5.15, A.5.18, A.8.2
+
+&#x2022;CSA-CCM-4.0: IAM-04, IAM-09, IAM-10
+
+&#x2022;NIS2: 1.2.4, 3.1.3, 6.2.2.b, 11.1.2.c, 11.2.2.a, 11.2.2.d, 11.3.1, 11.3.2.b, 11.3.2.c, 11.3.2.d, 11.4.2.b, 11.4.2.c
+
+&#x2022;ENS-RD2022: op.acc.3.gcp.org.1
+
+&#x2022;C5-2025: OIS-02.01B, OIS-04.01B, HR-01.01B, IAM-01.01B, IAM-06.01B, IAM-06.02B, IAM-10.01B, IAM-10.02B, PSS-09.01AC
+
+&#x2022;HIPAA: 164_308_a_3_i
+
+&#x2022;MITRE-ATTACK: T1078, T1098, T1556, T1578, T1550, T1606, T1040, T1087, T1580, T1538, T1069
+
+&#x2022;SOC2: cc_1_3, cc_6_3
+
+&#x2022;FedRAMP-20x-KSI-Low-25.05C: ksi-iam
+
+&#x2022;RBI-Cyber-Security-Framework: annex_i_7_1
+</p></td>
+                        </tr>
+                        
+                        <tr class="p-3 mb-2 bg-success-custom">
+                            <td>PASS</td>
+                            <td>high</td>
+                            <td>iam</td>
+                            <td>global</td>
+                            <td>iam<wbr />_sa<wbr />_no<wbr />_administrative<wbr />_privileges</td>
+                            <td>Service account has no administrative privileges</td>
+                            <td>project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com</td>
+                            <td></td>
+                            <td>Account project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com has no administrative privileges.</td>
+                            <td><p class="show-read-more">Over-privileged service accounts jeopardize the CIA triad:<br />
+- Confidentiality: data can be read and exfiltrated<br />
+- Integrity: configs, IAM, and code can be altered<br />
+- Availability: resources can be deleted or halted<br />
+<br />
+Compromise via key theft or impersonation enables lateral movement and persistence.</p></td>
+                            <td><p class="show-read-more">Apply <strong>least privilege</strong>: replace <code>roles/owner</code>, <code>roles/editor</code>, and roles containing <code>admin</code> with narrowly scoped predefined or custom roles. Use <strong>separation of duties</strong>, <strong>temporary elevation</strong>, and <strong>IAM Conditions</strong> to limit scope and time. Prefer <strong>impersonation</strong> over long-lived keys and monitor SA usage.</p> <a class="read-more" href="https://hub.prowler.com/check/iam_sa_no_administrative_privileges"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;CIS-2.0: 1.5
+
+&#x2022;CCC-v2025.10: CCC.Core.CN05.AR01, CCC.Core.CN05.AR02, CCC.Core.CN05.AR06, CCC.Monitor.CN06.AR01, CCC.Vector.CN02.AR01, CCC.IAM.CN02.AR01, CCC.IAM.CN02.AR02, CCC.IAM.CN04.AR01
+
+&#x2022;CIS-3.0: 1.5
+
+&#x2022;SecNumCloud-3.2: 9.1, 9.3
+
+&#x2022;PCI-4.0: 1.5.1.31, 7.2.1.5, 7.2.1.11, 7.2.1.14, 7.2.1.15, 7.2.1.16, 7.2.1.19, 7.2.2.5, 7.2.2.14, 7.2.2.15, 7.2.2.16, 7.2.2.17, 7.2.2.19, 7.2.3.7, 7.2.5.3, 7.2.5.7, 7.2.5.10, 7.2.5.11, 7.2.5.12, 7.2.5.13, 7.3.1.3, 7.3.1.7, 7.3.1.10, 7.3.1.11, 7.3.1.12, 7.3.1.13, 7.3.2.3, 7.3.2.7, 7.3.2.8, 7.3.2.10, 7.3.2.11, 7.3.2.13, 7.3.3.3, 7.3.3.7, 7.3.3.10, 7.3.3.11, 7.3.3.12, 7.3.3.13, 8.2.1.4, 8.2.2.6, 8.2.5.4, 8.2.7.3, 8.2.7.10, 8.2.7.11, 8.2.7.13, 8.2.8.5, 8.2.8.9, 8.2.8.12, 8.2.8.13, 8.2.8.15, 8.3.4.3, 8.3.4.10, 8.3.4.11, 8.3.4.12, 8.3.4.13
+
+&#x2022;ProwlerThreatScore-1.0: 1.2.2
+
+&#x2022;ISO27001-2022: A.5.15, A.5.18, A.8.2, A.8.3
+
+&#x2022;CSA-CCM-4.0: IAM-05, IAM-09, IAM-10, IAM-16
+
+&#x2022;NIS2: 3.2.3.e, 6.2.2.b, 6.7.2.e, 6.7.2.g, 11.1.2.c, 11.2.2.a, 11.2.2.d, 11.3.1, 11.3.2.b, 11.3.2.c, 11.3.2.d, 11.4.2.a, 11.4.2.c
+
+&#x2022;CIS-4.0: 1.5
+
+&#x2022;ENS-RD2022: op.acc.3.gcp.iam.1, opc.acc.4.gcp.iam.1
+
+&#x2022;C5-2025: HR-01.01B, OPS-05.02AC, IAM-01.01B, IAM-06.01B
+
+&#x2022;HIPAA: 164_308_a_1_ii_b, 164_308_a_3_i, 164_308_a_4_i, 164_312_a_1
+
+&#x2022;MITRE-ATTACK: T1078, T1098, T1556, T1578, T1550, T1606, T1040, T1087, T1580, T1538, T1069
+
+&#x2022;SOC2: cc_1_3, cc_6_3
+
+&#x2022;FedRAMP-20x-KSI-Low-25.05C: ksi-iam
+
+&#x2022;RBI-Cyber-Security-Framework: annex_i_7_1
+</p></td>
+                        </tr>
+                        
+                        <tr class="p-3 mb-2 bg-success-custom">
+                            <td>PASS</td>
+                            <td>high</td>
+                            <td>iam</td>
+                            <td>global</td>
+                            <td>iam<wbr />_sa<wbr />_no<wbr />_administrative<wbr />_privileges</td>
+                            <td>Service account has no administrative privileges</td>
+                            <td>1000412170283-compute@developer.gserviceaccount.com</td>
+                            <td></td>
+                            <td>Account 1000412170283-compute@developer.gserviceaccount.com has no administrative privileges.</td>
+                            <td><p class="show-read-more">Over-privileged service accounts jeopardize the CIA triad:<br />
+- Confidentiality: data can be read and exfiltrated<br />
+- Integrity: configs, IAM, and code can be altered<br />
+- Availability: resources can be deleted or halted<br />
+<br />
+Compromise via key theft or impersonation enables lateral movement and persistence.</p></td>
+                            <td><p class="show-read-more">Apply <strong>least privilege</strong>: replace <code>roles/owner</code>, <code>roles/editor</code>, and roles containing <code>admin</code> with narrowly scoped predefined or custom roles. Use <strong>separation of duties</strong>, <strong>temporary elevation</strong>, and <strong>IAM Conditions</strong> to limit scope and time. Prefer <strong>impersonation</strong> over long-lived keys and monitor SA usage.</p> <a class="read-more" href="https://hub.prowler.com/check/iam_sa_no_administrative_privileges"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;CIS-2.0: 1.5
+
+&#x2022;CCC-v2025.10: CCC.Core.CN05.AR01, CCC.Core.CN05.AR02, CCC.Core.CN05.AR06, CCC.Monitor.CN06.AR01, CCC.Vector.CN02.AR01, CCC.IAM.CN02.AR01, CCC.IAM.CN02.AR02, CCC.IAM.CN04.AR01
+
+&#x2022;CIS-3.0: 1.5
+
+&#x2022;SecNumCloud-3.2: 9.1, 9.3
+
+&#x2022;PCI-4.0: 1.5.1.31, 7.2.1.5, 7.2.1.11, 7.2.1.14, 7.2.1.15, 7.2.1.16, 7.2.1.19, 7.2.2.5, 7.2.2.14, 7.2.2.15, 7.2.2.16, 7.2.2.17, 7.2.2.19, 7.2.3.7, 7.2.5.3, 7.2.5.7, 7.2.5.10, 7.2.5.11, 7.2.5.12, 7.2.5.13, 7.3.1.3, 7.3.1.7, 7.3.1.10, 7.3.1.11, 7.3.1.12, 7.3.1.13, 7.3.2.3, 7.3.2.7, 7.3.2.8, 7.3.2.10, 7.3.2.11, 7.3.2.13, 7.3.3.3, 7.3.3.7, 7.3.3.10, 7.3.3.11, 7.3.3.12, 7.3.3.13, 8.2.1.4, 8.2.2.6, 8.2.5.4, 8.2.7.3, 8.2.7.10, 8.2.7.11, 8.2.7.13, 8.2.8.5, 8.2.8.9, 8.2.8.12, 8.2.8.13, 8.2.8.15, 8.3.4.3, 8.3.4.10, 8.3.4.11, 8.3.4.12, 8.3.4.13
+
+&#x2022;ProwlerThreatScore-1.0: 1.2.2
+
+&#x2022;ISO27001-2022: A.5.15, A.5.18, A.8.2, A.8.3
+
+&#x2022;CSA-CCM-4.0: IAM-05, IAM-09, IAM-10, IAM-16
+
+&#x2022;NIS2: 3.2.3.e, 6.2.2.b, 6.7.2.e, 6.7.2.g, 11.1.2.c, 11.2.2.a, 11.2.2.d, 11.3.1, 11.3.2.b, 11.3.2.c, 11.3.2.d, 11.4.2.a, 11.4.2.c
+
+&#x2022;CIS-4.0: 1.5
+
+&#x2022;ENS-RD2022: op.acc.3.gcp.iam.1, opc.acc.4.gcp.iam.1
+
+&#x2022;C5-2025: HR-01.01B, OPS-05.02AC, IAM-01.01B, IAM-06.01B
+
+&#x2022;HIPAA: 164_308_a_1_ii_b, 164_308_a_3_i, 164_308_a_4_i, 164_312_a_1
+
+&#x2022;MITRE-ATTACK: T1078, T1098, T1556, T1578, T1550, T1606, T1040, T1087, T1580, T1538, T1069
+
+&#x2022;SOC2: cc_1_3, cc_6_3
+
+&#x2022;FedRAMP-20x-KSI-Low-25.05C: ksi-iam
+
+&#x2022;RBI-Cyber-Security-Framework: annex_i_7_1
+</p></td>
+                        </tr>
+                        
+                        <tr class="p-3 mb-2 bg-success-custom">
+                            <td>PASS</td>
+                            <td>high</td>
+                            <td>iam</td>
+                            <td>global</td>
+                            <td>iam<wbr />_sa<wbr />_no<wbr />_administrative<wbr />_privileges</td>
+                            <td>Service account has no administrative privileges</td>
+                            <td>app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com</td>
+                            <td></td>
+                            <td>Account app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com has no administrative privileges.</td>
+                            <td><p class="show-read-more">Over-privileged service accounts jeopardize the CIA triad:<br />
+- Confidentiality: data can be read and exfiltrated<br />
+- Integrity: configs, IAM, and code can be altered<br />
+- Availability: resources can be deleted or halted<br />
+<br />
+Compromise via key theft or impersonation enables lateral movement and persistence.</p></td>
+                            <td><p class="show-read-more">Apply <strong>least privilege</strong>: replace <code>roles/owner</code>, <code>roles/editor</code>, and roles containing <code>admin</code> with narrowly scoped predefined or custom roles. Use <strong>separation of duties</strong>, <strong>temporary elevation</strong>, and <strong>IAM Conditions</strong> to limit scope and time. Prefer <strong>impersonation</strong> over long-lived keys and monitor SA usage.</p> <a class="read-more" href="https://hub.prowler.com/check/iam_sa_no_administrative_privileges"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;CIS-2.0: 1.5
+
+&#x2022;CCC-v2025.10: CCC.Core.CN05.AR01, CCC.Core.CN05.AR02, CCC.Core.CN05.AR06, CCC.Monitor.CN06.AR01, CCC.Vector.CN02.AR01, CCC.IAM.CN02.AR01, CCC.IAM.CN02.AR02, CCC.IAM.CN04.AR01
+
+&#x2022;CIS-3.0: 1.5
+
+&#x2022;SecNumCloud-3.2: 9.1, 9.3
+
+&#x2022;PCI-4.0: 1.5.1.31, 7.2.1.5, 7.2.1.11, 7.2.1.14, 7.2.1.15, 7.2.1.16, 7.2.1.19, 7.2.2.5, 7.2.2.14, 7.2.2.15, 7.2.2.16, 7.2.2.17, 7.2.2.19, 7.2.3.7, 7.2.5.3, 7.2.5.7, 7.2.5.10, 7.2.5.11, 7.2.5.12, 7.2.5.13, 7.3.1.3, 7.3.1.7, 7.3.1.10, 7.3.1.11, 7.3.1.12, 7.3.1.13, 7.3.2.3, 7.3.2.7, 7.3.2.8, 7.3.2.10, 7.3.2.11, 7.3.2.13, 7.3.3.3, 7.3.3.7, 7.3.3.10, 7.3.3.11, 7.3.3.12, 7.3.3.13, 8.2.1.4, 8.2.2.6, 8.2.5.4, 8.2.7.3, 8.2.7.10, 8.2.7.11, 8.2.7.13, 8.2.8.5, 8.2.8.9, 8.2.8.12, 8.2.8.13, 8.2.8.15, 8.3.4.3, 8.3.4.10, 8.3.4.11, 8.3.4.12, 8.3.4.13
+
+&#x2022;ProwlerThreatScore-1.0: 1.2.2
+
+&#x2022;ISO27001-2022: A.5.15, A.5.18, A.8.2, A.8.3
+
+&#x2022;CSA-CCM-4.0: IAM-05, IAM-09, IAM-10, IAM-16
+
+&#x2022;NIS2: 3.2.3.e, 6.2.2.b, 6.7.2.e, 6.7.2.g, 11.1.2.c, 11.2.2.a, 11.2.2.d, 11.3.1, 11.3.2.b, 11.3.2.c, 11.3.2.d, 11.4.2.a, 11.4.2.c
+
+&#x2022;CIS-4.0: 1.5
+
+&#x2022;ENS-RD2022: op.acc.3.gcp.iam.1, opc.acc.4.gcp.iam.1
+
+&#x2022;C5-2025: HR-01.01B, OPS-05.02AC, IAM-01.01B, IAM-06.01B
+
+&#x2022;HIPAA: 164_308_a_1_ii_b, 164_308_a_3_i, 164_308_a_4_i, 164_312_a_1
+
+&#x2022;MITRE-ATTACK: T1078, T1098, T1556, T1578, T1550, T1606, T1040, T1087, T1580, T1538, T1069
+
+&#x2022;SOC2: cc_1_3, cc_6_3
+
+&#x2022;FedRAMP-20x-KSI-Low-25.05C: ksi-iam
+
+&#x2022;RBI-Cyber-Security-Framework: annex_i_7_1
+</p></td>
+                        </tr>
+                        
+                        <tr class="table-danger">
+                            <td>FAIL</td>
+                            <td>high</td>
+                            <td>iam</td>
+                            <td>global</td>
+                            <td>iam<wbr />_sa<wbr />_no<wbr />_administrative<wbr />_privileges</td>
+                            <td>Service account has no administrative privileges</td>
+                            <td>github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com</td>
+                            <td></td>
+                            <td>Account github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com has administrative privileges with roles/storage.admin.</td>
+                            <td><p class="show-read-more">Over-privileged service accounts jeopardize the CIA triad:<br />
+- Confidentiality: data can be read and exfiltrated<br />
+- Integrity: configs, IAM, and code can be altered<br />
+- Availability: resources can be deleted or halted<br />
+<br />
+Compromise via key theft or impersonation enables lateral movement and persistence.</p></td>
+                            <td><p class="show-read-more">Apply <strong>least privilege</strong>: replace <code>roles/owner</code>, <code>roles/editor</code>, and roles containing <code>admin</code> with narrowly scoped predefined or custom roles. Use <strong>separation of duties</strong>, <strong>temporary elevation</strong>, and <strong>IAM Conditions</strong> to limit scope and time. Prefer <strong>impersonation</strong> over long-lived keys and monitor SA usage.</p> <a class="read-more" href="https://hub.prowler.com/check/iam_sa_no_administrative_privileges"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;CIS-2.0: 1.5
+
+&#x2022;CCC-v2025.10: CCC.Core.CN05.AR01, CCC.Core.CN05.AR02, CCC.Core.CN05.AR06, CCC.Monitor.CN06.AR01, CCC.Vector.CN02.AR01, CCC.IAM.CN02.AR01, CCC.IAM.CN02.AR02, CCC.IAM.CN04.AR01
+
+&#x2022;CIS-3.0: 1.5
+
+&#x2022;SecNumCloud-3.2: 9.1, 9.3
+
+&#x2022;PCI-4.0: 1.5.1.31, 7.2.1.5, 7.2.1.11, 7.2.1.14, 7.2.1.15, 7.2.1.16, 7.2.1.19, 7.2.2.5, 7.2.2.14, 7.2.2.15, 7.2.2.16, 7.2.2.17, 7.2.2.19, 7.2.3.7, 7.2.5.3, 7.2.5.7, 7.2.5.10, 7.2.5.11, 7.2.5.12, 7.2.5.13, 7.3.1.3, 7.3.1.7, 7.3.1.10, 7.3.1.11, 7.3.1.12, 7.3.1.13, 7.3.2.3, 7.3.2.7, 7.3.2.8, 7.3.2.10, 7.3.2.11, 7.3.2.13, 7.3.3.3, 7.3.3.7, 7.3.3.10, 7.3.3.11, 7.3.3.12, 7.3.3.13, 8.2.1.4, 8.2.2.6, 8.2.5.4, 8.2.7.3, 8.2.7.10, 8.2.7.11, 8.2.7.13, 8.2.8.5, 8.2.8.9, 8.2.8.12, 8.2.8.13, 8.2.8.15, 8.3.4.3, 8.3.4.10, 8.3.4.11, 8.3.4.12, 8.3.4.13
+
+&#x2022;ProwlerThreatScore-1.0: 1.2.2
+
+&#x2022;ISO27001-2022: A.5.15, A.5.18, A.8.2, A.8.3
+
+&#x2022;CSA-CCM-4.0: IAM-05, IAM-09, IAM-10, IAM-16
+
+&#x2022;NIS2: 3.2.3.e, 6.2.2.b, 6.7.2.e, 6.7.2.g, 11.1.2.c, 11.2.2.a, 11.2.2.d, 11.3.1, 11.3.2.b, 11.3.2.c, 11.3.2.d, 11.4.2.a, 11.4.2.c
+
+&#x2022;CIS-4.0: 1.5
+
+&#x2022;ENS-RD2022: op.acc.3.gcp.iam.1, opc.acc.4.gcp.iam.1
+
+&#x2022;C5-2025: HR-01.01B, OPS-05.02AC, IAM-01.01B, IAM-06.01B
+
+&#x2022;HIPAA: 164_308_a_1_ii_b, 164_308_a_3_i, 164_308_a_4_i, 164_312_a_1
+
+&#x2022;MITRE-ATTACK: T1078, T1098, T1556, T1578, T1550, T1606, T1040, T1087, T1580, T1538, T1069
+
+&#x2022;SOC2: cc_1_3, cc_6_3
+
+&#x2022;FedRAMP-20x-KSI-Low-25.05C: ksi-iam
+
+&#x2022;RBI-Cyber-Security-Framework: annex_i_7_1
+</p></td>
+                        </tr>
+                        
+                        <tr class="p-3 mb-2 bg-success-custom">
+                            <td>PASS</td>
+                            <td>medium</td>
+                            <td>iam</td>
+                            <td>global</td>
+                            <td>iam<wbr />_sa<wbr />_no<wbr />_user<wbr />_managed<wbr />_keys</td>
+                            <td>Service account has no user-managed keys</td>
+                            <td>project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com</td>
+                            <td></td>
+                            <td>Account project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com does not have user-managed keys.</td>
+                            <td><p class="show-read-more"><strong>User-managed keys</strong> are downloadable and long-lived, increasing theft and reuse risk. An attacker with a key can impersonate the service account, perform unauthorized API calls, exfiltrate data, and alter resources, impacting <strong>confidentiality</strong> and <strong>integrity</strong>, and potentially <strong>availability</strong>. Copies in repos or logs can evade centralized rotation and revocation.</p></td>
+                            <td><p class="show-read-more">Avoid <strong>user-managed keys</strong>. Use <strong>service account impersonation</strong> or <strong>Workload Identity Federation</strong> for short-lived credentials and <strong>least privilege</strong>. Enforce <code>iam.disableServiceAccountKeyCreation</code>, restrict who can create keys, and monitor usage. <em>If exceptions are unavoidable</em>, tightly scope, rotate aggressively, and store keys securely.</p> <a class="read-more" href="https://hub.prowler.com/check/iam_sa_no_user_managed_keys"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;CIS-2.0: 1.4
+
+&#x2022;CCC-v2025.10: CCC.Core.CN05.AR06, CCC.Monitor.CN06.AR01, CCC.IAM.CN01.AR01, CCC.IAM.CN01.AR02
+
+&#x2022;CIS-3.0: 1.4
+
+&#x2022;SecNumCloud-3.2: 10.5
+
+&#x2022;PCI-4.0: 3.5.1.1.8, 3.5.1.3.16, 3.6.1.3.8, 3.6.1.4.8, 3.7.2.8, 3.7.7.8, 7.2.1.10, 7.2.5.1.2, 7.3.1.6, 7.3.1.7, 7.3.2.7, 7.3.3.6, 8.2.1.1, 8.2.1.4, 8.2.2.6, 8.2.5.4
+
+&#x2022;ISO27001-2022: A.5.15, A.8.2
+
+&#x2022;NIS2: 6.2.2.b, 9.2.c, 9.2.c.i, 9.2.c.xii, 11.1.2.c, 11.2.2.a, 11.2.2.d, 11.3.1, 11.3.2.a, 11.3.2.c, 11.3.2.d, 11.4.2.c, 11.5.4
+
+&#x2022;CIS-4.0: 1.4
+
+&#x2022;ENS-RD2022: op.acc.2.gcp.rbak.1, op.acc.3.gcp.iam.1
+
+&#x2022;C5-2025: OIS-02.01B, OPS-05.02AC, IAM-06.01B, IAM-06.02B, IAM-08.02B, CRY-05.02B
+
+&#x2022;HIPAA: 164_308_a_3_i, 164_312_a_2_i, 164_312_d
+
+&#x2022;MITRE-ATTACK: T1078, T1098, T1556, T1578, T1550, T1580, T1538, T1069
+
+&#x2022;SOC2: cc_1_3
+
+&#x2022;FedRAMP-20x-KSI-Low-25.05C: ksi-iam
+
+&#x2022;RBI-Cyber-Security-Framework: annex_i_7_1
+</p></td>
+                        </tr>
+                        
+                        <tr class="p-3 mb-2 bg-success-custom">
+                            <td>PASS</td>
+                            <td>medium</td>
+                            <td>iam</td>
+                            <td>global</td>
+                            <td>iam<wbr />_sa<wbr />_no<wbr />_user<wbr />_managed<wbr />_keys</td>
+                            <td>Service account has no user-managed keys</td>
+                            <td>1000412170283-compute@developer.gserviceaccount.com</td>
+                            <td></td>
+                            <td>Account 1000412170283-compute@developer.gserviceaccount.com does not have user-managed keys.</td>
+                            <td><p class="show-read-more"><strong>User-managed keys</strong> are downloadable and long-lived, increasing theft and reuse risk. An attacker with a key can impersonate the service account, perform unauthorized API calls, exfiltrate data, and alter resources, impacting <strong>confidentiality</strong> and <strong>integrity</strong>, and potentially <strong>availability</strong>. Copies in repos or logs can evade centralized rotation and revocation.</p></td>
+                            <td><p class="show-read-more">Avoid <strong>user-managed keys</strong>. Use <strong>service account impersonation</strong> or <strong>Workload Identity Federation</strong> for short-lived credentials and <strong>least privilege</strong>. Enforce <code>iam.disableServiceAccountKeyCreation</code>, restrict who can create keys, and monitor usage. <em>If exceptions are unavoidable</em>, tightly scope, rotate aggressively, and store keys securely.</p> <a class="read-more" href="https://hub.prowler.com/check/iam_sa_no_user_managed_keys"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;CIS-2.0: 1.4
+
+&#x2022;CCC-v2025.10: CCC.Core.CN05.AR06, CCC.Monitor.CN06.AR01, CCC.IAM.CN01.AR01, CCC.IAM.CN01.AR02
+
+&#x2022;CIS-3.0: 1.4
+
+&#x2022;SecNumCloud-3.2: 10.5
+
+&#x2022;PCI-4.0: 3.5.1.1.8, 3.5.1.3.16, 3.6.1.3.8, 3.6.1.4.8, 3.7.2.8, 3.7.7.8, 7.2.1.10, 7.2.5.1.2, 7.3.1.6, 7.3.1.7, 7.3.2.7, 7.3.3.6, 8.2.1.1, 8.2.1.4, 8.2.2.6, 8.2.5.4
+
+&#x2022;ISO27001-2022: A.5.15, A.8.2
+
+&#x2022;NIS2: 6.2.2.b, 9.2.c, 9.2.c.i, 9.2.c.xii, 11.1.2.c, 11.2.2.a, 11.2.2.d, 11.3.1, 11.3.2.a, 11.3.2.c, 11.3.2.d, 11.4.2.c, 11.5.4
+
+&#x2022;CIS-4.0: 1.4
+
+&#x2022;ENS-RD2022: op.acc.2.gcp.rbak.1, op.acc.3.gcp.iam.1
+
+&#x2022;C5-2025: OIS-02.01B, OPS-05.02AC, IAM-06.01B, IAM-06.02B, IAM-08.02B, CRY-05.02B
+
+&#x2022;HIPAA: 164_308_a_3_i, 164_312_a_2_i, 164_312_d
+
+&#x2022;MITRE-ATTACK: T1078, T1098, T1556, T1578, T1550, T1580, T1538, T1069
+
+&#x2022;SOC2: cc_1_3
+
+&#x2022;FedRAMP-20x-KSI-Low-25.05C: ksi-iam
+
+&#x2022;RBI-Cyber-Security-Framework: annex_i_7_1
+</p></td>
+                        </tr>
+                        
+                        <tr class="p-3 mb-2 bg-success-custom">
+                            <td>PASS</td>
+                            <td>medium</td>
+                            <td>iam</td>
+                            <td>global</td>
+                            <td>iam<wbr />_sa<wbr />_no<wbr />_user<wbr />_managed<wbr />_keys</td>
+                            <td>Service account has no user-managed keys</td>
+                            <td>app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com</td>
+                            <td></td>
+                            <td>Account app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com does not have user-managed keys.</td>
+                            <td><p class="show-read-more"><strong>User-managed keys</strong> are downloadable and long-lived, increasing theft and reuse risk. An attacker with a key can impersonate the service account, perform unauthorized API calls, exfiltrate data, and alter resources, impacting <strong>confidentiality</strong> and <strong>integrity</strong>, and potentially <strong>availability</strong>. Copies in repos or logs can evade centralized rotation and revocation.</p></td>
+                            <td><p class="show-read-more">Avoid <strong>user-managed keys</strong>. Use <strong>service account impersonation</strong> or <strong>Workload Identity Federation</strong> for short-lived credentials and <strong>least privilege</strong>. Enforce <code>iam.disableServiceAccountKeyCreation</code>, restrict who can create keys, and monitor usage. <em>If exceptions are unavoidable</em>, tightly scope, rotate aggressively, and store keys securely.</p> <a class="read-more" href="https://hub.prowler.com/check/iam_sa_no_user_managed_keys"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;CIS-2.0: 1.4
+
+&#x2022;CCC-v2025.10: CCC.Core.CN05.AR06, CCC.Monitor.CN06.AR01, CCC.IAM.CN01.AR01, CCC.IAM.CN01.AR02
+
+&#x2022;CIS-3.0: 1.4
+
+&#x2022;SecNumCloud-3.2: 10.5
+
+&#x2022;PCI-4.0: 3.5.1.1.8, 3.5.1.3.16, 3.6.1.3.8, 3.6.1.4.8, 3.7.2.8, 3.7.7.8, 7.2.1.10, 7.2.5.1.2, 7.3.1.6, 7.3.1.7, 7.3.2.7, 7.3.3.6, 8.2.1.1, 8.2.1.4, 8.2.2.6, 8.2.5.4
+
+&#x2022;ISO27001-2022: A.5.15, A.8.2
+
+&#x2022;NIS2: 6.2.2.b, 9.2.c, 9.2.c.i, 9.2.c.xii, 11.1.2.c, 11.2.2.a, 11.2.2.d, 11.3.1, 11.3.2.a, 11.3.2.c, 11.3.2.d, 11.4.2.c, 11.5.4
+
+&#x2022;CIS-4.0: 1.4
+
+&#x2022;ENS-RD2022: op.acc.2.gcp.rbak.1, op.acc.3.gcp.iam.1
+
+&#x2022;C5-2025: OIS-02.01B, OPS-05.02AC, IAM-06.01B, IAM-06.02B, IAM-08.02B, CRY-05.02B
+
+&#x2022;HIPAA: 164_308_a_3_i, 164_312_a_2_i, 164_312_d
+
+&#x2022;MITRE-ATTACK: T1078, T1098, T1556, T1578, T1550, T1580, T1538, T1069
+
+&#x2022;SOC2: cc_1_3
+
+&#x2022;FedRAMP-20x-KSI-Low-25.05C: ksi-iam
+
+&#x2022;RBI-Cyber-Security-Framework: annex_i_7_1
+</p></td>
+                        </tr>
+                        
+                        <tr class="table-danger">
+                            <td>FAIL</td>
+                            <td>medium</td>
+                            <td>iam</td>
+                            <td>global</td>
+                            <td>iam<wbr />_sa<wbr />_no<wbr />_user<wbr />_managed<wbr />_keys</td>
+                            <td>Service account has no user-managed keys</td>
+                            <td>github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com</td>
+                            <td></td>
+                            <td>Account github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com has user-managed keys.</td>
+                            <td><p class="show-read-more"><strong>User-managed keys</strong> are downloadable and long-lived, increasing theft and reuse risk. An attacker with a key can impersonate the service account, perform unauthorized API calls, exfiltrate data, and alter resources, impacting <strong>confidentiality</strong> and <strong>integrity</strong>, and potentially <strong>availability</strong>. Copies in repos or logs can evade centralized rotation and revocation.</p></td>
+                            <td><p class="show-read-more">Avoid <strong>user-managed keys</strong>. Use <strong>service account impersonation</strong> or <strong>Workload Identity Federation</strong> for short-lived credentials and <strong>least privilege</strong>. Enforce <code>iam.disableServiceAccountKeyCreation</code>, restrict who can create keys, and monitor usage. <em>If exceptions are unavoidable</em>, tightly scope, rotate aggressively, and store keys securely.</p> <a class="read-more" href="https://hub.prowler.com/check/iam_sa_no_user_managed_keys"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;CIS-2.0: 1.4
+
+&#x2022;CCC-v2025.10: CCC.Core.CN05.AR06, CCC.Monitor.CN06.AR01, CCC.IAM.CN01.AR01, CCC.IAM.CN01.AR02
+
+&#x2022;CIS-3.0: 1.4
+
+&#x2022;SecNumCloud-3.2: 10.5
+
+&#x2022;PCI-4.0: 3.5.1.1.8, 3.5.1.3.16, 3.6.1.3.8, 3.6.1.4.8, 3.7.2.8, 3.7.7.8, 7.2.1.10, 7.2.5.1.2, 7.3.1.6, 7.3.1.7, 7.3.2.7, 7.3.3.6, 8.2.1.1, 8.2.1.4, 8.2.2.6, 8.2.5.4
+
+&#x2022;ISO27001-2022: A.5.15, A.8.2
+
+&#x2022;NIS2: 6.2.2.b, 9.2.c, 9.2.c.i, 9.2.c.xii, 11.1.2.c, 11.2.2.a, 11.2.2.d, 11.3.1, 11.3.2.a, 11.3.2.c, 11.3.2.d, 11.4.2.c, 11.5.4
+
+&#x2022;CIS-4.0: 1.4
+
+&#x2022;ENS-RD2022: op.acc.2.gcp.rbak.1, op.acc.3.gcp.iam.1
+
+&#x2022;C5-2025: OIS-02.01B, OPS-05.02AC, IAM-06.01B, IAM-06.02B, IAM-08.02B, CRY-05.02B
+
+&#x2022;HIPAA: 164_308_a_3_i, 164_312_a_2_i, 164_312_d
+
+&#x2022;MITRE-ATTACK: T1078, T1098, T1556, T1578, T1550, T1580, T1538, T1069
+
+&#x2022;SOC2: cc_1_3
+
+&#x2022;FedRAMP-20x-KSI-Low-25.05C: ksi-iam
+
+&#x2022;RBI-Cyber-Security-Framework: annex_i_7_1
+</p></td>
+                        </tr>
+                        
+                        <tr class="p-3 mb-2 bg-success-custom">
+                            <td>PASS</td>
+                            <td>low</td>
+                            <td>iam</td>
+                            <td>global</td>
+                            <td>iam<wbr />_sa<wbr />_user<wbr />_managed<wbr />_key<wbr />_rotate<wbr />_90<wbr />_days</td>
+                            <td>Service account user-managed key has been rotated within the last 90 days</td>
+                            <td>c86ce1be65bdfce0a57b6dd4e60526705f7c522c</td>
+                            <td></td>
+                            <td>User-managed key c86ce1be65bdfce0a57b6dd4e60526705f7c522c for account github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com was rotated over the last 90 days (7 days ago).</td>
+                            <td><p class="show-read-more"><strong>Stale service account keys</strong> extend exposure of <strong>long-lived credentials</strong>. A leaked or retained key can grant persistent API access, enabling <strong>data exfiltration</strong>, tampering, and lateral movement. Weak rotation reduces revocation effectiveness and erodes <strong>confidentiality</strong> and <strong>integrity</strong>.</p></td>
+                            <td><p class="show-read-more">Rotate <strong>user-managed keys</strong> at least every <code>90</code> days and prefer <strong>Workload Identity Federation</strong> or other short-lived credentials over static keys.<br />
+- Minimize key count; remove unused keys<br />
+- Enforce <strong>least privilege</strong> on service accounts<br />
+- Automate rotation and alert on aged keys<br />
+- Set key expiry as <strong>defense in depth</strong></p> <a class="read-more" href="https://hub.prowler.com/check/iam_sa_user_managed_key_rotate_90_days"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;CIS-2.0: 1.7
+
+&#x2022;CCC-v2025.10: CCC.Core.CN05.AR06, CCC.IAM.CN06.AR01
+
+&#x2022;CIS-3.0: 1.7
+
+&#x2022;SecNumCloud-3.2: 9.4, 10.5
+
+&#x2022;PCI-4.0: 3.7.5.2, 7.2.5.1.2, 8.3.10.1.1, 8.3.5.1, 8.3.7.1, 8.3.9.1, 8.6.3.1
+
+&#x2022;ProwlerThreatScore-1.0: 1.1.1
+
+&#x2022;ISO27001-2022: A.5.16
+
+&#x2022;CSA-CCM-4.0: CEK-12, IAM-08
+
+&#x2022;NIS2: 9.2.c, 9.2.c.i, 9.2.c.ii, 9.2.c.v, 9.2.c.vi, 9.2.c.vii, 9.2.c.xii, 11.5.4, 11.6.2.c, 12.2.2.a, 12.2.2.b
+
+&#x2022;CIS-4.0: 1.7
+
+&#x2022;ENS-RD2022: op.acc.6.r1.gcp.ip.1
+
+&#x2022;C5-2025: IAM-08.02B, IAM-08.05B, CRY-03.01B, CRY-07.01B, CRY-09.02B, CRY-11.01B, CRY-19.01B, DEV-12.02B
+
+&#x2022;MITRE-ATTACK: T1078, T1098
+
+&#x2022;FedRAMP-20x-KSI-Low-25.05C: ksi-iam, ksi-tpr, ksi-iam-07
+</p></td>
+                        </tr>
+                        
+                        <tr class="p-3 mb-2 bg-success-custom">
+                            <td>PASS</td>
+                            <td>medium</td>
+                            <td>iam</td>
+                            <td>global</td>
+                            <td>iam<wbr />_sa<wbr />_user<wbr />_managed<wbr />_key<wbr />_unused</td>
+                            <td>User-managed service account key was used within the allowed inactivity period</td>
+                            <td>c86ce1be65bdfce0a57b6dd4e60526705f7c522c</td>
+                            <td></td>
+                            <td>User-managed key c86ce1be65bdfce0a57b6dd4e60526705f7c522c for Service Account github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com was used over the last 180 days.</td>
+                            <td><p class="show-read-more"><strong>Stale user-managed keys</strong> expand exposure of long-lived credentials. If leaked, an attacker can authenticate as the service account off-platform, bypass network controls, access data, alter resources, and persist-compromising confidentiality and integrity, and risking availability via destructive changes.</p></td>
+                            <td><p class="show-read-more">Prefer <strong>managed workload identities</strong> and <strong>service account impersonation</strong> over user-managed keys. Enforce <code>iam.disableServiceAccountKeyCreation</code>, remove unused keys, and use short key lifetimes with rotation when unavoidable. Apply <strong>least privilege</strong>, monitor key usage, and enforce <strong>separation of duties</strong> to limit blast radius.</p> <a class="read-more" href="https://hub.prowler.com/check/iam_sa_user_managed_key_unused"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;CCC-v2025.10: CCC.Core.CN05.AR06, CCC.IAM.CN07.AR01, CCC.IAM.CN08.AR01
+
+&#x2022;SecNumCloud-3.2: 9.2, 9.4, 10.5
+
+&#x2022;CSA-CCM-4.0: IAM-03, IAM-07, IAM-08
+
+&#x2022;NIS2: 6.2.2.b, 9.2.c, 9.2.c.i, 9.2.c.vii, 9.2.c.xii, 11.5.4
+
+&#x2022;C5-2025: OPS-05.02AC, IAM-08.05B
+
+&#x2022;HIPAA: 164_308_a_3_i, 164_312_a_2_i
+
+&#x2022;MITRE-ATTACK: T1078
+
+&#x2022;SOC2: cc_1_3, cc_6_3
+
+&#x2022;FedRAMP-20x-KSI-Low-25.05C: ksi-iam, ksi-iam-07
+</p></td>
+                        </tr>
+                        
+                        <tr class="table-danger">
+                            <td>FAIL</td>
+                            <td>medium</td>
+                            <td>iam</td>
+                            <td>global</td>
+                            <td>iam<wbr />_service<wbr />_account<wbr />_unused</td>
+                            <td>Service account was used within the configured maximum unused period</td>
+                            <td>project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com</td>
+                            <td></td>
+                            <td>Service Account project-3a51a40b-8c9e-4126-804@appspot.gserviceaccount.com was not used over the last 180 days.</td>
+                            <td><p class="show-read-more">Dormant but permissioned service accounts threaten <strong>confidentiality</strong> and <strong>integrity</strong> via:<br />
+- <strong>Impersonation/privilege escalation</strong> through stale roles or leaked keys<br />
+- <strong>Lateral movement</strong> and persistent access<br />
+They also weaken <strong>accountability</strong>, obscuring audit trails when reactivated unnoticed.</p></td>
+                            <td><p class="show-read-more">Apply <strong>least privilege</strong> and <strong>reduce attack surface</strong>:<br />
+- Verify inactivity, then <em>disable</em> and later delete unused accounts<br />
+- Revoke role bindings and keys; favor short-lived impersonation over keys<br />
+- Avoid powerful defaults; enforce separation of duties<br />
+- Continuously monitor usage and alert on dormancy</p> <a class="read-more" href="https://hub.prowler.com/check/iam_service_account_unused"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;CCC-v2025.10: CCC.Core.CN05.AR06, CCC.IAM.CN07.AR01, CCC.IAM.CN08.AR01
+
+&#x2022;SecNumCloud-3.2: 9.2, 9.4
+
+&#x2022;CSA-CCM-4.0: IAM-03, IAM-07, IAM-08
+
+&#x2022;NIS2: 6.2.2.b, 11.1.2.c, 11.2.2.a, 11.2.2.d, 11.3.1, 11.3.2.a, 11.3.2.c, 11.4.2.a, 11.4.2.c, 11.5.4
+
+&#x2022;C5-2025: OIS-02.01B, OPS-05.02AC, IAM-06.02B
+
+&#x2022;MITRE-ATTACK: T1078
+
+&#x2022;FedRAMP-20x-KSI-Low-25.05C: ksi-iam, ksi-tpr, ksi-iam-07
+</p></td>
+                        </tr>
+                        
+                        <tr class="p-3 mb-2 bg-success-custom">
+                            <td>PASS</td>
+                            <td>medium</td>
+                            <td>iam</td>
+                            <td>global</td>
+                            <td>iam<wbr />_service<wbr />_account<wbr />_unused</td>
+                            <td>Service account was used within the configured maximum unused period</td>
+                            <td>1000412170283-compute@developer.gserviceaccount.com</td>
+                            <td></td>
+                            <td>Service Account 1000412170283-compute@developer.gserviceaccount.com was used over the last 180 days.</td>
+                            <td><p class="show-read-more">Dormant but permissioned service accounts threaten <strong>confidentiality</strong> and <strong>integrity</strong> via:<br />
+- <strong>Impersonation/privilege escalation</strong> through stale roles or leaked keys<br />
+- <strong>Lateral movement</strong> and persistent access<br />
+They also weaken <strong>accountability</strong>, obscuring audit trails when reactivated unnoticed.</p></td>
+                            <td><p class="show-read-more">Apply <strong>least privilege</strong> and <strong>reduce attack surface</strong>:<br />
+- Verify inactivity, then <em>disable</em> and later delete unused accounts<br />
+- Revoke role bindings and keys; favor short-lived impersonation over keys<br />
+- Avoid powerful defaults; enforce separation of duties<br />
+- Continuously monitor usage and alert on dormancy</p> <a class="read-more" href="https://hub.prowler.com/check/iam_service_account_unused"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;CCC-v2025.10: CCC.Core.CN05.AR06, CCC.IAM.CN07.AR01, CCC.IAM.CN08.AR01
+
+&#x2022;SecNumCloud-3.2: 9.2, 9.4
+
+&#x2022;CSA-CCM-4.0: IAM-03, IAM-07, IAM-08
+
+&#x2022;NIS2: 6.2.2.b, 11.1.2.c, 11.2.2.a, 11.2.2.d, 11.3.1, 11.3.2.a, 11.3.2.c, 11.4.2.a, 11.4.2.c, 11.5.4
+
+&#x2022;C5-2025: OIS-02.01B, OPS-05.02AC, IAM-06.02B
+
+&#x2022;MITRE-ATTACK: T1078
+
+&#x2022;FedRAMP-20x-KSI-Low-25.05C: ksi-iam, ksi-tpr, ksi-iam-07
+</p></td>
+                        </tr>
+                        
+                        <tr class="p-3 mb-2 bg-success-custom">
+                            <td>PASS</td>
+                            <td>medium</td>
+                            <td>iam</td>
+                            <td>global</td>
+                            <td>iam<wbr />_service<wbr />_account<wbr />_unused</td>
+                            <td>Service account was used within the configured maximum unused period</td>
+                            <td>app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com</td>
+                            <td></td>
+                            <td>Service Account app-least-privilege-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com was used over the last 180 days.</td>
+                            <td><p class="show-read-more">Dormant but permissioned service accounts threaten <strong>confidentiality</strong> and <strong>integrity</strong> via:<br />
+- <strong>Impersonation/privilege escalation</strong> through stale roles or leaked keys<br />
+- <strong>Lateral movement</strong> and persistent access<br />
+They also weaken <strong>accountability</strong>, obscuring audit trails when reactivated unnoticed.</p></td>
+                            <td><p class="show-read-more">Apply <strong>least privilege</strong> and <strong>reduce attack surface</strong>:<br />
+- Verify inactivity, then <em>disable</em> and later delete unused accounts<br />
+- Revoke role bindings and keys; favor short-lived impersonation over keys<br />
+- Avoid powerful defaults; enforce separation of duties<br />
+- Continuously monitor usage and alert on dormancy</p> <a class="read-more" href="https://hub.prowler.com/check/iam_service_account_unused"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;CCC-v2025.10: CCC.Core.CN05.AR06, CCC.IAM.CN07.AR01, CCC.IAM.CN08.AR01
+
+&#x2022;SecNumCloud-3.2: 9.2, 9.4
+
+&#x2022;CSA-CCM-4.0: IAM-03, IAM-07, IAM-08
+
+&#x2022;NIS2: 6.2.2.b, 11.1.2.c, 11.2.2.a, 11.2.2.d, 11.3.1, 11.3.2.a, 11.3.2.c, 11.4.2.a, 11.4.2.c, 11.5.4
+
+&#x2022;C5-2025: OIS-02.01B, OPS-05.02AC, IAM-06.02B
+
+&#x2022;MITRE-ATTACK: T1078
+
+&#x2022;FedRAMP-20x-KSI-Low-25.05C: ksi-iam, ksi-tpr, ksi-iam-07
+</p></td>
+                        </tr>
+                        
+                        <tr class="p-3 mb-2 bg-success-custom">
+                            <td>PASS</td>
+                            <td>medium</td>
+                            <td>iam</td>
+                            <td>global</td>
+                            <td>iam<wbr />_service<wbr />_account<wbr />_unused</td>
+                            <td>Service account was used within the configured maximum unused period</td>
+                            <td>github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com</td>
+                            <td></td>
+                            <td>Service Account github-actions-sa@project-3a51a40b-8c9e-4126-804.iam.gserviceaccount.com was used over the last 180 days.</td>
+                            <td><p class="show-read-more">Dormant but permissioned service accounts threaten <strong>confidentiality</strong> and <strong>integrity</strong> via:<br />
+- <strong>Impersonation/privilege escalation</strong> through stale roles or leaked keys<br />
+- <strong>Lateral movement</strong> and persistent access<br />
+They also weaken <strong>accountability</strong>, obscuring audit trails when reactivated unnoticed.</p></td>
+                            <td><p class="show-read-more">Apply <strong>least privilege</strong> and <strong>reduce attack surface</strong>:<br />
+- Verify inactivity, then <em>disable</em> and later delete unused accounts<br />
+- Revoke role bindings and keys; favor short-lived impersonation over keys<br />
+- Avoid powerful defaults; enforce separation of duties<br />
+- Continuously monitor usage and alert on dormancy</p> <a class="read-more" href="https://hub.prowler.com/check/iam_service_account_unused"><i class="fas fa-external-link-alt"></i></a></td>
+                            <td><p class="show-read-more">
+&#x2022;CCC-v2025.10: CCC.Core.CN05.AR06, CCC.IAM.CN07.AR01, CCC.IAM.CN08.AR01
+
+&#x2022;SecNumCloud-3.2: 9.2, 9.4
+
+&#x2022;CSA-CCM-4.0: IAM-03, IAM-07, IAM-08
+
+&#x2022;NIS2: 6.2.2.b, 11.1.2.c, 11.2.2.a, 11.2.2.d, 11.3.1, 11.3.2.a, 11.3.2.c, 11.4.2.a, 11.4.2.c, 11.5.4
+
+&#x2022;C5-2025: OIS-02.01B, OPS-05.02AC, IAM-06.02B
+
+&#x2022;MITRE-ATTACK: T1078
+
+&#x2022;FedRAMP-20x-KSI-Low-25.05C: ksi-iam, ksi-tpr, ksi-iam-07
+</p></td>
+                        </tr>
+                        
+            </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- Table search and paginator -->
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"
+        integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.bundle.min.js"
+        integrity="sha384-1CmrxMRARb6aLqgBO7yyAxTOQE2AKb9GfXnEo760AUcUmFx3ibVJJAzGytlQcNXd"
+        crossorigin="anonymous"></script>
+    <!-- https://datatables.net/download/index with jQuery, DataTables, Buttons, SearchPanes, and Select //-->
+    <script type="text/javascript"
+        src="https://cdn.datatables.net/v/dt/jqc-1.12.4/dt-1.10.25/b-1.7.1/sp-1.4.0/sl-1.3.3/datatables.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Initialise the table with 50 rows, and some search/filtering panes
+            $('#findingsTable').DataTable({
+                responsive: true,
+                // Show 25, 50, 100 and All records
+                lengthChange: true,
+                lengthMenu: [[25, 50, 100, -1], [25, 50, 100, "All"]],
+                searchPanes: {
+                    cascadePanes: true,
+                    viewTotal: true,
+                },
+                dom: 'Blfrtip',
+                language: {
+                    // To enable a filter button instead of the filter row
+                    searchPanes: {
+                        clearMessage: 'Clear Filters',
+                        collapse: { 0: 'Filters', _: 'Filters (%d)' },
+                        initCollapsed: true
+
+                    }
+                },
+                buttons: [
+                    {
+                        extend: 'searchPanes',
+                        config: {
+                            cascadePanes: true,
+                            viewTotal: true,
+                            orderable: false
+                        }
+                    }
+                ],
+                columnDefs: [
+                    {
+                        searchPanes: {
+                            show: true,
+                            pagingType: 'numbers',
+                            searching: true
+                        },
+                        // Show all filters
+                        targets: [0, 1, 2, 3, 5, 7]
+                    }
+                ]
+            });
+            var maxLength = 30;
+            // ReadMore ReadLess
+            $(".show-read-more").each(function () {
+                var myStr = $(this).html();
+                var textLength = $(this).text().length;
+                if (textLength > maxLength) {
+                    // Find the position where to cut while preserving HTML tags and breaking at word boundaries
+                    var cutPosition = 0;
+                    var currentLength = 0;
+                    var inTag = false;
+                    var lastWordBoundary = 0;
+                    var tagStack = [];
+
+                    for (var i = 0; i < myStr.length; i++) {
+                        if (myStr[i] === '<') {
+                            inTag = true;
+                            // Track opening tags
+                            if (myStr[i + 1] !== '/') {
+                                var tagEnd = myStr.indexOf('>', i);
+                                if (tagEnd !== -1) {
+                                    var tagName = myStr.substring(i + 1, tagEnd).split(' ')[0];
+                                    tagStack.push(tagName);
+                                }
+                            } else {
+                                // Closing tag
+                                var tagEnd = myStr.indexOf('>', i);
+                                if (tagEnd !== -1) {
+                                    var tagName = myStr.substring(i + 2, tagEnd).split(' ')[0];
+                                    if (tagStack.length > 0) {
+                                        tagStack.pop();
+                                    }
+                                }
+                            }
+                        } else if (myStr[i] === '>') {
+                            inTag = false;
+                        } else if (!inTag) {
+                            currentLength++;
+                            // Only consider word boundaries if we're not inside any HTML tags
+                            if (tagStack.length === 0 && (myStr[i] === ' ' || myStr[i] === '.' || myStr[i] === ',' || myStr[i] === ';' || myStr[i] === ':' || myStr[i] === '!' || myStr[i] === '?')) {
+                                lastWordBoundary = i + 1;
+                            }
+
+                            if (currentLength >= maxLength) {
+                                // If we're inside HTML tags, find the next closing tag
+                                if (tagStack.length > 0) {
+                                    // Find the next closing tag for the current open tag
+                                    var nextClosingTag = '</' + tagStack[tagStack.length - 1] + '>';
+                                    var closingTagPos = myStr.indexOf(nextClosingTag, i);
+                                    if (closingTagPos !== -1) {
+                                        cutPosition = closingTagPos + nextClosingTag.length;
+                                    } else {
+                                        // If no closing tag found, use current position
+                                        cutPosition = i + 1;
+                                    }
+                                } else {
+                                    // Use the last word boundary if available, otherwise use current position
+                                    cutPosition = lastWordBoundary > 0 ? lastWordBoundary : i + 1;
+                                }
+                                break;
+                            }
+                        }
+                    }
+
+                    var newStr = myStr.substring(0, cutPosition);
+                    var removedStr = myStr.substring(cutPosition);
+                    $(this).empty().html(newStr);
+                    $(this).append(' <a href="javascript:void(0);" class="read-more">read more...</a>');
+                    $(this).append('<span class="more-text">' + removedStr + '</span>');
+                }
+            });
+            $(".read-more").click(function () {
+                $(this).siblings(".more-text").contents().unwrap();
+                $(this).remove();
+            });
+        });
+    </script>
+</body>
+
+</html>
